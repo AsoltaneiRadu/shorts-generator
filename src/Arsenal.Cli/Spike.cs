@@ -32,9 +32,9 @@ internal static class Spike
             var tools = 0;
             var agent = new ExplainerAgent(model, settings, ledger, line =>
             {
-                if (line.StartsWith("[tokens]")) tokens = line;
-                if (line.StartsWith("[tool]")) tools++;
-            }, new UserTurn(), () => "none", History());
+                if (line.StartsWith("[pași]")) tokens = line;
+                if (line.StartsWith("[acțiune")) tools++;
+            }, new UserTurn(), new TaskContext(20), () => "none", new AgentTool(History(), TimeSpan.FromSeconds(10)));
             var before = ledger.TotalSpent;
             var watch = Stopwatch.StartNew();
             var outcome = await agent.RunAsync(Prompts[i], await agent.NewSessionAsync(), _ => { });

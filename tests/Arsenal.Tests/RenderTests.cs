@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Text.Json;
 using Arsenal.Core;
+using Arsenal.Rag;
+using Arsenal.Tools;
 using Arsenal.Tools.Rendering;
 
 namespace Arsenal.Tests;
@@ -13,7 +15,7 @@ public sealed class RenderTests : IDisposable
     private static readonly string[] Source = ["c1"];
 
     private static ScenarioScene Scene(string text = "A tank that never fought.", string? media = "m1", GraphicSpec? graphic = null,
-        string[]? chunks = null) => new(text, media, graphic, chunks ?? Source);
+        string[]? chunks = null, FactClaim[]? claims = null) => new(text, media, graphic, chunks ?? Source, claims ?? []);
 
     private static Scenario Scenario(params ScenarioScene[] scenes) => new("THE TANK", "THAT FAILED", scenes);
 
@@ -22,7 +24,11 @@ public sealed class RenderTests : IDisposable
         var image = Path.Combine(_folder, "source.jpg");
         File.WriteAllText(image, "fake");
         var renderer = new FakeRenderer(error);
-        return (new RenderShortTool(renderer, new Catalog(image), Path.Combine(_folder, "work"), () => maxSeconds, "Credit"), renderer);
+        var chunk = new Chunk("c1", "Maus", "unknown", "Specs", "weight: 188 t\ncrew: 6", "u", 1);
+        var guard = new FactGuard(new Dictionary<string, Chunk> { ["c1"] = chunk }, [], _ => null);
+        var context = new TaskContext(20);
+        context.Retrieved(["c1"]);
+        return (new RenderShortTool(renderer, new Catalog(image), Path.Combine(_folder, "work"), () => maxSeconds, "Credit", guard, context), renderer);
     }
 
     [Fact]
@@ -30,7 +36,7 @@ public sealed class RenderTests : IDisposable
     {
         var (tool, renderer) = Tool();
         var stats = new GraphicSpec("stats", Title: "Numbers", Rows: [new("Mass", "188", "t"), new("Crew", "6", "")]);
-        var result = await tool.RenderAsync(Scenario(Scene(), Scene(graphic: stats), Scene()), default);
+        var result = await tool.RenderAsync(Scenario(Scene(), Scene(graphic: stats, claims: [new("188", "t", null, "c1"), new("6", "", null, "c1")]), Scene()), default);
         Assert.Equal(ToolStatus.Ok, result.Status);
         using var job = JsonDocument.Parse(renderer.Job!);
         var scenes = job.RootElement.GetProperty("scenes");
@@ -67,7 +73,29 @@ public sealed class RenderTests : IDisposable
     {
         var (tool, _) = Tool();
         Assert.Equal("missing_source",
-            (await tool.RenderAsync(Scenario(Scene(), Scene("It weighed 188 tonnes.", chunks: []), Scene()), default)).ErrorCode);
+            (await tool.RenderAsync(Scenario(Scene(chunks: []), Scene(chunks: []), Scene(chunks: [])), default)).ErrorCode);
+        Assert.Equal("unsupported_fact",
+            (await tool.RenderAsync(Scenario(Scene(), Scene("It weighed 188 tonnes."), Scene()), default)).ErrorCode);
+    }
+
+    [Fact]
+    public async Task Render_RejectsLongHookBeforeRendering()
+    {
+        var (tool, renderer) = Tool();
+        var scenario = Scenario(Scene(), Scene(), Scene()) with { HookSmall = new string('A', 31) };
+        Assert.Equal("invalid_hook", (await tool.RenderAsync(scenario, default)).ErrorCode);
+        Assert.Null(renderer.Job);
+    }
+
+    [Fact]
+    public async Task DryRun_UsesRealValidation()
+    {
+        var script = Path.Combine(_folder, "check.py");
+        await File.WriteAllTextAsync(script, "import sys\nprint('invalid: tip', file=sys.stderr)\nsys.exit(2 if '--check' in sys.argv else 0)");
+        await File.WriteAllTextAsync(Path.Combine(_folder, "job.json"), "{}");
+        var dry = new DryRunRenderer(new ProcessRenderer(new RendererOptions(Python, script, TimeSpan.FromSeconds(20))));
+        var error = await Assert.ThrowsAsync<RenderException>(() => dry.RenderAsync(_folder, 45, default));
+        Assert.Equal(("invalid_job", "tip"), (error.Code, error.Message));
     }
 
     [Fact]

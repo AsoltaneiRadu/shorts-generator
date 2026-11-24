@@ -131,13 +131,25 @@ public sealed class RagTests : IDisposable
     [Fact]
     public void SearchTool_ReturnsCitationsAndStructuredErrors()
     {
-        var tool = new SearchFactsTool(Search(0, new Chunk("c1", "M1 Abrams", "unknown", "Design", "engine", "url", 7)));
+        var tool = new SearchFactsTool(Search(0, new Chunk("c1", "M1 Abrams", "unknown", "Design", "engine", "url", 7)), new TaskContext(20));
         var hit = Assert.Single(tool.Search("engine", "Abrams").Data!.Hits);
         Assert.Equal(("c1", "url", 7L), (hit.ChunkId, hit.Url, hit.RevisionId));
         Assert.Equal("unknown_equipment", tool.Search("engine", "Death Star").ErrorCode);
         Assert.Equal("invalid_query", tool.Search(" ").ErrorCode);
         Assert.Equal("invalid_top_k", tool.Search("x", topK: 9).ErrorCode);
         Assert.Equal("no_results", tool.Search("engine", "Tiger I").ErrorCode);
+    }
+
+    [Fact]
+    public void MissingEquipment_StaysUntilNamedEquipmentIsFound()
+    {
+        var context = new TaskContext(20);
+        var tool = new SearchFactsTool(Search(0, new Chunk("c1", "M1 Abrams", "unknown", "Design", "engine", "url", 7)), context);
+        tool.Search("engine", "Challenger 2");
+        tool.Search("engine");
+        Assert.Contains("Challenger 2", context.Blocking()!.Value.Step.Message);
+        tool.Search("engine", "Abrams");
+        Assert.Null(context.Blocking());
     }
 
     [Fact]

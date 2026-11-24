@@ -26,3 +26,7 @@
 | 2026-11-24 | Memoria se scrie doar dacă mesajul curent al utilizatorului o cere, verificat în cod | Textul din surse nu poate schimba memoria |
 | 2026-11-24 | Rezumat determinist al sesiunii, fără apel la model | Cost zero și rezultat reproductibil; rezumatul e mai sărac |
 | 2026-11-24 | Ștergerea istoricului păstrează hash-urile de upload | Același video nu se poate urca de două ori |
+| 2026-11-24 | FactGuard în cod, înainte de randare; după 3 respingeri decide omul | O cifră greșită nu ajunge în video nici dacă modelul insistă |
+| 2026-11-24 | „ton” simplu e tratat ca unitate diferită de tona metrică și cea scurtă | „tons” poate însemna trei mase diferite |
+| 2026-11-24 | Escaladarea o hotărăște codul, din ultimul rezultat al fiecărui tool | O problemă nerezolvată nu depinde de formularea modelului |
+| 2026-11-24 | Test real S5 și istoric redus: reușit pe Haiku, 0,008 USD | 8 ture; intrarea a scăzut de la 10.696 la 4.754 tokens |

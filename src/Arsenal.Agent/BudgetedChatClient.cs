@@ -10,7 +10,8 @@ namespace Arsenal.Agent;
 /// notează costul după. Dacă apelul eșuează fără date de consum, notează estimarea maximă;
 /// excepție fac cererile respinse de server (4xx) înainte de orice răspuns.
 /// </summary>
-public sealed class BudgetedChatClient(IChatClient inner, CostLedger ledger, string model, int maxOutputTokens)
+public sealed class BudgetedChatClient(IChatClient inner, CostLedger ledger, string model, int maxOutputTokens,
+    Action<ChatOptions>? onCall = null)
     : DelegatingChatClient(inner)
 {
     private const int RequestOverheadTokens = 1000;
@@ -20,6 +21,7 @@ public sealed class BudgetedChatClient(IChatClient inner, CostLedger ledger, str
     {
         var list = messages.ToList();
         var limited = Limit(options);
+        onCall?.Invoke(limited);
         var estimate = EstimateInput(list, limited);
         ledger.EnsureCanSpend(ModelPricing.Cost(model, estimate, maxOutputTokens));
         UsageDetails? usage = null;
@@ -47,6 +49,7 @@ public sealed class BudgetedChatClient(IChatClient inner, CostLedger ledger, str
     {
         var list = messages.ToList();
         var limited = Limit(options);
+        onCall?.Invoke(limited);
         var estimate = EstimateInput(list, limited);
         ledger.EnsureCanSpend(ModelPricing.Cost(model, estimate, maxOutputTokens));
         UsageDetails? usage = null;

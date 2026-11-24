@@ -21,29 +21,43 @@ public sealed record GraphicRow(string Label, string Value, string Unit);
 public sealed record GraphicItem(string Name, string Value);
 public sealed record GraphicEvent(string Year, string Text);
 
-[Description("Type is one of: dossier (kicker, name, 1-3 facts), stats (title, 2-4 rows), compare (title, unit, 2-4 items), "
-    + "timeline (title, 2-4 events), scale (name, lengthM). Fill only the fields of that type.")]
 public sealed record GraphicSpec(
+    [property: Description("Exactly one of: dossier (kicker, name, facts: 1-3 texts of max 24 characters), stats (title, rows: 2-4, "
+        + "every value a figure), compare (title, unit, items: 2-4, every value a figure), timeline (title, events: 2-4), "
+        + "scale (name, lengthM). Fill only the fields of that type; other texts have max 48 characters.")]
     string Type, string? Kicker = null, string? Name = null, IReadOnlyList<string>? Facts = null, string? Title = null,
     string? Unit = null, IReadOnlyList<GraphicRow>? Rows = null, IReadOnlyList<GraphicItem>? Items = null,
     IReadOnlyList<GraphicEvent>? Events = null, double? LengthM = null);
+
+public sealed record FactClaim(
+    [property: Description("The figure as shown, for example 63 or 4,520.")] string Value,
+    [property: Description("Unit as in the fragment, for example ST, t, lb, mph; empty for years and counts.")] string Unit,
+    [property: Description("Variant the figure belongs to, for example M1A1; null if none.")] string? Variant,
+    string ChunkId);
+
+public static class RenderLimits
+{
+    public const int MaxFactFailures = 3;
+}
 
 public sealed record ScenarioScene(
     [property: Description("Text typed on screen, 6-16 words.")] string Text,
     [property: Description("mediaId from search_military_media. With a graphic it must be an image, used as background.")] string? MediaId,
     [property: Description("Optional graphic instead of photo or video. Not allowed in the first scene.")] GraphicSpec? Graphic,
-    [property: Description("chunkIds from search_military_facts that support every fact in this scene.")] IReadOnlyList<string> ChunkIds);
+    [property: Description("chunkIds from search_military_facts that support every fact in this scene.")] IReadOnlyList<string> ChunkIds,
+    [property: Description("One claim for every figure shown in this scene (text, graphic; hook in scene 1).")] IReadOnlyList<FactClaim> Claims);
 
 public sealed record Scenario(
-    [property: Description("Small hook line, max 30 characters.")] string HookSmall,
-    [property: Description("Big hook line, max 22 characters.")] string HookBig,
+    [property: Description("Small hook line. HARD LIMIT 30 characters, count them; 2 to 4 words.")] string HookSmall,
+    [property: Description("Big hook line. HARD LIMIT 22 characters, count them; 1 to 3 words.")] string HookBig,
     IReadOnlyList<ScenarioScene> Scenes);
 
 public sealed record RenderedShort(string RenderId, double Seconds, string Sha256);
 
 /// <summary>Construiește un folder izolat pentru job și pornește rendererul.</summary>
 public sealed class RenderShortTool(
-    IRenderer renderer, IMediaCatalog media, string workFolder, Func<double> limit, string credit)
+    IRenderer renderer, IMediaCatalog media, string workFolder, Func<double> limit, string credit,
+    FactGuard guard, TaskContext context)
 {
     private const double WordsPerSecond = 2.2;
     private const double TailSeconds = 0.9;
@@ -68,11 +82,17 @@ public sealed class RenderShortTool(
             return Fail("invalid_scenes", "Scenariul are între 3 și 8 scene.");
         if (scenario.Scenes.Any(s => string.IsNullOrWhiteSpace(s.Text)))
             return Fail("invalid_scenes", "Fiecare scenă are text.");
-        // Verificarea valorilor în fragmente (FactGuard) vine în faza 6; aici cerem măcar o sursă.
-        var unsourced = scenario.Scenes.Select((s, i) => (Scene: s, Number: i + 1))
-            .FirstOrDefault(x => x.Scene.ChunkIds is not { Count: > 0 } && HasFigures(x.Scene));
-        if (unsourced.Scene is not null)
-            return Fail("missing_source", $"Scena {unsourced.Number} are cifre, dar niciun chunkId.");
+        if (scenario.HookSmall is not { Length: > 0 and <= 30 } || scenario.HookBig is not { Length: > 0 and <= 22 })
+            return Fail("invalid_hook", $"HookSmall are cel mult 30 de caractere (acum {scenario.HookSmall?.Length ?? 0}), HookBig cel mult 22 (acum {scenario.HookBig?.Length ?? 0}).");
+        if (!scenario.Scenes.Any(s => s.ChunkIds is { Count: > 0 }))
+            return Fail("missing_source", "Scenariul nu citează niciun fragment.");
+        var problems = guard.Check(scenario, context.RetrievedChunks);
+        if (problems.Count > 0)
+        {
+            context.CountFactFailure();
+            var code = problems.All(p => p.Contains("variant")) ? "ambiguous_fact" : "unsupported_fact";
+            return Fail(code, string.Join("; ", problems.Take(8)));
+        }
         var estimate = EstimateSeconds(scenario);
         if (estimate > maxSeconds)
             return Fail("too_long", $"Durata estimată e {estimate:F1} s, peste limita de {maxSeconds:F0} s. Scurtează textul.");
@@ -116,6 +136,7 @@ public sealed class RenderShortTool(
             };
             await File.WriteAllTextAsync(Path.Combine(folder, "job.json"), JsonSerializer.Serialize(job, Json), cancellationToken);
             var video = await renderer.RenderAsync(folder, maxSeconds, cancellationToken);
+            context.RenderId = id;
             return ToolResult<RenderedShort>.Ok(new RenderedShort(id, Math.Round(video.Seconds, 1), video.Sha256));
         }
         catch (RenderException e)
@@ -140,11 +161,19 @@ public sealed class RenderShortTool(
             ["length_m"] = spec.LengthM,
             ["image"] = image
         };
-        return all.Where(p => p.Value is not null).ToDictionary();
+        // Câmpurile altor tipuri sunt ignorate; un tip necunoscut îl respinge rendererul.
+        string[] allowed = spec.Type switch
+        {
+            "dossier" => ["kicker", "name", "facts"],
+            "stats" => ["title", "rows"],
+            "compare" => ["title", "unit", "items"],
+            "timeline" => ["title", "events"],
+            "scale" => ["name", "length_m"],
+            _ => []
+        };
+        if (spec.Type == "compare") all["unit"] ??= "";
+        return all.Where(p => p.Value is not null && (p.Key is "type" or "image" || allowed.Contains(p.Key))).ToDictionary();
     }
-
-    private static bool HasFigures(ScenarioScene scene) =>
-        scene.Text.Any(char.IsDigit) || scene.Graphic is not null;
 
     private static ToolResult<RenderedShort> Fail(string code, string message) => ToolResult<RenderedShort>.Fail(code, message);
 }

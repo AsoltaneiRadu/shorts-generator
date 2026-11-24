@@ -200,7 +200,7 @@ public sealed class MemoryTests : IDisposable
         store.SetPreference("max_seconds", "30");
         var model = new RecordingModel();
         var ledger = new CostLedger(Path.Combine(_folder, "cost.jsonl"), "test", 1m, 1m);
-        var agent = new ExplainerAgent(model, new AgentSettings { ApiKey = "x" }, ledger, _ => { }, new UserTurn(),
+        var agent = new ExplainerAgent(model, new AgentSettings { ApiKey = "x" }, ledger, _ => { }, new UserTurn(), new TaskContext(20),
             () => Preferences.Describe(store));
         var session = await agent.NewSessionAsync();
         for (var i = 1; i <= ExplainerAgent.MaxTurns + 2; i++) await agent.RunAsync($"question {i}", session, _ => { });

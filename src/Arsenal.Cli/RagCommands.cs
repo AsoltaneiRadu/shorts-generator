@@ -126,5 +126,5 @@ internal static class RagCommands
         }
     }
 
-    private static List<Chunk> Load() => [.. WikipediaIngestor.LoadArticles(Articles).SelectMany(Chunker.Split)];
+    public static List<Chunk> Load() => [.. WikipediaIngestor.LoadArticles(Articles).SelectMany(Chunker.Split)];
 }

@@ -48,6 +48,7 @@ var settings = defaults with
     ApiKey = config["Anthropic:ApiKey"] ?? "",
     Model = config["Anthropic:Model"] ?? defaults.Model,
     MaxIterations = config.GetValue("Agent:MaxIterations", defaults.MaxIterations),
+    MaxToolCalls = config.GetValue("Agent:MaxToolCalls", defaults.MaxToolCalls),
     CostStage = config["Cost:Stage"] ?? defaults.CostStage,
     StageCapUsd = config.GetValue("Cost:StageCapUsd", defaults.StageCapUsd),
     TotalCapUsd = config.GetValue("Cost:TotalCapUsd", defaults.TotalCapUsd)
@@ -75,13 +76,13 @@ var (embedder, search) = RagCommands.Open();
 using var _ = embedder;
 var memory = new MemoryStore("data/memory.db");
 var turn = new UserTurn();
-var agent = new ExplainerAgent(model, settings, ledger, line => Console.WriteLine($"\n{line}"), turn,
-    () => Preferences.Describe(memory),
-    new PublishHistoryTool(memory).Create(), new SearchFactsTool(search).Create(),
-    new ManageMemoryTool(memory, turn, Confirm).Create());
+var context = new TaskContext(settings.MaxToolCalls);
+var dryRun = args.Contains("--dry-run");
+var agent = new ExplainerAgent(model, settings, ledger, line => Console.WriteLine($"\n{line}"), turn, context,
+    () => Preferences.Describe(memory), AgentTools.Create(search, memory, turn, context, Confirm, dryRun));
 var session = await agent.NewSessionAsync();
 
-Console.WriteLine($"Preferințe: {Preferences.Describe(memory)}");
+Console.WriteLine($"Preferințe: {Preferences.Describe(memory)}{(dryRun ? " · dry-run" : "")}");
 Console.WriteLine($"Arsenal Files · {settings.Model} · cheltuit {ledger.TotalSpent:F4} USD · „exit” pentru ieșire");
 while (true)
 {
@@ -91,12 +92,13 @@ while (true)
     if (string.IsNullOrWhiteSpace(prompt)) continue;
 
     var outcome = await agent.RunAsync(prompt, session, Console.Write);
+    memory.LogTask(prompt, outcome.Kind.ToString(), context.Steps.Count);
     Console.WriteLine();
     if (outcome.Kind != TaskOutcomeKind.Completed)
     {
         Console.WriteLine($"[{outcome.Kind}] {outcome.Escalation?.Missing ?? outcome.Summary}");
         if (outcome.Escalation is { } escalation)
-            Console.WriteLine($"Opțiuni: {string.Join("; ", escalation.Options)}");
+            Console.WriteLine($"Încercat: {string.Join(", ", escalation.Attempted)}\nOpțiuni: {string.Join("; ", escalation.Options)}");
     }
     Console.WriteLine($"[cost] etapă {ledger.StageSpent:F4} / {settings.StageCapUsd:F2} USD, total {ledger.TotalSpent:F4}");
 }

@@ -54,6 +54,15 @@ public sealed class ProcessRenderer(RendererOptions options) : IRenderer
         }
     }
 
+    /// <summary>Aplică regulile rendererului fără să randeze.</summary>
+    public async Task CheckAsync(string folder, CancellationToken cancellationToken)
+    {
+        var run = await RunAsync(options.Python, ["-I", "-B", options.Script, "--check", "--input", Path.Combine(folder, "job.json")],
+            TimeSpan.FromMinutes(1), cancellationToken);
+        if (run.ExitCode == InvalidJob) throw new RenderException("invalid_job", InvalidReason(run.Error));
+        if (run.ExitCode != 0) throw new RenderException("render_failed", "Verificarea jobului a eșuat.");
+    }
+
     private async Task<double> ProbeAsync(string path, double maxSeconds, CancellationToken cancellationToken)
     {
         var run = await RunAsync(options.Ffprobe,

@@ -12,7 +12,7 @@ public sealed class AgentTests : IDisposable
 {
     private readonly string _path = Path.Combine(Path.GetTempPath(), $"arsenal-{Guid.NewGuid():N}.jsonl");
     private readonly List<string> _log = [];
-    private static readonly AgentSettings Settings = new() { ApiKey = "test", TimeoutSeconds = 1 };
+    private static readonly AgentSettings Settings = new() { ApiKey = "test", TaskTimeoutMinutes = 1 / 60.0 };
 
     private readonly string _db = Path.Combine(Path.GetTempPath(), $"arsenal-{Guid.NewGuid():N}.db");
 
@@ -30,8 +30,8 @@ public sealed class AgentTests : IDisposable
         store.RecordApproval("h", "a", true, "", TimeSpan.Zero);
         store.ReserveUpload("h");
         store.CompleteUpload("h", "v", "M1 Abrams");
-        var agent = new ExplainerAgent(model, Settings, ledger, _log.Add, new UserTurn(), () => "none",
-            new PublishHistoryTool(store).Create());
+        var agent = new ExplainerAgent(model, Settings, ledger, _log.Add, new UserTurn(), new TaskContext(Settings.MaxToolCalls), () => "none",
+            new AgentTool(new PublishHistoryTool(store).Create(), TimeSpan.FromSeconds(10)));
         return await agent.RunAsync("Propune un subiect", await agent.NewSessionAsync(), _ => { });
     }
 
@@ -83,7 +83,7 @@ public sealed class AgentTests : IDisposable
     {
         var ledger = Ledger();
         var outcome = await Run(new FakeModel([new TextContent("x")]) { Delay = TimeSpan.FromSeconds(30) }, ledger);
-        Assert.Equal(TaskOutcomeKind.Failed, outcome.Kind);
+        Assert.Equal(EscalationReason.BudgetReached, outcome.Escalation?.Reason);
         Assert.True(ledger.StageSpent >= ModelPricing.Cost(Settings.Model, 0, Settings.MaxOutputTokens));
     }
 
@@ -113,8 +113,48 @@ public sealed class AgentTests : IDisposable
     public async Task IterationLimit_StopsEndlessToolCalls()
     {
         var model = new FakeModel([Call("get_publish_history", []), Usage(10, 1)]) { RepeatLast = true };
-        await Run(model, Ledger());
-        Assert.InRange(model.Calls, 2, Settings.MaxIterations + 1);
+        var outcome = await Run(model, Ledger(1m));
+        Assert.InRange(model.Calls, Settings.MaxIterations, Settings.MaxIterations + 1);
+        Assert.Equal(EscalationReason.BudgetReached, outcome.Escalation?.Reason);
+    }
+
+    [Fact]
+    public async Task ToolLimit_StopsWithPartialResult()
+    {
+        AIContent[] burst = [.. Enumerable.Range(0, 8).Select(_ => Call("get_publish_history", []))];
+        var model = new FakeModel([new TextContent("Plan: verific."), .. burst, Usage(10, 1)]) { RepeatLast = true };
+        var outcome = await Run(model, Ledger(1m));
+        Assert.Equal(TaskOutcomeKind.Partial, outcome.Kind);
+        Assert.Equal(Settings.MaxToolCalls, outcome.Escalation?.Attempted.Count);
+        Assert.Equal(3, model.Calls);
+    }
+
+    [Fact]
+    public async Task InsufficientMedia_EscalatesWithContext()
+    {
+        var context = new TaskContext(20);
+        var tool = AIFunctionFactory.Create(() => ToolResult<string>.Fail("insufficient_media", "Doar 2 materiale."), "search_military_media");
+        var model = new FakeModel([Call("search_military_media", []), Usage(10, 1)], [new TextContent("Nu am destule imagini."), Usage(10, 1)]);
+        var agent = new ExplainerAgent(model, Settings, Ledger(), _log.Add, new UserTurn(), context, () => "none",
+            new AgentTool(tool, TimeSpan.FromSeconds(5)));
+        var outcome = await agent.RunAsync("Clip despre Maus", await agent.NewSessionAsync(), _ => { });
+        Assert.Equal(TaskOutcomeKind.Escalated, outcome.Kind);
+        Assert.Equal(EscalationReason.InsufficientMedia, outcome.Escalation?.Reason);
+        Assert.Equal("Doar 2 materiale.", outcome.Escalation?.Missing);
+        Assert.Contains("search_military_media: insufficient_media", outcome.Escalation!.Attempted);
+    }
+
+    [Fact]
+    public async Task ResolvedProblem_DoesNotEscalate()
+    {
+        var calls = 0;
+        var tool = AIFunctionFactory.Create(
+            () => calls++ == 0 ? ToolResult<string>.Fail("no_results", "nimic") : ToolResult<string>.Ok("fapt"), "search_military_facts");
+        var model = new FakeModel([Call("search_military_facts", []), Usage(1, 1)], [Call("search_military_facts", []), Usage(1, 1)],
+            [new TextContent("Răspuns."), Usage(1, 1)]);
+        var agent = new ExplainerAgent(model, Settings, Ledger(), _log.Add, new UserTurn(), new TaskContext(20), () => "none",
+            new AgentTool(tool, TimeSpan.FromSeconds(5)));
+        Assert.Equal(TaskOutcomeKind.Completed, (await agent.RunAsync("x", await agent.NewSessionAsync(), _ => { })).Kind);
     }
 
     [Fact]
@@ -136,7 +176,7 @@ public sealed class AgentTests : IDisposable
     {
         var tool = new LoggedFunction(
             AIFunctionFactory.Create(string () => throw new IOException("C:\\secret"), "broken"),
-            _log.Add, TimeSpan.FromSeconds(5));
+            _log.Add, TimeSpan.FromSeconds(5), new TaskContext(20));
         var result = Assert.IsType<ToolResult<object>>(await tool.InvokeAsync());
         Assert.Equal("tool_error", result.ErrorCode);
         Assert.DoesNotContain(_log, l => l.Contains("secret"));
@@ -181,7 +221,9 @@ public sealed class AgentTests : IDisposable
             await Task.Delay(Delay, cancellationToken);
             if (Error is not null) throw Error;
             var reply = RepeatLast ? replies[^1] : replies[index];
-            yield return new ChatResponseUpdate(ChatRole.Assistant, [.. reply]) { FinishReason = Finish };
+            // Framework-ul marchează apelurile rezolvate, deci fiecare răspuns are obiecte noi.
+            AIContent[] fresh = [.. reply.Select(c => c is FunctionCallContent f ? Call(f.Name, new(f.Arguments ?? new Dictionary<string, object?>())) : c)];
+            yield return new ChatResponseUpdate(ChatRole.Assistant, fresh) { FinishReason = Finish };
         }
 
         public Task<ChatResponse> GetResponseAsync(

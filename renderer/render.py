@@ -41,7 +41,8 @@ def check(condition, message):
 
 
 def text(value, name, limit):
-    check(isinstance(value, str) and 0 < len(value.strip()) <= limit, f"{name}: text între 1 și {limit} caractere")
+    check(isinstance(value, str) and 0 < len(value.strip()) <= limit,
+          f"{name}: text între 1 și {limit} caractere, are {len(value) if isinstance(value, str) else 0}")
     check(not any(ord(c) < 32 for c in value), f"{name}: caractere de control")
     return value.strip()
 
@@ -71,7 +72,7 @@ def media(folder, name, kinds):
 
 
 def graphic(spec, folder):
-    check(isinstance(spec, dict) and isinstance(spec.get("type"), str) and spec["type"] in GRAPHIC_KEYS, "graphic: tip necunoscut")
+    check(isinstance(spec, dict) and isinstance(spec.get("type"), str) and spec["type"] in GRAPHIC_KEYS, f"graphic: tip necunoscut, permise: {sorted(GRAPHIC_KEYS)}")
     kind = spec["type"]
     keys(spec, GRAPHIC_KEYS[kind] | {"type", "image"}, GRAPHIC_KEYS[kind], "graphic")
     out = {"type": kind}
@@ -190,13 +191,19 @@ def render(job, output):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", required=True)
-    parser.add_argument("--output", required=True)
+    parser.add_argument("--output")
+    parser.add_argument("--check", action="store_true", help="doar validează jobul")
     args = parser.parse_args()
     sys.stderr.reconfigure(encoding="utf-8")
     try:
         job = load(args.input)
     except InvalidJob as error:
         print(f"invalid: {error}", file=sys.stderr)
+        return 2
+    if args.check:
+        return 0
+    if not args.output:
+        print("invalid: lipsește --output", file=sys.stderr)
         return 2
     output = Path(args.output).resolve()
     if output.parent != Path(args.input).resolve().parent or output.suffix != ".mp4":

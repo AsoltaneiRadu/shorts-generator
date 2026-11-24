@@ -2,7 +2,7 @@
 
 Agent AI care va produce Shorts educative despre echipamente militare, cu fapte citate și imagini cu licență liberă, și le va încărca privat pe YouTube după aprobarea omului.
 
-Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 5. Agent în consolă, cu căutare în corpus (evaluarea RAG nu e încheiată); randarea, căutarea de imagini și candidații funcționează separat, încă nelegate la agent; apelul real e verificat ([rezultate](docs/claude-spike.md)).
+Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 6. Agent în consolă, cu căutare în corpus (evaluarea RAG nu e încheiată); randarea, imaginile și candidații sunt legate la agent; upload-ul lipsește; apelul real e verificat ([rezultate](docs/claude-spike.md)).
 
 ## Instalare
 
@@ -47,6 +47,10 @@ renderer/.venv/Scripts/python.exe -m pip install -r renderer/requirements.txt
 ## Imagini și candidați
 
 `-- media "M1 Abrams"` caută pe Wikimedia Commons și afișează atribuirile; `-- candidates 2026-12-17 7` caută aniversări. Se acceptă doar domeniu public, CC0 și CC BY; CC BY-SA este respins, fiindcă montajul ar trebui publicat sub aceeași licență. Licența vine din metadatele Commons, care pot conține greșeli. Nu avem încă videoclipuri (DVIDS).
+
+## Agentul
+
+`dotnet run --project src/Arsenal.Cli -- --dry-run` rulează agentul fără randare reală (modelul și sursele externe rămân reale, deci consumă credit). Buget per sarcină: 12 iterații, 20 de apeluri de tool, 20 de minute. FactGuard verifică cifrele, unitățile și variantele față de fragmentele citate; nu verifică sensul afirmațiilor fără cifre.
 
 ## Memorie
 

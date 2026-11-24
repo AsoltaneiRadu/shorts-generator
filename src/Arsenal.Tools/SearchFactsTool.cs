@@ -10,7 +10,7 @@ public sealed record FactHit(
 
 public sealed record FactHits(IReadOnlyList<FactHit> Hits, bool Reformulated);
 
-public sealed class SearchFactsTool(FactSearch search)
+public sealed class SearchFactsTool(FactSearch search, TaskContext context)
 {
     private const int MaxQuery = 300;
 
@@ -31,11 +31,17 @@ public sealed class SearchFactsTool(FactSearch search)
 
         string? title = null;
         if (!string.IsNullOrWhiteSpace(equipment) && (title = search.Resolve(equipment)) is null)
+        {
+            context.MissingEquipment = equipment.Length <= 60 ? equipment : equipment[..60];
             return ToolResult<FactHits>.Fail("unknown_equipment", "Echipamentul nu este în corpus sau numele e ambiguu.");
+        }
 
         var result = search.Search(query, topK, title, string.IsNullOrWhiteSpace(variant) ? null : variant.Trim());
         if (result.Hits.Count == 0 || result.Hits[0].Score < FactSearch.IrrelevantBelow)
             return ToolResult<FactHits>.Fail("no_results", "Niciun fragment suficient de relevant.");
+        // Un nume corectat rezolvă problema; o căutare fără echipament, nu.
+        if (title is not null) context.MissingEquipment = null;
+        context.Retrieved(result.Hits.Select(h => h.Chunk.Id));
         return ToolResult<FactHits>.Ok(new FactHits(
             [.. result.Hits.Select(h => new FactHit(h.Chunk.Id, h.Chunk.Equipment, h.Chunk.Variant, h.Chunk.Section,
                 h.Chunk.Text, h.Chunk.Url, h.Chunk.RevisionId, Math.Round(h.Score, 3)))],
