@@ -1,0 +1,111 @@
+{
+  "Title": "Wright Model A",
+  "Url": "https://en.wikipedia.org/wiki/Wright_Model_A",
+  "RevisionId": 1382113061,
+  "RevisionDate": "2026-10-26T17:56:05+00:00",
+  "License": "CC BY-SA 4.0",
+  "Aliases": [],
+  "Specs": [
+    {
+      "Name": "name",
+      "Value": "Wright Model A/Military Flyer"
+    },
+    {
+      "Name": "type",
+      "Value": "Demonstrator/trainer"
+    },
+    {
+      "Name": "manufacturer",
+      "Value": "Wright Company"
+    },
+    {
+      "Name": "first flight",
+      "Value": "1908"
+    },
+    {
+      "Name": "number built",
+      "Value": "60"
+    },
+    {
+      "Name": "variants",
+      "Value": "Wright Model B"
+    },
+    {
+      "Name": "crew",
+      "Value": "2"
+    },
+    {
+      "Name": "length ft",
+      "Value": "30"
+    },
+    {
+      "Name": "length in",
+      "Value": "8"
+    },
+    {
+      "Name": "span ft",
+      "Value": "36"
+    },
+    {
+      "Name": "span in",
+      "Value": "5"
+    },
+    {
+      "Name": "height ft",
+      "Value": "8"
+    },
+    {
+      "Name": "height in",
+      "Value": "0"
+    },
+    {
+      "Name": "empty weight lb",
+      "Value": "740"
+    },
+    {
+      "Name": "gross weight lb",
+      "Value": "1263"
+    },
+    {
+      "Name": "eng1 number",
+      "Value": "1"
+    },
+    {
+      "Name": "eng1 name",
+      "Value": "Wright Vertical 4"
+    },
+    {
+      "Name": "eng1 type",
+      "Value": "4-cylinder water-cooled in-line piston engine"
+    },
+    {
+      "Name": "eng1 hp",
+      "Value": "35"
+    },
+    {
+      "Name": "prop blade number",
+      "Value": "2"
+    },
+    {
+      "Name": "prop name",
+      "Value": "Painted spruce elliptical propellers"
+    },
+    {
+      "Name": "prop dia ft",
+      "Value": "8"
+    },
+    {
+      "Name": "prop dia in",
+      "Value": "8"
+    },
+    {
+      "Name": "prop dia note",
+      "Value": "(2 of, rotating in opposite directions)"
+    },
+    {
+      "Name": "max speed mph",
+      "Value": "42"
+    }
+  ],
+  "Text": "The Wright Model A is an early aircraft produced by the Wright Brothers in the United States beginning in 1906. \nIt was a development of their Flyer III airplane of 1905. The Wrights built about seven Model A aircraft in their bicycle shop during the period 1906–1907, in which they did no flying. One of these was shipped to Le Havre in 1907 in order to demonstrate it to the French. The Model A had a 35-horsepower (26 kW) 4 cylinder engine with twin wooden propellers and controls adapted for upright seating for two. Except for the seats and control levers, it was identical to the 1905 airplane. The Model A was the first aircraft the Wrights offered for sale and the first aircraft design to enter serial production anywhere in the world. Apart from the seven machines the Wrights built themselves in 1906–1907, they sold licenses for production in Europe with the largest number of Model A's actually being produced in Germany by Flugmaschine Wright GmbH, which built about 60 examples.\nThe 1909 Military Flyer was a one-of-a-kind Model A. With wings shortened two feet, higher skid undercarriage and the same engine salvaged from the 1908 Wright Military Flyer wrecked at Fort Myer, it differed from the standard Wright A in size and was faster. The aircraft was demonstrated at Fort Myer, Virginia, beginning June 28, 1909 for the Aeronautical Division of the U.S. Army Signal Corps, which offered a contract of $25,000 ($895,833 in 2022 dollars) for an aircraft capable of flying at 40 miles per hour (64 km/h), with two people on board, and a distance of 125 miles (201 km). After rigorous trials the Signal Corps accepted the airplane as \"Signal Corps (S.C.) No. 1\", August 2, 1909, and paid the brothers $30,000 ($1,075,000 in 2022 US dollars).\n\n\n== Engineering design and innovation ==\nThe Wright Model A represented a major step in the development of systematic engineering. The brothers studied prior aeronautical work and experimented with their own models. To test wing designs, they built a small wind tunnel, one of the earliest such devices, which gave them pioneering insight into lift, drag, and thrust. The Wrights differed from their contemporaries, who repeatedly attempted full scale flights before validating their designs.\nThe Wrights introduced an innovative control system which consisted of separate pitch, roll, and yaw control surfaces. The Model A's combination of wing warping for roll control, forward elevator for pitch control, and rear rudder for yaw control enabled stable controlled flight. \nModern study of the Wright Flyer III, which was a prototype for the Model A, illustrates the Wrights' data-driven methodology. Researchers examined the handling challenges of the Flyer III in 1904-1905. These studies showed that changes the Wrights made to wing camber, rudder linkage, and center of gravity significantly improved controllability. The Model A was not a random design, but rather, was a product created through experimentation, based on aerodynamic principles. It represents the Wrights' transition from inventors to engineers.\n\n\n== Designation ==\nThe aircraft were not referred to as 'Model A' by the Wrights, but the term was likely created by the U.S. Army after purchasing a Flyer of 1909 and purchasing later Model B's. At different times prior to 1909 the aircraft were called the following: 'Wilbur Wright machine', 'Wright 1905 Flyer', and by later surviving Wright pilots and personnel 'twin-propellered Wright with head' ('the head' referring to the front elevator). As more Wright models were built after 1910 their natural designations became B, C, D etc. to differentiate one model from the other. Later aviation historians and biographers continued with 'Model A' in providing a chronological timeline for each of the different model of Wright aircraft.\n\n\n== Testing and development process ==\nAfter 1905, the Wright brothers conducted multiple field tests trying to improve the Model A, they did this by learning from earlier failures and successful glider experiments. Modern accounts show that the testing from 1908 to 1909, was one of the earliest applications of evolved prototypes in aviation history. The brothers focused on testing to measure the performance of consistency, endurance, and control responsiveness. They did this through fieldwork that was combined with ground testing and repeated flight trials. Due to the brothers' knowledge and efforts, the Model A was able to become commercially successful, the first aircraft to enter small batch manufacturing. \nEngineering experts suggest that through these tests they saw that the brothers had a high emphasis on safety and reliability. For example, the brothers compared data from their wind tunnel experiments to actual flight performances, allowing them to adjust propeller pitches, engine torque and control sensitivity. Through the left behind aeronautical journals of the brothers that were reconstructed, it is shown their process is further backed up by how they learned lessons from early flight. This showed them instabilities they were able to redesign such as the rudder control system, enhanced elevator authority, and redistributed weight to prevent pitch oscillations. These tests were crucial for the military trials at Fort Myers, which is where the Model A was shown as acceptable to meet the U.S. Army Signal Corps’ requirements.\nThe army’s requirements for a suitable and sustainable flight was to have a good fixed speed and distance. Therefore this is what the Wrights focused on in the Model A, promoting efficiency and structural durability. Due to the aircraft, the Signal Corps No. 1 was designed which became the first military airplane accepted into service. This was to show the Wrights design and testing methods, aligned with those of professional engineering standards.\n\n\n== Individual control arrangement ==\n\nWilbur and Orville Wright devised slightly different flight controls in the Model A airplanes they flew separately in France and the United States for their 1908 and 1909 public demonstrations. The Smithsonian Institution's National Air and Space Museum refers to \"The Wilbur Method\" and \"The Orville Method\". In the Wilbur Method, the roll and yaw controls were combined on the same lever at the pilot's right hand. A forward-backward movement controlled the rudder, while a sideways or left-and-right motion controlled wing-warping. In the Orville Method, moving the stick controlled wing-warping, while a knob atop the stick controlled the rudder. In both methods the left-hand lever operated the forward elevator to control pitch. Wilbur trained French and Italian pilots using his method, and Orville trained German pilots while in Germany in 1909 for the Wright GmbH as well as American pilots at the Wright Company flight school using his method.\n\n\n== Surviving aircraft ==\n\nWright Flyer III was itself the prototype in 1908. Flyer III was restored in the late 1940s back into its original 1905 configuration.\nThe original  Wright Military Model A plane (Signal Corps No. 1) is now on display at the National Air and Space Museum in Washington, DC. S.C. No. 1 had been significantly modified by the addition of wheels for landing gear and the movement of the elevators, but was restored by the Wright Company to its original configuration before donation to the museum. It is displayed in much the original condition as when the Smithsonian received it in October 1911. The aircraft was displayed in the National History Museum, then protected in Luray, Virginia during WWII, and is now in the Early Flight gallery in the Air and Space Museum.\nThe only original standard Model A to survive, and the sole surviving original Dayton-built example, is the one Orville Wright used to demonstrate at Tempelhof, Germany, in September 1909. Donated by August Scherl, it resides in the Deutsches Museum, Munich. The engine is French-made, from fr:Bariquand et Marre.\n\n\n== Legacy ==\nThe Wright brothers Model A had a major influence far beyond the lifespan of the aircraft. As chronicled in Ian Mackersey’s “The Wright Brothers : The Aviation Pioneers Who Changed the World\", the Model A helped influence the early evolution of military and commercial aviation. Due to the licensing and distribution of the aircraft, this allowed for Europe's rapid growth in their early aviation industry. This was particularly shown through Germany’s Flugmaschine Wright GmbH, which produced approximately sixty units. These aircraft, allowed for a training foundation of many of Europe’s first pilots and engineers. This created an acceleration of aeronautical research and cross national collaborations. \nThe Model A’s configuration also contributed to the introduced design standards which stayed constant throughout the first generation of powered aircraft. Through their usage of lightweight materials, dual propellers, and a forward-mounted elevator system which demonstrated the viability of logical weight distribution and aerodynamic control. These concepts are what led to the Wrights' later model called the Wright Model B. Additionally, the Wrights' commitment to data collection and intellectual design, set an example for the later generation of simulations, models, and testing that continue to be developed in aerospace technology today.\nBeyond the Model A’s major importance in engineering, it also holds historical significance as the embodiment of the Wright brothers, reflecting their philosophy of innovation through logical experiments. Through their design methods, persistence over failure, and reliance on scientific testing over intuition, continue to be foundational lessons in engineering education. Lots of historians consider their process the first instance of applying what is called system engineering to flight technology. The aircraft's legacy is not only shown in museums and replicas but also in modern engineering values showing where the Wright's integrated creativity, analysis, and precision still continue to be a model for ambitious engineers.\n\n\n== Reproductions ==\nAn exact reproduction of the 1909 Military Flyer is on display in the National Museum of the United States Air Force in Dayton, Ohio. This reproduction was constructed in 1955 by museum personnel. It is equipped with an original engine personally donated for the reproduction by Orville Wright, while the chains, sprockets, and propellers were all donated by the heirs of the Wright estate, and have been added to the replica as they have been received and restored.\nIn 2008 Ken Hyde built an exact replica of the original 1908 Wright Military Flyer which itself was one of the Dayton 7. This was for the 100th anniversary and remembrance of Orville Wright's first trip to Fort Myer and also the death of Thomas Selfridge. Hyde has said in press reports that his reproduction is flyable but for now it will only exist in static display.\n\n\n== Operators ==\n United States of America\nAeronautical Division, U.S. Signal Corps\n\n\n== Specifications (Wright Military Flyer) ==\nData from US Army Aircraft 1908–1946General characteristics\nCrew: 2\nLength: 30 ft 8 in (9.35 m)\nWingspan: 36 ft 5 in (11.10 m)\nHeight: 8 ft 0 in (2.44 m)\nEmpty weight: 740 lb (336 kg)\nGross weight: 1,263 lb (573 kg)\nPowerplant: 1 × Wright Vertical 4 4-cylinder water-cooled in-line piston engine, 35 hp (26 kW)\nPropellers: 2-bladed Painted spruce elliptical propellers, 8 ft 8 in (2.64 m) diameter (2 of, rotating in opposite directions)\nPerformance\n\nMaximum speed: 42 mph (68 km/h, 36 kn)\n\n\n== See also ==\n\nRelated development\n\nBritish Army Aeroplane No 1 – designed and built by Samuel Cody (1908)\nGrade monoplane\n1902 Glider\nWright Flyer\nFlyer II\nFlyer III\nWright Model B\nEarly flying machines\n\n\n== References ==\nNotes\n\nBibliography\naeroflight.co.uk\nUnited States Air Force Museum (1975 edition)\n\n\n== External links ==\n\n1909 Wright Military Flyer Archived 2020-02-12 at the Wayback Machine, National Air and Space Museum collections database\nManny Gorin Wright Brothers Glass Plate Negatives Collection, from The Museum of Flight Digital Collections\nReplica at the National Museum of the United States Air Force\nUnder the Hood of a Wright Flyer Smithsonian online version of magazine November 1, 2006\nEngine start Youtube video of Ken Hyde's reproduction 1908 Wright Model A Military Flyer.\nWright Brother Flight Logs Archived 2012-09-20 at the Wayback Machine"
+}

@@ -1,0 +1,304 @@
+[
+  {
+    "title": "AK-47",
+    "aliases": []
+  },
+  {
+    "title": "Advanced Combat Helmet",
+    "aliases": []
+  },
+  {
+    "title": "Aegis Combat System",
+    "aliases": []
+  },
+  {
+    "title": "Antonov An-225 Mriya",
+    "aliases": [
+      "An-225 Mriya"
+    ]
+  },
+  {
+    "title": "Barrett M82",
+    "aliases": []
+  },
+  {
+    "title": "Bell Boeing V-22 Osprey",
+    "aliases": [
+      "V-22 Osprey"
+    ]
+  },
+  {
+    "title": "Bell UH-1 Iroquois",
+    "aliases": [
+      "UH-1 Huey"
+    ]
+  },
+  {
+    "title": "Bob Semple tank",
+    "aliases": []
+  },
+  {
+    "title": "Boeing AH-64 Apache",
+    "aliases": [
+      "AH-64 Apache"
+    ]
+  },
+  {
+    "title": "Boeing B-52 Stratofortress",
+    "aliases": [
+      "B-52 Stratofortress"
+    ]
+  },
+  {
+    "title": "Boeing C-17 Globemaster III",
+    "aliases": []
+  },
+  {
+    "title": "Boeing CH-47 Chinook",
+    "aliases": []
+  },
+  {
+    "title": "Boeing E-3 Sentry",
+    "aliases": [
+      "E-3 Sentry AWACS"
+    ]
+  },
+  {
+    "title": "Brodie helmet",
+    "aliases": []
+  },
+  {
+    "title": "Fairchild Republic A-10 Thunderbolt II",
+    "aliases": [
+      "A-10 Thunderbolt II"
+    ]
+  },
+  {
+    "title": "Focke-Wulf Fw 190",
+    "aliases": []
+  },
+  {
+    "title": "Hawker Siddeley Harrier",
+    "aliases": [
+      "Harrier Jump Jet"
+    ]
+  },
+  {
+    "title": "Hughes H-4 Hercules",
+    "aliases": [
+      "Spruce Goose"
+    ]
+  },
+  {
+    "title": "IS-2",
+    "aliases": []
+  },
+  {
+    "title": "Japanese battleship Yamato",
+    "aliases": [
+      "Yamato battleship"
+    ]
+  },
+  {
+    "title": "K2 Black Panther",
+    "aliases": []
+  },
+  {
+    "title": "K9 Thunder",
+    "aliases": []
+  },
+  {
+    "title": "Leopard 2",
+    "aliases": []
+  },
+  {
+    "title": "Lockheed C-5 Galaxy",
+    "aliases": [
+      "C-5 Galaxy"
+    ]
+  },
+  {
+    "title": "Lockheed F-117 Nighthawk",
+    "aliases": [
+      "F-117 Nighthawk"
+    ]
+  },
+  {
+    "title": "Lockheed Martin F-35 Lightning II",
+    "aliases": []
+  },
+  {
+    "title": "Lockheed SR-71 Blackbird",
+    "aliases": [
+      "SR-71 Blackbird"
+    ]
+  },
+  {
+    "title": "M1 Abrams",
+    "aliases": []
+  },
+  {
+    "title": "M1 Garand",
+    "aliases": []
+  },
+  {
+    "title": "M109 howitzer",
+    "aliases": []
+  },
+  {
+    "title": "M16 rifle",
+    "aliases": []
+  },
+  {
+    "title": "M247 Sergeant York",
+    "aliases": [
+      "Sgt. York air defense gun"
+    ]
+  },
+  {
+    "title": "M4 Sherman",
+    "aliases": []
+  },
+  {
+    "title": "M4 carbine",
+    "aliases": []
+  },
+  {
+    "title": "Mark I tank",
+    "aliases": []
+  },
+  {
+    "title": "McDonnell Douglas F-15 Eagle",
+    "aliases": [
+      "F-15 Eagle"
+    ]
+  },
+  {
+    "title": "McDonnell Douglas F-4 Phantom II",
+    "aliases": []
+  },
+  {
+    "title": "Messerschmitt Bf 109",
+    "aliases": []
+  },
+  {
+    "title": "Mikoyan-Gurevich MiG-21",
+    "aliases": [
+      "MiG-21"
+    ]
+  },
+  {
+    "title": "Mikoyan-Gurevich MiG-25",
+    "aliases": [
+      "MiG-25 Foxbat"
+    ]
+  },
+  {
+    "title": "Mil Mi-24",
+    "aliases": []
+  },
+  {
+    "title": "Mil Mi-8",
+    "aliases": []
+  },
+  {
+    "title": "North American P-51 Mustang",
+    "aliases": [
+      "P-51 Mustang"
+    ]
+  },
+  {
+    "title": "North American X-15",
+    "aliases": [
+      "X-15"
+    ]
+  },
+  {
+    "title": "North American XB-70 Valkyrie",
+    "aliases": [
+      "XB-70 Valkyrie"
+    ]
+  },
+  {
+    "title": "Ohio-class submarine",
+    "aliases": []
+  },
+  {
+    "title": "Panzer IV",
+    "aliases": []
+  },
+  {
+    "title": "Panzer VIII Maus",
+    "aliases": []
+  },
+  {
+    "title": "PzH 2000",
+    "aliases": []
+  },
+  {
+    "title": "Schwerer Gustav",
+    "aliases": []
+  },
+  {
+    "title": "Sukhoi Su-25",
+    "aliases": []
+  },
+  {
+    "title": "Sukhoi Su-27",
+    "aliases": []
+  },
+  {
+    "title": "Supermarine Spitfire",
+    "aliases": []
+  },
+  {
+    "title": "T-34",
+    "aliases": []
+  },
+  {
+    "title": "T-90",
+    "aliases": []
+  },
+  {
+    "title": "Tiger I",
+    "aliases": []
+  },
+  {
+    "title": "Tiger II",
+    "aliases": []
+  },
+  {
+    "title": "Tsar Tank",
+    "aliases": []
+  },
+  {
+    "title": "Tupolev Tu-95",
+    "aliases": []
+  },
+  {
+    "title": "Typhoon-class submarine",
+    "aliases": []
+  },
+  {
+    "title": "USS Gerald R. Ford",
+    "aliases": []
+  },
+  {
+    "title": "USS Iowa (BB-61)",
+    "aliases": []
+  },
+  {
+    "title": "USS Nimitz",
+    "aliases": []
+  },
+  {
+    "title": "Willys MB",
+    "aliases": [
+      "Willys MB Jeep"
+    ]
+  },
+  {
+    "title": "Wright Military Flyer",
+    "aliases": []
+  }
+]

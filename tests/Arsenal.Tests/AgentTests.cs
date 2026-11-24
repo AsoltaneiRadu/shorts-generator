@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using Anthropic.Exceptions;
 using Arsenal.Agent;
 using Arsenal.Core;
+using Arsenal.Tools;
 using Microsoft.Extensions.AI;
 
 namespace Arsenal.Tests;
@@ -18,7 +19,7 @@ public sealed class AgentTests : IDisposable
 
     private async Task<TaskOutcome> Run(FakeModel model, CostLedger ledger)
     {
-        var agent = new ExplainerAgent(model, Settings, ledger, _log.Add);
+        var agent = new ExplainerAgent(model, Settings, ledger, _log.Add, PublishHistoryTool.Create());
         return await agent.RunAsync("Propune un subiect", await agent.NewSessionAsync(), _ => { });
     }
 

@@ -1,6 +1,7 @@
 using System.Text;
 using Arsenal.Agent;
 using Arsenal.Core;
+using Arsenal.Tools;
 using Microsoft.Extensions.Configuration;
 
 Console.OutputEncoding = Encoding.UTF8;
@@ -12,6 +13,27 @@ var config = new ConfigurationBuilder()
     .AddUserSecrets<Program>(optional: true)
     .AddEnvironmentVariables("ARSENAL_")
     .Build();
+
+// Comenzile pentru corpus sunt locale, deci nu cer cheie.
+switch (args)
+{
+    case ["ingest"]:
+        await RagCommands.IngestAsync();
+        return 0;
+    case ["model"]:
+        await RagCommands.DownloadModelAsync();
+        return 0;
+    case ["index"]:
+        RagCommands.Index();
+        return 0;
+    case ["rag-check", var set]:
+        return RagCommands.Evaluate(set, checkOnly: true);
+    case ["rag-eval", var set]:
+        return RagCommands.Evaluate(set, checkOnly: false);
+    case ["search", var query]:
+        RagCommands.Search(query);
+        return 0;
+}
 
 var defaults = new AgentSettings();
 var settings = defaults with
@@ -42,7 +64,10 @@ if (args is ["spike"])
 }
 
 using var model = ExplainerAgent.CreateModel(settings);
-var agent = new ExplainerAgent(model, settings, ledger, line => Console.WriteLine($"\n{line}"));
+var (embedder, search) = RagCommands.Open();
+using var _ = embedder;
+var agent = new ExplainerAgent(model, settings, ledger, line => Console.WriteLine($"\n{line}"),
+    PublishHistoryTool.Create(), new SearchFactsTool(search).Create());
 var session = await agent.NewSessionAsync();
 
 Console.WriteLine($"Arsenal Files · {settings.Model} · cheltuit {ledger.TotalSpent:F4} USD · „exit” pentru ieșire");

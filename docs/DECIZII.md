@@ -12,3 +12,7 @@
 | 2026-11-24 | Haiku 5.5 la dezvoltare, Sonnet 5.5 pentru comparație; plafoane de cost în cod | Credit rămas: 3,52 USD |
 | 2026-11-24 | `FunctionInvokingChatClient` construit explicit, cu `UseProvidedChatClientAsIs` | Fixăm limita de iterații fără buclă proprie; bugetul vede fiecare apel |
 | 2026-11-24 | La reducerea istoricului scoatem blocurile de gândire | Altfel API-ul respinge cererea cu 400, pe Haiku și pe Sonnet |
+| 2026-11-24 | Embeddings `bge-small-en-v1.5`, nu un model multilingv | Corpusul e în engleză; 133 MB față de 470 MB |
+| 2026-11-24 | Căutare cosinus exactă în memorie | 3.071 fragmente; 11–17 ms pe căutare, măsurat |
+| 2026-11-24 | Filtrul de variantă acceptă și mențiunea ca termen întreg | Specificațiile listează toate variantele într-un fragment |
+| 2026-11-24 | Petru verifică și rulează evaluarea RAG; Radu răspunde de codul C1 | Împărțire reală a muncii |

@@ -33,7 +33,7 @@ internal static class Spike
             {
                 if (line.StartsWith("[tokens]")) tokens = line;
                 if (line.StartsWith("[tool]")) tools++;
-            });
+            }, PublishHistoryTool.Create());
             var before = ledger.TotalSpent;
             var watch = Stopwatch.StartNew();
             var outcome = await agent.RunAsync(Prompts[i], await agent.NewSessionAsync(), _ => { });

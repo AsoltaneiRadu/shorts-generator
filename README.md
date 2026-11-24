@@ -2,7 +2,7 @@
 
 Agent AI care va produce Shorts educative despre echipamente militare, cu fapte citate și imagini cu licență liberă, și le va încărca privat pe YouTube după aprobarea omului.
 
-Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 1. Agent minim în consolă, cu un tool pe date fixe; apelul real e verificat ([rezultate](docs/claude-spike.md)).
+Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 2, în lucru. Agent în consolă, cu căutare în corpus; evaluarea RAG nu e încheiată; apelul real e verificat ([rezultate](docs/claude-spike.md)).
 
 ## Instalare
 
@@ -13,8 +13,12 @@ git clone https://github.com/AsoltaneiRadu/shorts-generator.git
 cd shorts-generator
 dotnet build
 dotnet test
-dotnet run --project src/Arsenal.Cli
+dotnet run --project src/Arsenal.Cli -- model   # 133 MB, o singură dată
+dotnet run --project src/Arsenal.Cli -- index   # câteva minute, local
+dotnet run --project src/Arsenal.Cli            # agentul; cere cheia Claude
 ```
+
+Comenzile se rulează din folderul repository-ului.
 
 După instalarea SDK-ului, deschideți un terminal nou.
 
@@ -37,12 +41,18 @@ Cheia Claude se salvează în afara repository-ului, sub numele `Anthropic:ApiKe
 
 Fiecare apel către model e verificat înainte față de plafonul etapei și cel total, apoi notat în `%LOCALAPPDATA%\ArsenalFiles\cost.jsonl`. Registrul nu vede consumul altor programe cu aceeași cheie.
 
+## Corpus și licențe
+
+65 de articole din Wikipedia în engleză, la revizii fixe, în `corpus/articles/`. Text sub [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), autori: contribuitorii Wikipedia; fiecare fișier are URL-ul și revizia. Modificări: text extras fără formatare, specificații curățate. Model de embeddings: `BAAI/bge-small-en-v1.5` (MIT), descărcat separat.
+
 ## Documente
 
-[Planul](docs/PLAN.md) · [Decizii](docs/DECIZII.md)
+[Planul](docs/PLAN.md) · [Decizii](docs/DECIZII.md) · [Verificarea setului RAG](docs/VERIFICARE_RAG.md)
 
 ## Limitări cunoscute
 
-- `Arsenal.Data` și `Arsenal.Rag` sunt goale.
+- `Arsenal.Data` este gol.
+- Corpusul e în engleză; căutarea merge doar în engleză.
+- Pragul de relevanță nu separă subiectele militare apropiate care lipsesc din corpus.
 - `get_publish_history` întoarce date fixe.
 - Registrul de cost presupune un singur proces pornit.

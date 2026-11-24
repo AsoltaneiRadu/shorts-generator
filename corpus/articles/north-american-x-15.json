@@ -1,0 +1,125 @@
+{
+  "Title": "North American X-15",
+  "Url": "https://en.wikipedia.org/wiki/North_American_X-15",
+  "RevisionId": 1386441151,
+  "RevisionDate": "2026-11-18T15:40:00+00:00",
+  "License": "CC BY-SA 4.0",
+  "Aliases": [
+    "X-15"
+  ],
+  "Specs": [
+    {
+      "Name": "name",
+      "Value": "X-15"
+    },
+    {
+      "Name": "type",
+      "Value": "Experimental high-speed rocket-powered research aircraft"
+    },
+    {
+      "Name": "manufacturer",
+      "Value": "North American Aviation"
+    },
+    {
+      "Name": "first flight",
+      "Value": "8 June 1959"
+    },
+    {
+      "Name": "introduction",
+      "Value": "17 September 1959"
+    },
+    {
+      "Name": "retired",
+      "Value": "December 1968"
+    },
+    {
+      "Name": "primary user",
+      "Value": "United States Air Force"
+    },
+    {
+      "Name": "more users",
+      "Value": "NASA"
+    },
+    {
+      "Name": "number built",
+      "Value": "3"
+    },
+    {
+      "Name": "crew",
+      "Value": "One"
+    },
+    {
+      "Name": "length ft",
+      "Value": "49"
+    },
+    {
+      "Name": "length in",
+      "Value": "2"
+    },
+    {
+      "Name": "span ft",
+      "Value": "22"
+    },
+    {
+      "Name": "span in",
+      "Value": "4"
+    },
+    {
+      "Name": "height ft",
+      "Value": "13"
+    },
+    {
+      "Name": "height in",
+      "Value": "1"
+    },
+    {
+      "Name": "wing area sqft",
+      "Value": "200"
+    },
+    {
+      "Name": "empty weight lb",
+      "Value": "14600"
+    },
+    {
+      "Name": "gross weight lb",
+      "Value": "33500"
+    },
+    {
+      "Name": "eng1 number",
+      "Value": "1"
+    },
+    {
+      "Name": "eng1 name",
+      "Value": "Reaction Motors XLR99-RM-2"
+    },
+    {
+      "Name": "eng1 type",
+      "Value": "liquid-fuelled rocket engine"
+    },
+    {
+      "Name": "eng1 lbf",
+      "Value": "70400"
+    },
+    {
+      "Name": "max speed mph",
+      "Value": "4520"
+    },
+    {
+      "Name": "range miles",
+      "Value": "280"
+    },
+    {
+      "Name": "ceiling ft",
+      "Value": "354330"
+    },
+    {
+      "Name": "climb rate ftmin",
+      "Value": "60000"
+    },
+    {
+      "Name": "thrust/weight",
+      "Value": "2.07"
+    }
+  ],
+  "Text": "The North American X-15 is a hypersonic rocket-powered aircraft built by North American Aviation, formerly operated by the United States Air Force and the National Aeronautics and Space Administration (NASA) as part of the X-plane series of experimental aircraft. The X-15 set speed and altitude records in the 1960s, crossing the edge of outer space and returning with valuable data used in aircraft and spacecraft design. The X-15's highest speed, 4,520 miles per hour (7,274 km/h; 2,021 m/s), was achieved on 3 October 1967, when William J. Knight flew at Mach 6.7 at an altitude of 102,100 feet (31,120 m), or 19.34 miles. This set the official world record for the highest speed ever recorded by a crewed, powered aircraft and remains unbroken.\nDuring the X-15 program, 12 pilots flew a combined 199 flights. Of these, 8 pilots flew a combined 13 flights which met the Air Force spaceflight criterion by exceeding the altitude of 50 miles (80 km), thus qualifying these pilots as being astronauts; of those 13 flights, 2 (flown by the same civilian pilot) met the FAI definition (100 kilometres (62 mi)) of outer space. The 5 Air Force pilots qualified for military astronaut wings immediately, while the 3 civilian pilots were eventually awarded NASA astronaut wings in 2005, 35 years after the last X-15 flight.\n\n\n== Design and development ==\n\nThe X-15 was based on a concept study from Walter Dornberger for the National Advisory Committee for Aeronautics (NACA) of a hypersonic research aircraft. The requests for proposal (RFPs) were published on 30 December 1954 for the airframe and on 4 February 1955 for the rocket engine. The X-15 was built by two manufacturers: North American Aviation was contracted for the airframe in November 1955, and Reaction Motors was contracted for building the engines in 1956.\nLike many X-series aircraft, the X-15 was designed to be carried aloft and drop launched from under the wing of a B-52 mother ship. Air Force NB-52A, \"The High and Mighty One\" (serial 52-0003), and NB-52B, \"The Challenger\" (serial 52-0008, also known as Balls 8) served as carrier planes for all X-15 flights. Release of the X-15 from NB-52A took place at an altitude of about 8.5 miles (45,000 ft; 13.7 km) and a speed of about 500 miles per hour (800 km/h). The X-15 fuselage was long and cylindrical, with rear fairings that flattened its appearance, and thick, dorsal and ventral wedge-fin stabilizers. Parts of the fuselage (the outer skin) were heat-resistant nickel alloy (Inconel-X 750). The retractable landing gear comprised a nose-wheel carriage and two rear skids. The skids did not extend beyond the ventral fin, which required the pilot to jettison it just before landing, and it being recovered by parachute.\n\n\n=== Cockpit and pilot systems ===\n\nThe X-15 was the product of developmental research, and changes were made to various systems over the course of the program and between the different models. The X-15 was operated under several different scenarios, including attachment to a launch aircraft, drop, main engine start and acceleration, ballistic flight into thin air/space, re-entry into thicker air, unpowered glide to landing, and direct landing without a main-engine start. The main rocket engine operated only for a relatively short part of the flight but boosted the X-15 to its high speeds and altitudes. Without the main rocket engine thrust, the X-15's instruments and control surfaces remained functional, but the aircraft could not maintain altitude.\nAs the X-15 also had to be controlled in an environment where there was too little air for aerodynamic flight control surfaces, it had a reaction control system (RCS) that used rocket thrusters. There were two different X-15 pilot control setups: one used three joysticks, the other, one joystick.\nThe X-15 type with multiple control sticks for the pilot placed a traditional center stick between a left 3-axis joystick that sent commands to the reaction control system, and a third joystick on the right used during high-G maneuvers to augment the center stick. In addition to pilot input, the X-15 stability augmentation system (SAS) sent inputs to the aerodynamic controls to help the pilot maintain attitude control. The reaction control system (RCS) could be operated in two modes – manual and automatic. The automatic mode used a feature called reaction augmentation system (RAS) that helped stabilize the vehicle at high altitude. The RAS was typically used for approximately three minutes of an X-15 flight before automatic power off.\n\nThe alternative control setup used the MH-96 flight control system, which allowed one joystick in place of three and simplified pilot input. The MH-96 could automatically blend aerodynamic and rocket controls, depending on how effective each system was at controlling the aircraft.\nAmong the many controls were the rocket engine throttle and a control for jettisoning the ventral tail fin. Other features of the cockpit included heated windows to prevent icing and a forward headrest for periods of high deceleration.\nThe X-15 had an ejection seat designed to operate at speeds up to Mach 4 (4,500 km/h; 2,800 mph) and 120,000 feet (23 mi; 37 km) altitude, although it was never used during the program. In the event of ejection, the seat was designed to deploy fins, which were used until it reached a safer speed and altitude at which to deploy its main parachute. Pilots wore pressure suits, which could be pressurized with nitrogen gas. Above 35,000 feet (11 km) altitude, the cockpit was pressurized to 3.5 psi (24 kPa; 0.24 atm) with nitrogen gas, while oxygen for breathing was fed separately to the pilot.\n\n\n=== Propulsion ===\n\nThe initial 24 powered flights used two Reaction Motors XLR11 liquid-propellant rocket engines, enhanced to provide a total of 16,000 pounds-force (71 kN) of thrust as compared to the 6,000 pounds-force (27 kN) that a single XLR11 provided in 1947 to make the Bell X-1 the first aircraft to fly faster than the speed of sound. The XLR11 used ethyl alcohol and liquid oxygen.\nBy November 1960, Reaction Motors delivered the XLR99 rocket engine, generating 57,000 pounds-force (250 kN) of thrust. The remaining 175 flights of the X-15 used XLR99 engines, in a single engine configuration. The XLR99 used anhydrous ammonia and liquid oxygen as propellant, and hydrogen peroxide to drive the high-speed turbopump that delivered propellants to the engine. It could burn 15,000 pounds (6,800 kg) of propellant in 80 seconds; Jules Bergman titled his book on the program Ninety Seconds to Space to describe the total powered flight time of the aircraft.\nThe X-15 reaction control system (RCS), for maneuvering in the low-pressure/density environment, used high-test peroxide (HTP), which decomposes into water and oxygen in the presence of a catalyst and could provide a specific impulse of 140 s (1.4 km/s). The HTP also fueled a turbopump for the main engines and auxiliary power units (APUs). Additional tanks for helium and liquid nitrogen performed other functions; the fuselage interior was purged with helium gas, and liquid nitrogen was used as coolant for various systems.\n\n\n=== Wedge tail and hypersonic stability ===\n\nThe X-15 had a thick wedge tail to enable it to fly in a steady manner at hypersonic speeds. This produced a significant amount of base drag at lower speeds; the blunt end at the rear of the X-15 could produce as much drag as an entire F-104 Starfighter.\n\nA wedge shape was used because it is more effective than the conventional tail as a stabilizing surface at hypersonic speeds. A vertical-tail area equal to 60 percent of the wing area was required to give the X-15 adequate directional stability. Stability at hypersonic speeds was aided by side panels that could be extended from the tail to increase the overall surface area, and these panels doubled as air brakes.\n\n\n== Operational history ==\n\nBefore 1958, United States Air Force (USAF) and NACA officials discussed an orbital X-15 spaceplane, the X-15B that would launch into outer space from atop an SM-64 Navaho missile. This was canceled when the NACA became NASA and adopted Project Mercury instead.\nBy 1959, the Boeing X-20 Dyna-Soar space-glider program was to become the USAF's preferred means for launching military crewed spacecraft into orbit. This program was canceled in the early 1960s before an operational vehicle could be built. Various configurations of the Navaho were considered, and another proposal involved a Titan I stage.\nThree X-15s were built, flying 199 test flights, the last on 24 October 1968.\nThe first X-15 flight was an unpowered glide flight by Scott Crossfield, on 8 June 1959. Crossfield also piloted the first powered flight on 17 September 1959, and his first flight with the XLR-99 rocket engine on 15 November 1960. Twelve test pilots flew the X-15. Among these were Neil Armstrong, later a NASA astronaut and the first man to set foot on the Moon, and Joe Engle, later a commander of NASA Space Shuttle missions.\nIn a 1962 proposal, NASA considered using the B-52/X-15 as a launch platform for a Blue Scout rocket to place satellites weighing up to 150 pounds (68 kg) into orbit.\nIn July and August 1963, pilot Joe Walker exceeded 100 km in altitude, joining NASA astronauts and Soviet cosmonauts as the first human beings to cross that line on their way to outer space. The USAF awarded astronaut wings to anyone achieving an altitude of 50 miles (80 km), while the FAI set the limit of space at 100 kilometers (62.1 mi).\n\nThe second plane, X-15-2, was rebuilt after a landing accident on 9 November 1962 which damaged the craft and injured its pilot, John McKay. The new plane renamed X-15A-2, had a new 28 inches (71 cm) fuselage extension to carry liquid hydrogen. It was lengthened by 2.4 feet (73 cm), had a pair of auxiliary fuel tanks attached beneath its fuselage and wings, and a complete heat-resistant ablative coating was added. It took flight for the first time on 25 June 1964. It reached its maximum speed of 4,520 miles per hour (7,274 km/h) in October 1967 with pilot William \"Pete\" Knight of the U.S. Air Force in control.\nFive principal aircraft were used during the X-15 program: three X-15 planes and two modified \"nonstandard\" NB-52 bombers:\n\nX-15-1 – 56-6670, 81 free flights\nX-15-2 (later X-15A-2) – 56-6671, 31 free flights as X-15-2, 22 free flights as X-15A-2; 53 in total\nX-15-3 – 56-6672, 65 free flights, including the Flight 191 disaster\nNB-52A – 52-003 nicknamed The High and Mighty One (retired in October 1969)\nNB-52B – 52-008 nicknamed The Challenger, later Balls 8 (retired in November 2004)\nAdditionally, F-100, F-104 and F5D chase aircraft and C-130 and C-47 transports supported the program.\nOn 15 November 1967, U.S. Air Force test pilot Major Michael J. Adams was killed during X-15 Flight 191 when X-15-3, AF Ser.\u2006No.\u200656-6672, entered a hypersonic spin while descending, then oscillated violently as aerodynamic forces increased after re-entry. As his aircraft's flight control system operated the control surfaces to their limits, acceleration built to 15 g0 (150 m/s2) vertical and 8.0 g0 (78 m/s2) lateral. The airframe broke apart at 60,000 feet (18 km) altitude, scattering the X-15's wreckage across 50 square miles (130 km2). On 8 May 2004, a monument was erected at the cockpit's locale, near Johannesburg, California. Major Adams was posthumously awarded Air Force astronaut wings for his final flight in X-15-3, which had reached an altitude of 50.4 miles (81.1 km). In 1991, his name was added to the Astronaut Memorial.\nThe 200th flight over Nevada was first scheduled for 21 November 1968, to be flown by William \"Pete\" Knight. Numerous technical problems and outbreaks of bad weather delayed this proposed flight six times, and it was permanently canceled on 20 December 1968. This X-15 (56–6670) was detached from the B-52 and then put into indefinite storage. The aircraft was later donated to the Smithsonian Air & Space Museum for display.\n\n\n== Aircraft on display ==\n\nBoth surviving X-15s are currently on display at museums in the United States. In addition, three mockups and both B-52 Stratofortresses used as motherships are on display as well.\n\nX-15-1 (AF Ser. No. 56-6670) is on display in the National Air and Space Museum \"Milestones of Flight\" gallery, Washington, D.C.\nX-15A-2 (AF Ser. No. 56-6671) is at the National Museum of the United States Air Force, at Wright-Patterson Air Force Base, near Dayton, Ohio. It was retired to the museum in October 1969. The aircraft is displayed in the museum's Research and Development Gallery alongside other \"X-planes\", including the Bell X-1B and Douglas X-3 Stiletto.\n\n\n=== Mockups ===\nDryden Flight Research Center, Edwards AFB, California, United States (painted with AF Ser.\u2006No.\u200656-6672)\nPima Air & Space Museum, adjacent to Davis-Monthan AFB, Tucson, Arizona (painted with AF Ser.\u2006No.\u200656-6671)\nEvergreen Aviation & Space Museum, McMinnville, Oregon (painted with AF Ser.\u2006No.\u200656-6672). A full-scale wooden mockup of the X-15, it is displayed along with one of the rocket engines.\n\n\n=== Stratofortress mother ships ===\n\nNB-52A (AF Ser.\u2006No.\u200652-003) is displayed at the Pima Air & Space Museum adjacent to Davis–Monthan AFB in Tucson, Arizona. It launched the X-15-1 30 times, the X-15-2, 11 times, and the X-15-3 31 times (as well as the M2-F2 four times, the HL-10 11 times and the X-24A twice).\nNB-52B (AF Ser.\u2006No.\u200652-008) is on permanent display outside the north gate of Edwards AFB, California. It launched the majority of X-15 flights.\n\n\n== Record flights ==\n\n\n=== Highest flights ===\nDuring 13 of the 199 total X-15 flights, eight pilots flew above 264,000 feet (50.0 mi; 80 km), thereby qualifying as astronauts according to the US Armed Forces definition of the space border. All five Air Force pilots flew above 50 miles and were awarded military astronaut wings contemporaneously with their achievements, including Adams, who received the distinction posthumously following the flight 191 disaster. However the other three were NASA employees and did not receive a comparable decoration at the time. In 2004, the Federal Aviation Administration conferred its first-ever commercial astronaut wings on Mike Melvill and Brian Binnie, pilots of the commercial SpaceShipOne, another spaceplane with a flight profile comparable to the X-15's. Following this in 2005, NASA retroactively awarded its civilian astronaut wings to Dana (then living), and to McKay and Walker (posthumously). Forrest S. Petersen, the only Navy pilot in the X-15 program, never took the aircraft above the requisite altitude and thus never earned astronaut wings.\nOf the thirteen flights, only two\u2009–\u2009flights 90 and 91, piloted by Walker\u2009–\u2009exceeded the 100 km (62 mi) altitude used by the FAI to denote the Kármán line.\n\n† fatal\n\n\n=== Fastest recorded flights ===\n\n\n== Pilots ==\n\n† Killed in the crash of X-15-3\n†† Died in a group formation accident on 8 June 1966.\n\n\n== Gallery ==\n\n\n== Specifications ==\n\nOther configurations include the Reaction Motors XLR11 equipped X-15, and the long version.\n\nData from General characteristics\nCrew: One\nLength: 49 ft 2 in (14.99 m) \nWingspan: 22 ft 4 in (6.81 m) \nHeight: 13 ft 1 in (3.99 m) \nWing area: 200 sq ft (19 m2)\nEmpty weight: 14,600 lb (6,622 kg) \nGross weight: 33,500 lb (15,195 kg)\nPowerplant: 1 × Reaction Motors XLR99-RM-2 liquid-fuelled rocket engine, 70,400 lbf (313 kN) thrust\nPerformance\n\nMaximum speed: 4,520 mph (7,270 km/h, 3,930 kn)\nRange: 280 mi (450 km, 240 nmi)\nService ceiling: 354,330 ft (108,000 m)\nRate of climb: 60,000 ft/min (300 m/s)\nThrust/weight: 2.07\n\n\n== In popular culture ==\n\n\n== See also ==\n\nSpaceShipOne\nSpaceShipTwo\n\nAircraft of comparable role, configuration, and era\n\nBell X-2\nDouglas D-558-2 Skyrocket\n\nRelated lists\n\nList of rocket aircraft\nList of X-15 flights\nList of spaceflight-related accidents and incidents\n\n\n== Notes ==\n\n\n== References ==\n\n\n== Bibliography ==\n\n\n== External links ==\n\n\n=== NASA ===\nX-15: Hypersonic Research at the Edge of Space\nHypersonics Before the Shuttle: A Concise History of the X-15 Research Airplane\nThe short film Research Project X-15 is available for free viewing and download at the Internet Archive.\n\n\n=== Non-NASA ===\nX-15A at Encyclopedia Astronautica\nX-15: Advanced Research Airplane, design summary by North America Aviation"
+}

@@ -1,0 +1,127 @@
+{
+  "Title": "Panzerhaubitze 2000",
+  "Url": "https://en.wikipedia.org/wiki/Panzerhaubitze_2000",
+  "RevisionId": 1381613747,
+  "RevisionDate": "2026-10-23T17:56:07+00:00",
+  "License": "CC BY-SA 4.0",
+  "Aliases": [],
+  "Specs": [
+    {
+      "Name": "name",
+      "Value": "Panzerhaubitze 2000"
+    },
+    {
+      "Name": "origin",
+      "Value": "Germany"
+    },
+    {
+      "Name": "type",
+      "Value": "Self-propelled howitzer"
+    },
+    {
+      "Name": "is vehicle",
+      "Value": "yes"
+    },
+    {
+      "Name": "is ranged",
+      "Value": "yes"
+    },
+    {
+      "Name": "is artillery",
+      "Value": "yes"
+    },
+    {
+      "Name": "service",
+      "Value": "1998–present"
+    },
+    {
+      "Name": "design date",
+      "Value": "1987–1995"
+    },
+    {
+      "Name": "production date",
+      "Value": "1995–present"
+    },
+    {
+      "Name": "unit cost",
+      "Value": "€17 million (2022)"
+    },
+    {
+      "Name": "used by",
+      "Value": "See Operators"
+    },
+    {
+      "Name": "wars",
+      "Value": "War in Afghanistan, Russo-Ukrainian War, Russian invasion of Ukraine"
+    },
+    {
+      "Name": "range",
+      "Value": "DM121 Boattail: 30 km, M1711 base bleed: 40 km, M2005 V-LAP (RAP): 54 km"
+    },
+    {
+      "Name": "rate",
+      "Value": "3 rounds in 9 seconds (burst), 10 rounds per minute"
+    },
+    {
+      "Name": "length",
+      "Value": "11.7 m"
+    },
+    {
+      "Name": "width",
+      "Value": "3.6 m"
+    },
+    {
+      "Name": "height",
+      "Value": "3.1 m"
+    },
+    {
+      "Name": "weight",
+      "Value": "Combat: 55.8 t"
+    },
+    {
+      "Name": "suspension",
+      "Value": "Torsion bar"
+    },
+    {
+      "Name": "speed",
+      "Value": "Road: 67 km/h (41 mph), Off-road: 45 km/h (28 mph)"
+    },
+    {
+      "Name": "vehicle range",
+      "Value": "420 km"
+    },
+    {
+      "Name": "primary armament",
+      "Value": "Rheinmetall 155 mm L52 Artillery Gun, 60 rounds"
+    },
+    {
+      "Name": "secondary armament",
+      "Value": "7.62 mm Rheinmetall MG3 machine gun"
+    },
+    {
+      "Name": "armour",
+      "Value": "Welded steel, 14.5 mm resistant, Additional bomblet protection"
+    },
+    {
+      "Name": "engine",
+      "Value": "MTU MT881 Ka-500"
+    },
+    {
+      "Name": "crew",
+      "Value": "5 (commander, driver, gunner, and two loaders)"
+    },
+    {
+      "Name": "engine power",
+      "Value": "1,000 PS (986 hp, 736 kW)"
+    },
+    {
+      "Name": "pw ratio",
+      "Value": "17.92 PS/t"
+    },
+    {
+      "Name": "transmission",
+      "Value": "Renk HSWL284C"
+    }
+  ],
+  "Text": "The Panzerhaubitze 2000 (German pronunciation: [ˈpant͡sɐhaʊ̯ˌbɪt͡sə t͡svaɪ̯ˈtaʊ̯zn̩t]), meaning \"armoured howitzer 2000\" and abbreviated PzH 2000, is a German 155 mm self-propelled howitzer developed by KNDS Deutschland (formerly Krauss-Maffei Wegmann (KMW)) and Rheinmetall in the 1980s and 1990s for the German Army. The PzH 2000 has automatic support for up to five rounds of multiple round simultaneous impact. Replenishment of shells is automated. Two operators can load 60 shells and propelling charges in less than 12 minutes. The PzH 2000 equips the armies of Germany, Italy, Ukraine, Netherlands, Greece, Lithuania, Hungary, Qatar, and Croatia, mostly replacing older systems such as the M109 howitzer.\nIn November 2019, a PzH 2000 L52 gun fired a shell a distance of almost 67 km (42 mi). Rheinmetall started testing a prototype L52 gun barrel with a new charge for a range of at least 75 km (47 mi) since 2020. In May 2024, Rheinmetall announced that it would supply \"a three-digit number\" of L52 gun barrel systems for the Panzerhaubitze 2000 for \"a European customer country\".\n\n\n== Development ==\nIn 1986, Italy, the United Kingdom and Germany agreed to terminate their existing development of the PzH 155-1 (SP70) programme, which had run into reliability problems and had design defects, notably being mounted on a modified tank chassis. German industry was asked for proposals to build a new design with a gun conforming to the JBMOU. Of the proposed designs, Wegmann's was selected.\n\n\n== Design ==\n\nRheinmetall designed the 155 mm 52-calibre JBMOU compliant rifled gun (60-rifles, right-hand spiral), which is chromium-lined over its entire 8 m length and includes a muzzle brake on the end. The gun uses a new modular charge system with six charges (five identical), which can be combined to provide the optimal total charge for the range to the target, as well as the conventional bagged charge systems. Primer is loaded separately via a conveyor belt, and the entire loading, laying and clearing are completely automated.\nThe maximum range of the gun with standard issue DM92 propellant charges is 30 km with the standard DM121 boattail round, 40 km with base bleed rounds, and 54 km with M2005 V-LAP rocket-assisted projectile. With Rheinmetall's ERC (Extender Range Charge, previously known as the Top Charge) high pressure unitary charge, the range is 36 km with DM121 BT round, 47 km with M0121 BB round and 67 km with the M2005 V-LAP RAP. The gun can also fire the SMArt 155 artillery round used by Germany and Greece.\nWegmann supplied both the chassis, sharing some components with the Leopard 2, and the turret for the gun. The system has superb cross-country performance because of its use of continuous tracks and considerable protection in the case of counter-fire. The turret includes a phased array radar on the front glacis for measuring the muzzle velocity of each round fired. Laying data can be automatically provided via encrypted radio from the battery fire direction centre.\nA lighter, more air-portable version developed by KMW and called the Artillery Gun Module uses the gun in a module fitted to a lighter chassis.\nIn December 2013, Raytheon and the German Army completed compatibility testing for the M982 Excalibur extended range guided artillery shell with the PzH 2000. Ten Excaliburs were fired at ranges from 9 to 48 km. Shells hit within 3 m of their targets, with an average miss distance of 1 m at 48 km.\n\n\n=== Upgrades ===\n\n\n==== PzH 2000 A1 ====\nUpgrades:\n\nImproved barrel laying system for a better accuracy.\nNavigation system more accurate.\n\n\n==== PzH 2000 A2 ====\nUpgrades:\n\nAuxiliary power unit of 1.9 kW added on the PzH 2000.\nVentilation opening at the rear of the turret added.\nCooling system added for the charges.\nStowage of the tow cable relocated.\n\n\n==== PzH 2000 A3 ====\nThe PzH 2000 A3 focused on the anti-mine protection, but it never enter service, and the upgrades were not included in the A4 variant.\n\n\n==== PzH 2000 A4 ====\nThe first PzH 2000 in that variant was rolled out in November 2025. It is a newly produced gun, one that replaces the guns supplied to Ukraine for the German Army.\nThe upgrades focus on the electronic aspect:\n\nThe architecture of the weapon system remains a mix of analogue and digital systems.\nKNDS Deutschland Centurion: a new fire control computer, replacing the MICMOS (1980s /1990s technology).\nA new fuse programming station installed.\nImprovement of the electronic architecture.\nIntegration of the Vulcano 155mm ammunition.\n\n\n==== PzH 2000 A5 ====\nIn 2021, Germany and the Netherlands agreed to jointly define & execute a Mid-Life Update to the operational Pzh2000 in their inventories and ensure standardisation and availability.\nThe MLU variant is the PzH 2000 A5, it is designed for all customers, with core common elements, and optional elements, it is expected to be ready by 2028.\nUpgrades:\n\nTransition to a fully electronic / digital architecture, with a semi-open architecture (standardised electronic interfaces) of the weapon system.\nAmmunition auto loader improvements.\nGun laying system improvements.\nTwo-slip ring solution for the turret (to cope with the ammunition handling system).\n\n\n== Combat record and alterations ==\n\nThe PzH 2000 was used for the first time in combat by the Fire Support Command of the Royal Netherlands Army in August 2006 against Taliban targets in Kandahar Province, Afghanistan, in support of Operation Medusa. It was then used regularly in support of coalition troops in Uruzgan province. The PzH 2000 was also used extensively during the Battle of Chora in June 2007. It was known as \"the long arm of ISAF\" and proved to be accurate and effective. However, the gun was criticised by the Dutch in Uruzgan province as the NBC system, designed for use in Europe, could not cope with the high level of dust in Afghanistan.\nThe guns have been modified with additional armor being fitted to the roof to protect against mortar rounds. There have been reports of other problems, including the need to keep it in the shade unless actually firing, the damage done when traveling on poorly built roads, and a significant 'cold gun' effect necessitating the use of 'warmers'.\nStarting in June 2010 as a result of the Good Friday Battle, German ISAF troops at PRT Kunduz had three PzH 2000s at their disposal. They were first used on 10 July 2010 to provide support for the recovery of a damaged vehicle. This was the first time in its history that the Bundeswehr has used heavy artillery in combat. The PzH 2000 also played a key role during Operation Halmazag in November 2010, when the villages of Isa Khel and Quatliam were retaken from the Taliban by German paratroopers.\n\n\n=== Russian invasion of Ukraine ===\nOn 21 June 2022, twelve PzH 2000s were deployed to Ukraine; seven came from Germany and five from the Netherlands. After a couple of weeks of intensive use, the guns required repairs, and error messages were being displayed as they are designed and built to fire no more than 100 shots a day. Germany considers 100 shots per day \"a high-intensity mission\". Ukraine has consistently exceeded this number, placing stress on the loading mechanism. Ukraine also fired \"special ammunition at too great a distance.\" The Bundeswehr sent spare parts and a repair facility in Lithuania was chosen to repair the weapons. This came as Ukraine and KMW entered into a 1.7 billion euro deal to purchase 100 PzH 2000s.\nRussian state news agency TASS reported that a PzH 2000 was destroyed by Russian forces in Kherson Oblast on 30 October 2022. \nThe open-source intelligence site Oryx reported one visually confirmed destroyed and one damaged Ukrainian PzH 2000 based on publicly available footage.\nDue to the intensity of artillery fire on the battlefield, Lithuania undertook to repair twelve of the howitzers, finishing repair work on six by December 2022. By this time, the number of PzH 2000s sent to Ukraine rose to twenty-two; fourteen from Germany and eight from the Netherlands. As of February 2023, fifteen of the howitzers were waiting to be repaired in Slovakia, but were being held up at the border for several weeks due to legal issues.\nAccording to the Rheinmetall CEO Armin Papperger the barrels of the PzH 2000 had an expected lifetime of around 4,500 shots, but to the surprise of the manufacturer they have achieved up to 20,000 in Ukraine.\n\n\n== Production status ==\nAs of June 2024, 41 remain to be manufactured, it includes 1 for Hungary, 22 for Germany and 18 for Ukraine.\n\n\n== Operators ==\n\n\n=== Summary ===\n\n  Planned transfer to Ukraine\n  Order not completed yet\n\n\n=== Current operators ===\n\n Croatia (16)\n16 ordered (second-hand from Germany); 12 to be modernized and overhauled, 3 for spare parts, 1 for training. Total value of the contract was 55 million euros. The first PzH 2000 was delivered on 29 July 2015. Agreement for the procurement was signed in 2014, deliveries were to take place between 2015 and 2016, howitzers to be introduced in service by 2019.\n Germany (134 in service, 12 on order)\nOrders:\nInitial purchase of 185 between 1998 and 2002\n10 in March 2023\n12 in May 2023\nOption remaining for 6 additional PzH 2000\n18 ordered to be donated to Ukraine\nSecond hand sales:\n16 sold to Croatia in 2014\n21 sold to Lithuania in September 2015 (18 modernised)\nDonations to Ukraine:\n14 (7+3+4) were sent to Ukraine by October 2022.\n18 additional to be donated to Ukraine\nSpare parts orders:\n50 Renk HSWL284C gearboxes ordered in October 2024\n3-digit number of gun barrels ordered in May 2024 (delivery 2024-2029)\n Greece (25)\n25 ordered in 2001 and delivered between 2003 and 2004.\n Hungary (24)\n24 were ordered in December 2018. As of 2024, 23 were delivered.\n Italy (64)\n70 ordered in 2002 and delivered between 2004 and 2008. 6 donated to Ukraine.\n\n Lithuania (21)\n21 delivered between 2015 and 2022. 16 active, 3 for spare parts, and 2 for training.\n Netherlands (49)\n57 ordered in 2002. Replaced the M109. Prior to the war in Ukraine, 33 were in storage, 18 in active service, and 6 used for training. Now, 46 to be modernised  by 2024. In 2022,  5+3 were sent to Ukraine.\n Qatar (12)\n24 ordered in 2013, first three delivered in 2015. In September 2024 12 were returned to Germany to be provided to Ukraine in a Ringtausch arrangement in exchange for replacement with 12 RCH-155.\n Ukraine (38)\n28 delivered. During the Russian invasion of Ukraine, it was announced on 20 April 2022 that five Dutch PzH 2000s would be transferred to Ukraine, with ammunition and training to be provided by Germany. On 6 May, it was announced that Ukraine would receive seven units from German army stocks which were undergoing maintenance. On 7 May, Chancellor Olaf Scholz agreed to supply the ammunition required, straight from industry to Ukrainian forces, without having to go through the German government for approval in the future. Training of Ukrainian artillery crews started on 11 May 2022 at the Bundeswehr's artillery school in Idar-Oberstein. On 21 June, Ukrainian Minister of Defence Oleksii Reznikov announced that the first PzH 2000s had entered Ukrainian service. Der Spiegel reported on 27 July that Germany had agreed to sell 100 more PzH 2000s to Ukraine. By this time, many PzH 2000 ammo loading mechanisms had broken down due to considerable strain: while the PzH 2000 is designed to fire 100 shells per day, the Ukrainians likely fired the gun much more often. In addition to shipping necessary spare parts to Ukraine, the German government was negotiating the creation of a repair center for its equipment in Poland. In October 2022, the howitzers were sent to Lithuania because Poland denied the German request for exclusive access to the Huta Stalowa Wola facilities, as it would halt all production in the factory (HSW manufactures and services Krab SPGs for Poland and Ukraine, among other weapon systems). Eventually, a planned repair center in Slovakia will shorten the route to and from the war zone in Ukraine. In late 2023, it emerged that Ukraine did not sign the purchase agreement for the delivery of 100 PzH 2000.\nIn February 2024, Germany announced supporting Ukraine with 18 additional PzH 2000 and 18 more RCH-155.\n\n\n=== Potential sales ===\n Germany (54)\n54 additional systems are in discussion as of June 2024, to be supplied to Germany and to Ukraine.\n\n\n=== Failed bids ===\n Australia\nThe PzH 2000 was a contender for Phase 1C of Australia's Land 17 Artillery Replacement Programme, until that phase of the project was cancelled in May 2012.\n Finland\nFinland tested a PzH 2000 alongside the 155mm SpGH ZUZANA and AS-90 \"Braveheart\". Tests ended in 1998; more of the cheaper 155 K 98 field guns were bought instead of self-propelled systems.\n Germany - Navy\nThe German Navy evaluated a modified system known as MONARC for installation onboard frigates; while the system performed well, components were difficult to protect against corrosion. Sweden evaluated a slightly modified version, but selected the Archer Artillery System instead.\n Romania (54)\nThe PzH 2000 participated in the Romanian tracked self-propelled artillery system competition against the Korean K9 Thunder and the Turkish T-155 Fırtına II which included 54 howitzers in total. The Korean offer was the only one to progress in the contract bid, and negotiations between South Korea and Romania were finished in April 2024, with the contract signed in June 2024.\n Turkey\nIn 1999, despite showing interest in K9 Thunder, there was no business deals made as Turkey was planning to produce German Panzerhaubitze 2000 at that time. Another meeting was held on 4 October, regarding K9 production in Turkey and solution for import restriction on MTU Friedrichshafen engines by German government. As Turkey's plan to build PzH2000 eventually became halted by Germany, South Korea and Turkey signed MOU for T-155 Fırtına.\n United States\nThe PzH 2000 was considered for the US Army's Crusader concept system, but several requirements of the Crusader made it unsuitable. The Crusader specifications placed the crew and gun in separate compartments, allowing a single highly armoured crew compartment to control the firing of an entire battery of guns through intervehicle links. In addition, the Crusader included an automated ammunition tender, and an active cooled barrel.\n\n\n== RCH 155 vs Panzerhaubitze 2000 ==\nThe RCH 155 (Remote Controlled Howitzer 155 mm) is a wheeled self-propelled howitzer developed by Krauss-Maffei Wegmann (now KNDS Deutschland), a German defence company.\nThe RCH 155 Module takes the firepower and the range of the Panzerhaubitze 2000 by using its gun (155 mm L/52), and combines it with an automated and remotely controlled gun module. \nIt is the world's first howitzer that can fire while in motion (like i.e. the Leopard 2).\nThis is mainly to avoid enemy counter-artillery fire, as modern counter-battery radars (as COBRA) can reconnoitre fire positions after firing in near real-time.\nThe crew of the RCH 155 consists of only two people: a commander and a military driver. \nThe Panzerhaubitze 2000 has five: commander, driver, gunner, and two loaders.\n\n\n== Gallery ==\n\n\n== See also ==\nList of artillery\nArcher Artillery System  – (Sweden)\nArtillery Gun Module  – (Germany)\nAS-90  – (United Kingdom)\nBandkanon 1C  – (Sweden)\n2S35 Koalitsiya-SV  – (Russia), derived from Msta\n2S19 Msta-S  – (Soviet Union, Russia)\nType 99 155 mm self-propelled howitzer  – (Japan)\nM109 howitzer  – (United States)\nCAESAR self-propelled howitzer  – (France)\nK9 Thunder  – (South Korea)\nAHS Krab  – (Poland)\nT-155 Fırtına  – (Turkey)\nPLZ-05  – (China)\nSSPH Primus  – (Singapore)\nSholef  – (Israel)\n\n\n== References ==\n\n\n== External links ==\n\nArmored Vehicles - PzH 2000\nManufacturer's website (en)\nPzH 2000 Photos at Prime Portal\nArticle on the Official Heer website (in German)\nFederation of American Scientists\nMilitary Today\nDutch PzH 2000 Firing at Taliban Positions at Youtube"
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "T01",
+    "question": "How much did the Panzer VIII Maus weigh?",
+    "document": "Panzer VIII Maus",
+    "variant": null,
+    "answer": "188 tonnes",
+    "evidence": "188 t",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T02",
+    "question": "What is the mass of the M1A1 Abrams?",
+    "document": "M1 Abrams",
+    "variant": "M1A1",
+    "answer": "63 short tons",
+    "evidence": "M1A1: 63 ST",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T03",
+    "question": "How heavy is the M1A2 SEPv3 Abrams?",
+    "document": "M1 Abrams",
+    "variant": "M1A2 SEPv3",
+    "answer": "73.6 short tons",
+    "evidence": "M1A2 SEPv3: 73.6 ST",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T04",
+    "question": "What is the weight of the Leopard 2A7V?",
+    "document": "Leopard 2",
+    "variant": "2A7V",
+    "answer": "66.5 tonnes",
+    "evidence": "2A7V: 66.5 t",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T05",
+    "question": "How heavy was the T-34-85?",
+    "document": "T-34",
+    "variant": "T-34-85",
+    "answer": "32.4 tonnes",
+    "evidence": "32.4 t (T-34-85)",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T06",
+    "question": "How much does an M16A2 rifle weigh without magazine and sling?",
+    "document": "M16 rifle",
+    "variant": "M16A2",
+    "answer": "7.5 lb",
+    "evidence": "7.5 lb (M16A2",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T07",
+    "question": "What is the non-combat weight of the M109A6 howitzer?",
+    "document": "M109 howitzer",
+    "variant": "M109A6",
+    "answer": "56,400 lb",
+    "evidence": "M109A6: non-combat weight of 56,400",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T08",
+    "question": "How heavy was the Tiger II with the production turret?",
+    "document": "Tiger II",
+    "variant": null,
+    "answer": "69.8 tonnes",
+    "evidence": "69.8 t production turret",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T09",
+    "question": "What speed over a straight course did the SR-71 set in July 1976?",
+    "document": "Lockheed SR-71 Blackbird",
+    "variant": null,
+    "answer": "2,193.167 mph",
+    "evidence": "2,193.167",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T10",
+    "question": "What was the X-15's highest speed?",
+    "document": "North American X-15",
+    "variant": null,
+    "answer": "4,520 mph (Mach 6.7)",
+    "evidence": "4,520",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T11",
+    "question": "What absolute altitude record did the Ye-266M reach in 1977?",
+    "document": "Mikoyan-Gurevich MiG-25",
+    "variant": null,
+    "answer": "37,650 m",
+    "evidence": "37,650",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T12",
+    "question": "When was the Sergeant York project cancelled?",
+    "document": "M247 Sergeant York",
+    "variant": null,
+    "answer": "1985",
+    "evidence": "cancellation of the project in 1985",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T13",
+    "question": "How many rounds had the Gustav gun fired when its barrel wore out at Sevastopol?",
+    "document": "Schwerer Gustav",
+    "variant": null,
+    "answer": "47",
+    "evidence": "47 rounds",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T14",
+    "question": "When did the Spruce Goose make its only flight?",
+    "document": "Hughes H-4 Hercules",
+    "variant": null,
+    "answer": "November 2, 1947",
+    "evidence": "November 2, 1947",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T15",
+    "question": "How large were the front wheels of the Tsar Tank?",
+    "document": "Tsar Tank",
+    "variant": null,
+    "answer": "nearly 9 m in diameter",
+    "evidence": "nearly 9 metres",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T16",
+    "question": "What material was the Bob Semple tank built from?",
+    "document": "Bob Semple tank",
+    "variant": null,
+    "answer": "corrugated iron on a tractor base",
+    "evidence": "corrugated iron",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T17",
+    "question": "What did the second XB-70 collide with?",
+    "document": "North American XB-70 Valkyrie",
+    "variant": null,
+    "answer": "an F-104",
+    "evidence": "mid-air collision with an F-104",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T18",
+    "question": "What main guns did the battleship Yamato carry?",
+    "document": "Japanese battleship Yamato",
+    "variant": null,
+    "answer": "nine 46 cm guns",
+    "evidence": "nine 46 cm",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T19",
+    "question": "What was the An-225 originally developed to transport?",
+    "document": "Antonov An-225 Mriya",
+    "variant": null,
+    "answer": "Buran-class orbiters",
+    "evidence": "Buran-class orbiters",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  },
+  {
+    "id": "T20",
+    "question": "What is the burst rate of fire of the Panzerhaubitze 2000?",
+    "document": "Panzerhaubitze 2000",
+    "variant": null,
+    "answer": "3 rounds in 9 seconds",
+    "evidence": "3 rounds in 9 seconds",
+    "verified": false,
+    "verifiedBy": null,
+    "note": null
+  }
+]

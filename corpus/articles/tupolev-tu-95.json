@@ -1,0 +1,159 @@
+{
+  "Title": "Tupolev Tu-95",
+  "Url": "https://en.wikipedia.org/wiki/Tupolev_Tu-95",
+  "RevisionId": 1387440262,
+  "RevisionDate": "2026-11-23T23:29:11+00:00",
+  "License": "CC BY-SA 4.0",
+  "Aliases": [],
+  "Specs": [
+    {
+      "Name": "name",
+      "Value": "Tupolev Tu-95"
+    },
+    {
+      "Name": "type",
+      "Value": "Strategic heavy nuclear bomber"
+    },
+    {
+      "Name": "national origin",
+      "Value": "Soviet Union"
+    },
+    {
+      "Name": "manufacturer",
+      "Value": "Aviakor"
+    },
+    {
+      "Name": "design group",
+      "Value": "Tupolev"
+    },
+    {
+      "Name": "first flight",
+      "Value": "1952-11-12"
+    },
+    {
+      "Name": "introduction",
+      "Value": "1956"
+    },
+    {
+      "Name": "status",
+      "Value": "In service"
+    },
+    {
+      "Name": "primary user",
+      "Value": "Russian Aerospace Forces"
+    },
+    {
+      "Name": "more users",
+      "Value": "Soviet Air Forces (historical) , Soviet Navy (historical) , Ukrainian Air Force (historical)"
+    },
+    {
+      "Name": "produced",
+      "Value": "1952–1993"
+    },
+    {
+      "Name": "number built",
+      "Value": ">500"
+    },
+    {
+      "Name": "variants",
+      "Value": "Tupolev Tu-114 , Tupolev Tu-142 , Tupolev Tu-95LAL, Tupolev Tu-116"
+    },
+    {
+      "Name": "crew",
+      "Value": "6–7; pilot, co-pilot, flight engineer, communications system operator, navigator, tail gunner, plus additional navigator, depending on mission profile."
+    },
+    {
+      "Name": "length m",
+      "Value": "46.2"
+    },
+    {
+      "Name": "span m",
+      "Value": "50.1"
+    },
+    {
+      "Name": "height m",
+      "Value": "12.12"
+    },
+    {
+      "Name": "wing area sqm",
+      "Value": "310"
+    },
+    {
+      "Name": "empty weight kg",
+      "Value": "90000"
+    },
+    {
+      "Name": "gross weight kg",
+      "Value": "171000"
+    },
+    {
+      "Name": "max takeoff weight kg",
+      "Value": "188000"
+    },
+    {
+      "Name": "fuel capacity",
+      "Value": "148150 lb"
+    },
+    {
+      "Name": "eng1 number",
+      "Value": "4"
+    },
+    {
+      "Name": "eng1 name",
+      "Value": "Kuznetsov NK-12"
+    },
+    {
+      "Name": "eng1 type",
+      "Value": "turboprop engines"
+    },
+    {
+      "Name": "eng1 note",
+      "Value": "15000 PS"
+    },
+    {
+      "Name": "prop blade number",
+      "Value": "8"
+    },
+    {
+      "Name": "prop name",
+      "Value": "contra-rotating fully feathering constant-speed propellers"
+    },
+    {
+      "Name": "max speed kmh",
+      "Value": "925"
+    },
+    {
+      "Name": "cruise speed kmh",
+      "Value": "710"
+    },
+    {
+      "Name": "range km",
+      "Value": "15000"
+    },
+    {
+      "Name": "ceiling m",
+      "Value": "13716"
+    },
+    {
+      "Name": "climb rate ms",
+      "Value": "10"
+    },
+    {
+      "Name": "wing loading kg/m2",
+      "Value": "606"
+    },
+    {
+      "Name": "power/mass",
+      "Value": "0.235 kW/kg"
+    },
+    {
+      "Name": "guns",
+      "Value": "2 × 23 mm Gryazev-Shipunov GSh-23 autocannon in tail turret"
+    },
+    {
+      "Name": "missiles",
+      "Value": "Up to 15000 kg, including the Kh-20, Kh-22, and Kh-55/101/102, or 8 Kh-101/102 cruise missiles mounted on underwing pylons."
+    }
+  ],
+  "Text": "The Tupolev Tu-95 (Russian: Туполев Ту-95; NATO reporting name: \"Bear\") is a large Soviet nuclear-capable, four-engine turboprop strategic bomber and missile launch platform. First flown in 1952, the Tu-95 entered service with the Long-Range Aviation of the Soviet Air Forces in 1956 and was first used in combat in 2015. It is expected to serve the Russian Aerospace Forces until at least 2040.\nA development of the bomber for maritime patrol is designated the Tu-142, while a passenger airliner derivative was called the Tu-114.\nThe aircraft has four Kuznetsov NK-12 engines with contra-rotating propellers. It is the only turboprop-powered strategic bomber still in operational use. The Tu-95 is one of the loudest military aircraft, particularly because the tips of the propeller blades are supersonic. The Tu-95 is the only propeller-driven aircraft with swept wings built in large numbers. Its armament has included the Kh-55 nuclear-armed cruise missile and Kh-101 stealth cruise missile.\nSoviet crews carried out long-range patrols, without nuclear weapons, until 1991. Russia resumed similar patrols from 2007. In the 1950s and 1960s, experimental variants were used for air-dropped Soviet nuclear tests, including the Tsar Bomba, and for researching nuclear-powered aircraft.\nIn 1981, the Tu-95MS modernized variant began production. Following the dissolution of the Soviet Union,  the Ukrainian Air Force inherited 23 to 29 Tu-95s. Under the Nunn–Lugar Cooperative Threat Reduction program, these were dismantled by 2001.\nThe bomber was first used in combat in November 2015 at the outset of Russian intervention in the Syrian civil war. It has been used for cruise missile attacks in the Russo-Ukrainian war since 2022. Ukraine's Operation Spiderweb drone attack destroyed 7 to 8 of Russia's Tu-95MSs at Belaya and Olenya airbases on 1 June 2025.\n\n\n== Design and development ==\n\nThe design bureau, led by Andrei Tupolev, designed the Soviet Union's first intercontinental bomber, the 1949 Tu-85, a scaled-up version of the Tu-4, a Boeing B-29 Superfortress copy. A new requirement was issued to both Tupolev and Myasishchev design bureaus in 1950: the proposed bomber had to have an un-refueled range of 8,000 km (5,000 mi), far enough to threaten key targets in the United States. Other goals included the ability to carry an 11,000 kg (24,000 lb) load over the target.\nTupolev was faced with selecting a suitable type of powerplant: the Tu-4 showed that piston engines were not powerful enough for such a large aircraft, and the AM-3 jet engines for the proposed T-4 intercontinental jet bomber used too much fuel to give the required range. Turboprop engines were more powerful than piston engines and gave better range than the turbojets available at the time, and gave a top speed between the two. Turboprops were also initially selected for the Boeing B-52 Stratofortress to meet its long range requirement, and for the British long-range transport aircraft, the Saunders-Roe Princess, the Bristol Brabazon Mk 2 and the Bristol Britannia.\nTupolev proposed a turboprop installation and a Tu-95 design with this configuration was officially approved by the government on 11 July 1951. It used four Kuznetsov coupled turboprops, each fitted with two contra-rotating propellers with four blades each, with a nominal 8,900 kW (12,000 hp) power rating. The engine, advanced for its time, was designed by a German team of ex-Junkers prisoner-engineers under Ferdinand Brandner. The fuselage was conventional with a mid-mounted wing with 35 degrees of sweep, an angle that ensured that the main wing spar passed through the fuselage in front of the bomb bay. Retractable tricycle landing gear was fitted, with all three gear strut units retracting rearwards, with the main gear units retracting rearwards into extensions of the inner engine nacelles.\nThe Tu-95/I, with 2TV-2F engines, first flew in November 1952 with test pilot Alexey Perelet at the controls. After six months of test flights this aircraft suffered a propeller gearbox failure and crashed, killing Perelet. The second aircraft, Tu-95/II, used four 12,000 eshp Kuznetsov NK-12 turboprops which proved more reliable than the coupled 2TV-2F. After a successful flight testing phase, series production of the Tu-95 started in January 1956.\n\nFor a long time, the Tu-95 was known to U.S./NATO intelligence as the Tu-20. While this was the original Soviet Air Force designation for the aircraft, by the time it was being supplied to operational units it was already better known under the Tu-95 designation used internally by Tupolev, and the Tu-20 designation quickly fell out of use in the USSR. Since the Tu-20 designation was used on many documents acquired by U.S. intelligence agents, the name continued to be used outside the Soviet Union. Initially, the United States Department of Defense evaluated the Tu-95 as having a maximum speed of 640 km/h (400 mph) with a range of 12,500 km (7,800 mi). These numbers had to be revised upward numerous times.\nLike its American counterpart, the B-52, the Tu-95 has continued to operate in the Russian Aerospace Forces while several subsequent iterations of bomber design have come and gone. Part of the reason for this longevity was its suitability, like the B-52, for modification to different missions. Whereas the Tu-95 was originally intended to drop free-falling nuclear weapons, it was subsequently modified to perform a wide range of roles, such as the deployment of cruise missiles, maritime patrol (Tu-142), and even civilian airliner (Tu-114). An AWACS platform (Tu-126) was developed from the Tu-114. An icon of the Cold War, the Tu-95 has served not only as a weapons platform but as a symbol of Soviet and later Russian national prestige. Russia's air force has received the first examples of a number of modernised strategic bombers in Tu-95MSs following upgrade work. Enhancements have been confined to the bomber's electronic weapons and targeting systems. Modernization of the first batch was completed in March 2020.\n\n\n=== Tu-116 ===\n\nDesigned as a stopgap in case the Tu-114A was not finished on time, two Tu-95 bombers were fitted with passenger compartments. Both aircraft had the same layout: office space, a passenger cabin consisting of two sections which could each accommodate 20 people in VIP seating, and the rest of the 70 m3 (2,500 ft3) cabin configured as a normal airliner. Both aircraft were eventually used as crew ferries by the various Tu-95 squadrons. One of these machines is preserved at Ulyanovsk Central Airport.\n\n\n=== Modernization ===\n\nStarting in the 2000s, the Russian Air Force started to study different options for the modernisation of its Tu-95MS fleet. Even before the start of the modernisation program, in 2003 the aircraft were made compatible with the Kh-555 missile. Then, the proper modernisation program was initiated. Development officially started when a research and development contract was issued to Tupolev by the Russian Defence Ministry, on 23 December 2009. The modernisations are applied to only the Tu-95MS16s using the K-016 Sprut missile initialisation system, and not to the aircraft using the older K-012 Osina (the K-016 allows the use of longer-ranged Kh-55SM missiles); in other words, only the aircraft manufactured from 1986 onwards are modernised. In total, this represents a fleet of between 30 and 35 aircraft. The program is divided into two steps: the first one consists of making the aircraft compatible with Kh-101/102 cruise missiles. These are too big to fit in the internal missile bay; hence, new external hardpoints are added. A total of eight Kh-101/102s can be carried under four double missile pylons, in addition to six Kh-55/55SM/555s in the internal rotary missile launcher. Several pieces of equipment are also replaced in this first step of the modernisation, including the satellite signal reception system, the instrument landing system, and other navigation systems. The first Tu-95 modernized to carry the Kh-101/102 missiles was the Tu-95MS Saratov, rolled out at the Beriev aircraft plant in Taganrog in early 2015. It was transferred to the Russian Air Force in March 2015. Since 2015, the serial modernisation is carried out also by the Aviakor aircraft plant in Samara at a rate of three aircraft per year. The first Tu-95 modernized by Aviakor was the Tu-95MS Dubna, transferred to the Russian Aerospace Forces on 18 November 2015. In the future, Tu-95MSs are to be upgraded with the SVP-24 sighting and computing system from the Russian company Gefest & T.\nThe second step of the modernisation program is also the most extensive one, and is known as Tu-95MSM. It includes the installation of the new Novella NV1.021 passive electronically scanned array radar instead of the current Obzor-MS, a new S021 navigation system and the Meteor-NM2 airborne defense complex. In addition, the aircraft modernized to the \"MSM\" variant will be equipped with upgraded Kuznetsov NK-12MPM turboprop engines, together with new AV-60T propellers, reducing the vibration level by 50%. Lastly, the tail turret has been removed. The first Tu-95MSM made its maiden flight on 22 August 2020. A new contract on upgrading Tu-95MS strategic missile-carrying bombers to the Tu-95MSM level was signed in August 2021.\n\n\n== Operational history ==\n\n\n=== Soviet Union ===\n\nThe Tu-95RTs variant in particular was a veritable icon of the Cold War as it performed a maritime surveillance and targeting mission for other aircraft, surface ships and submarines. It was identifiable by a large bulge under the fuselage, which reportedly housed a radar antenna that was used to search for and detect surface ships.\nA series of nuclear surface tests were carried out by the Soviet Union in the early- to mid-1960s. On 30 October 1961, a modified Tu-95 carried and dropped the AN602 device named \"Tsar Bomba\", the most powerful thermonuclear device ever detonated. Video footage of that particular test exists since the event was filmed for documentation purposes. The footage shows the specially adapted Tu-95V plane – painted with anti-flash white on its ventral surfaces – taking off carrying the bomb, in-flight scenes of the interior and exterior of the aircraft, and the detonation. The bomb was attached underneath the aircraft, which carried the weapon semi-externally since it could not be carried inside a standard Tu-95's bomb bay, similar to the way the B.1 Special version of the Avro Lancaster did with the ten-tonne Grand Slam \"earthquake bomb\". Along with the Tsar Bomba, the Tu-95 proved to be a versatile bomber that would deliver the RDS-4 Tatyana (a fission bomb with a yield of forty-two kilotons), RDS-6S thermonuclear bomb, the RDS-37 2.9-megaton thermonuclear bomb, and the RP-30-32 200-kiloton bomb.\nThe early versions of the bomber omitted crew amenities, with dank and dingy interiors lacking a toilet or a galley. Though flying the Tu-95 was uncomfortable, especially during the routine 10-hour mission trips twice a week, constant training ensured a high degree of combat readiness and around 1,200 flight-hours annually.\nDue to the nature of their mission, Tu-95 bomber crews were often some of the best available in the Soviet Air Force. As part of their nuclear strike mission, bomber crews would undertake frequent missions into the Arctic to practice transpolar strikes against the United States. Unlike their American counterparts, however, Tu-95 aircraft did not fly missions carrying \"live\" nuclear weapons. This practice, a result of live ammunition being housed in special bunkers on the bases and a lengthy loading process (done via servicing trench below the bomb bay and taking up to two hours) was seen as a hindrance to overall mission readiness.\nDuring the Falklands War Tu-95s carried out intelligence-gathering flights around Ascension Island.\n\n\n=== Russia ===\n\nIn 1992, newly independent Kazakhstan began returning the Tu-95 aircraft of the 79th Heavy Bomber Aviation Division at Dolon air base to the Russian Federation. The bombers joined those already at the Far Eastern Ukrainka air base.\nOn 17 August 2007, Russian President Vladimir Putin announced that Russia was resuming strategic aviation flights by sending its bombers on long-range patrols, a practice that had ended with the breakup of the Soviet Union in 1991. Fighters from NATO members are often sent to intercept and escort Tu-95s as they perform their missions along the periphery of NATO airspace, often close to each other.\n\nRussian Tu-95s reportedly took part in a naval exercise off the coasts of France and Spain in January 2008, alongside Tupolev Tu-22M3 \"Backfire\" strategic bombers and Beriev A-50 \"Mainstay\" airborne early-warning aircraft.\nDuring the Russian Stability 2008 military exercise in October 2008, Tu-95MS aircraft fired live air-launched cruise missiles for the first time since 1984. The long range of the Kh-55 cruise missile means the Tu-95MS can once again serve as a strategic weapons system.\nIn July 2010, two Russian Tu-95MS set a world record for a non-stop flight for an aircraft in the class, spending more than 43 hours in the air. They flew through the Atlantic, Arctic, and Pacific oceans as well as the Sea of Japan, covering in total more than 30,000 km (19,000 mi) with four mid-air refuelings. The primary goal of the endurance flight was to evaluate the performance of the aircraft during such a long flight, in particular monitoring the engines and other systems.\nOn 17 November 2015, Tu-95s had their combat debut, being employed for the first time in long-range airstrikes as part of the Russian military intervention in the Syrian Civil War. On 17 November 2016, Tu-95MSs performed their first combat deployment, launching the Kh-101 cruise missiles on several militant positions in Syria.\nOn 5 December 2017, two Tu-95MSs and two Il-76MD transport aircraft landed for the first time at the Biak Air Base in Indonesia. The bombers covered more than 7,000 km (4,300 mi) with aerial refueling before landing at the air base. During the course of their visit, the Tu-95 crews conducted their first patrol flights over the southern Pacific, staying airborne for more than eight hours.\nFrom 2019, Tu-95MSs began carrying out joint patrols with People's Liberation Army Air Force Xi'an H-6 bombers. As of 2025, ten such joint flights have occurred, resulting in interceptions by South Korean, Japanese, and US fighter aircraft.\nTu-95MS/MSM bombers reportedly took part in the opening assault on Ukraine during the initial phase of the 2022 Russian invasion of Ukraine on 24 February 2022. On 6 March 2022, according to Ukrainian sources, Tu-95MS and Tu-160 strategic bombers launched eight cruise missiles, presumably the Kh-101, at the Havryshivka Vinnytsia International Airport from the Black Sea area. On 26 June 2022, spokesman of the Ukrainian Air Force Yurii Ihnat reported four to six Kh-101 cruise missiles were launched by Tu-95MS and Tu-160s at Kyiv from the Caspian Sea area. The bombers reportedly flew from Astrakhan.\nOn 5 December 2022, explosions were reported at two Russian airbases: the one at Engels-2 reportedly damaged two Tu-95s. Subsequently on 6 December satellite photos show that one Tu-95MS \"Bear-H\" had caught fire and had to be covered in foam. A Tu-22M was also damaged. The attack was carried out by modernised Tu-141 drones.\nOn 1 June 2025, Ukraine's Operation Spider's Web destroyed four Tu-95 bombers at Olenya airbase and three or four Tu-95 bombers at Belaya air base.\nOn 17 July 2026, a Ukrainian drone strike on the Engels-2 air base, by the SBU, destroyed a Tu-95. A second Tu-95 at the base was destroyed by another drone attack on 28 August.\n\n\n== Incidents and accidents ==\nOn 3 September 1971, a Tu-95RT crashed west of Vologda, killing all 11 occupants.\nOn 8 June 2015, a Tu-95 engine caught fire while taking off from the Ukrainka airbase in Amur Oblast. The aircraft veered off the runway and two crew members were killed.\nOn 14 July 2015, a Tu-95MS aircraft crashed while performing a scheduled training flight some 80 km (50 mi) from Khabarovsk, killing two crew members.\nOn 29 September 2026, a Tu-95MS crashed in the Amur region, killing all eight crew onboard. Three of the dead, Major Andrei Lobanov, Major Andrei Gerasimov and Lieutenant Colonel Fyodor Pavlyukov, are listed by Ukrainian analysts as “participants in or organizers of missile strikes” against Ukraine.\n\n\n== Variants ==\n\nTu-95/1\nThe first prototype powered by Kuznetsov 2TV-2F coupled turboprop engines.\nTu-95/2\nThe second prototype powered by Kuznetsov NK-12 turboprops.\nTu-95\nBasic variant of the long-range strategic bomber and the only model of the aircraft never fitted with a nose refuelling probe. Known to NATO as the \"Bear-A\".\nTu-95K\nExperimental version for air-dropping a MiG-19 SM-20 jet aircraft.\nTu-95K22\nConversions of the older \"Bear\" bombers, reconfigured to carry the Raduga Kh-22 missile and incorporating modern avionics. Known to NATO as the \"Bear-G\".\nTu-95K/Tu-95KD\nDesigned to carry the Kh-20 air-to-surface missile. The Tu-95KD aircraft were the first to be outfitted with nose probes. Known to NATO as the \"Bear-B\".\nTu-95KM\nModified and upgraded versions of the Tu-95K, most notable for their enhanced reconnaissance systems. These were in turn converted into the \"Bear-G\" configuration. Known to NATO as the \"Bear-C\".\nTu-95LAL\nExperimental nuclear-powered aircraft project.\nTu-95M\nModification of the serial Tu-95 with the NK-12M engines. 19 were built.\nTu-95M-55\nMissile carrier.\nTu-95MR\nDerivative of Tu-95M modified for photo-reconnaissance. Four built. Entered service in 1964. Later used as crew trainers and withdrawn from use in early 1990s. Known to NATO as the \"Bear-E\".\nTu-95MS/Tu-95MS6/Tu-95MS16\nCompletely new cruise missile carrier platform based on the Tu-142 airframe. This variant became the launch platform of the Raduga Kh-55 cruise missile and put into serial production in 1981. Known to NATO as the \"Bear-H\" and was referred to by the U.S. military as a Tu-142 for some time in the 1980s before its true designation became known. Currently being modernized to carry the Kh-101/102 stealth cruise missiles. 21 aircraft have been modernized as of April 2019. In 2019–2020, 10 modernized Tu-95MS aircraft have joined the fleet. 4 aircraft were delivered in 2021.\nTu-95MS6\nCapable of carrying six Kh-55, Kh-55SM or Kh-555 cruise missiles on a rotary launcher in the aircraft's weapons bay. 32 were built.\nTu-95MS16\nFitted with four underwing pylons in addition to the rotary launcher in the fuselage, giving a maximum load of 16 Kh-55s or 14 Kh-55SMs. 56 were built.\nTu-95MSM\nModernization of the \"Tu-95MS16\" bombers, equipped with the new Novella-NV1.021 radar, SOI-021 information display system, Meteor-NM2 airborne defense complex and upgraded Kuznetsov NK-12MPM turboprop engines. First flight was on the end of 2019. Can fire Kh-101 missiles.\nTu-95N\nExperimental version for air-dropping an RS ramjet powered aircraft.\nTu-95RTs\nVariant of the basic \"Bear-A\" configuration, redesigned for maritime reconnaissance and targeting for submarine-launched P-6 Progress (NATO code name: Shaddock) missiles for service in the Soviet Naval Aviation. Fitted with large radome under central fuselage. First flight 21 September 1962. 40 built, entering service in May 1966. Retired 1993–1994. Known to NATO as the \"Bear-D\".\nTu-95U\nTraining variant, modified from surviving \"Bear-A\"s but now all have been retired. Known to NATO as the \"Bear-T\".\nTu-95V\nSpecial carrier aircraft to test-drop the largest thermonuclear weapon ever designed, the Tsar Bomba.\nTu-96\nLong-range intercontinental high-altitude strategic bomber prototype, designed to climb up to 16,000–17,000 m (52,000–56,000 ft). It was a high-altitude version of the Tupolev Tu-95 aircraft with high-altitude augmented turboprop TV-16 engines and with a new, enlarged-area wing. Plant tests of the aircraft were performed with non-high altitude TV-12 engines in 1955–1956.\n\n\n=== Tu-95 derivatives ===\nTu-114\nAirliner derivative of Tu-95.\nTu-116\nTu-95 fitted with passenger cabins as a stop-gap while the Tu-114 was being developed. 2 were converted.\nTu-126\nAEW&C derivative of Tu-114, itself derived from the Tu-95.\nTu-142\nMaritime reconnaissance/anti-submarine warfare derivative of Tu-95. Known to NATO as the \"Bear-F\".\nSeveral other modifications of the basic Tu-95/Tu-142 airframe have existed, but these were largely unrecognized by Western intelligence or never reached operational status in the Soviet military.\n\n\n== Operators ==\n\n Russia\nRussian Aerospace Forces – 55 Tu-95MS were in service as of 2020. Only 36 are estimated to remain airworthy as of September 2026.\n22nd Guards Heavy Bomber Aviation Division, 6950th Guards Air Base – Engels-2 (air base), Saratov Oblast\nOlenya (air base), aircraft relocated from Engels after Ukrainian drone attacks, in September 2022; in spring 2023 \"more than 10\" were located here, in January 2024 11 Tu-95 were seen, and by February 2024 10 Tu-95 had been detected at Olenya\n121st Heavy Bomber Aviation Regiment\n184th Guards Heavy Bomber Aviation Regiment\n326th Heavy Bomber Aviation Division, 6952nd Air Base – Ukrainka (air base), Amur Oblast\n182nd Heavy Bomber Aviation Regiment\n79th Heavy Bomber Aviation Regiment\n43rd Center for Combat Application and Training of Aircrew for Long Range Aviation – Dyagilevo (air base), Ryazan Oblast\n2nd Instructor Heavy Bomber Aviation Regiment\n\n\n=== Former operators ===\n Soviet Union\n\nSoviet Air Forces – aircraft were transferred to Russian and Ukrainian Air Forces after the dissolution of the Soviet Union.\n106th Heavy Bomber Air Division – the first Tu-95s division formed in 1956. The division commander was twice-Hero of the Soviet Union A. G. Molodchi.\n1006th Heavy Bomber Aviation Regiment – Uzyn Air Base, Kiev Oblast, Ukrainian SSR\n409th Heavy Bomber Aviation Regiment – Uzyn Air Base, Kiev Oblast, Ukrainian SSR\n182nd Guards Heavy Bomber Aviation Regiment – Mozdok, Severo-Osetinskaya ASSR\n79th Heavy Bomber Aviation Division – Dolon (air base), Semipalatinsk Oblast, Kazakh SSR\n1223rd Heavy Bomber Aviation Regiment\n1226th Heavy Bomber Aviation Regiment\n73rd Heavy Bomber Aviation Division – Ukrainka (air base), Amur Oblast, Russian SFSR\n40th Heavy Bomber Aviation Regiment – united with the 182nd TBAP in 1998 at the Ukrainka Air Base\n79th Heavy Bomber Aviation Regiment\nSoviet Naval Aviation\n392nd Separate Long-Range Reconnaissance Aviation Regiment – Kipelovo, Vologda Oblast, Russian SFSR\n304th Separate Long-Range Reconnaissance Aviation Regiment – Khorol Airfield, Primorsky Krai, Russian SFSR\n169th Independent Guards Mixed Aviation Regiment – Cam Ranh Base, Khánh Hòa Province, Vietnam\n Ukraine\nUkrainian Air Force – inherited 23–29 Tu-95MS aircraft after the collapse of the Soviet Union, and subsequently handed 3 Tu-95MS and 581 Kh-55 cruise missiles to Russia as exchange for gas debt relief in 2000; the remainder were scrapped under the Nunn–Lugar Cooperative Threat Reduction agreement led by the US.\n106th Heavy Bomber Air Division – Uzyn Air Base, Kyiv Oblast\n1006th Heavy Bomber Regiment\nMykolaiv Aircraft Repair Plant – 2 Tu-95MS converted to ecological reconnaissance aircraft in storage, before they were sold for scrapping in 2013.\nBila Tserkva Aircraft Repair Plant – 5 Russian Tu-95s scrapped at the plant, after an agreement between the Cabinet of Ministers of Ukraine and the Government of Russia.\n1 Tu-95MS in the Museum of Long Range Aviation in Poltava and 1 Tu-95 in Mykolaiv Oblast.\n\n\n== Specifications (Tu-95MS) ==\n\nData from Combat Aircraft since 1945General characteristics\nCrew: 6–7; pilot, co-pilot, flight engineer, communications system operator, navigator, tail gunner, plus additional navigator, depending on mission profile.\nLength: 46.2 m (151 ft 7 in)\nWingspan: 50.1 m (164 ft 4 in)\nHeight: 12.12 m (39 ft 9 in)\nWing area: 310 m2 (3,300 sq ft)\nEmpty weight: 90,000 kg (198,416 lb)\nGross weight: 171,000 kg (376,990 lb)\nMax takeoff weight: 188,000 kg (414,469 lb)\nFuel capacity: 148,150 lb (67,200 kg)\nPowerplant: 4 × Kuznetsov NK-12 turboprop engines 15,000 PS (15,000 hp; 11,000 kW)\nPropellers: 8-bladed contra-rotating fully feathering constant-speed propellers\nPerformance\n\nMaximum speed: 925 km/h (575 mph, 499 kn)\nCruise speed: 710 km/h (440 mph, 380 kn)\nRange: 15,000 km (9,300 mi, 8,100 nmi)\nService ceiling: 13,716 m (45,000 ft)\nRate of climb: 10 m/s (2,000 ft/min)\nWing loading: 606 kg/m2 (124 lb/sq ft)\nPower/mass: 0.235 kW/kg (0.143 hp/lb)\nArmament\n\nGuns: 2 × 23 mm (0.906 in) Gryazev-Shipunov GSh-23 autocannon in tail turret\nMissiles: Up to 15,000 kg (33,000 lb), including the Kh-20, Kh-22, and Kh-55/101/102, or 8 Kh-101/102 cruise missiles mounted on underwing pylons.\n\n\n== See also ==\n\nRelated development\n\nTupolev Tu-114\nTupolev Tu-119\nTupolev Tu-126\nTupolev Tu-142\nAircraft of comparable role, configuration, and era\n\nConvair B-36\nBoeing XB-55\nBoeing B-52 Stratofortress\nMyasishchev M-4 Molot\nXian H-6K\n\nRelated lists\n\nList of bomber aircraft\nList of military aircraft of the Soviet Union and the CIS\n\n\n== References ==\n\n\n== Bibliography ==\nBukharin, Oleg, Pavel L. Podvig and Frank von Hippel. Russian Strategic Nuclear Forces. Boston: MIT Press, 2004. ISBN 978-0-262-66181-2.\nDawes, Alan. \"Tupolev Bears (Part Two)\". Air International. Vol. 63, No. 1, July 2002. pp 77–83. ISSN 0306-5634.\nDuffy, Paul and Andrei Kandalov. Tupolev: The Man and His Aircraft. Shrewsbury, UK: Airlife, 1996. ISBN 978-1-85310-728-3.\nEden, Paul (editor). The Encyclopedia of Modern Military Aircraft. London: Amber Books, 2004. ISBN 978-1-904687-84-9.\nGordon, Yefim and Peter Davidson. Tupolev Tu-95 Bear. North Branch, Minnesota: Specialty Press, 2006. ISBN 978-1-58007-102-4.\nGrant, R.G. and John R. Dailey. Flight: 100 Years of Aviation. Harlow, Essex: DK Adult, 2007. ISBN 978-0-7566-1902-2.\nHealey, John K. (January–February 2004). \"Retired Warriors: 'Cold War' Bomber Legacy\". Air Enthusiast. No. 109. pp. 75–79. ISSN 0143-5450.\nMladenov, Alexander. \"Still Going Strong\". Air International. Vol. 89, No. 2, August 2015. pp. 40–47. ISSN 0306-5634.\nWilson, Stewart. Combat Aircraft since 1945. Fyshwick, Australia: Aerospace Publications, 2000. ISBN 978-1-875671-50-2.\n\n\n== External links ==\n\nTu-95 Intercepts From The 1960s Till Today\nTu-95МС Archived 2016-03-07 at the Wayback Machine"
+}
