@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Arsenal.Core/Arsenal.Core.csproj" />
+    <ProjectReference Include="../Arsenal.Data/Arsenal.Data.csproj" />
+    <ProjectReference Include="../Arsenal.Rag/Arsenal.Rag.csproj" />
+  </ItemGroup>
+</Project>

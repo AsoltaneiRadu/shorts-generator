@@ -1,0 +1,47 @@
+# Secrete
+.env
+.env.*
+!.env.example
+client_secret*.json
+*_token.json
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+secrets.json
+*.pfx
+*.key
+
+# Date locale
+*.db
+*.db-shm
+*.db-wal
+/data/
+/work/
+
+# Media generată
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.m4a
+
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Editor și sistem
+.idea/
+.vscode/
+.claude/settings.local.json
+Thumbs.db
+.DS_Store
