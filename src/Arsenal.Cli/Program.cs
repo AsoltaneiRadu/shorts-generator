@@ -30,6 +30,8 @@ switch (args)
         return RagCommands.Evaluate(set, checkOnly: true);
     case ["rag-eval", var set]:
         return RagCommands.Evaluate(set, checkOnly: false);
+    case ["render", var folder]:
+        return await RenderCommand.RunAsync(folder);
     case ["search", var query]:
         RagCommands.Search(query);
         return 0;

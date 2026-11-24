@@ -16,3 +16,6 @@
 | 2026-11-24 | Căutare cosinus exactă în memorie | 3.071 fragmente; 11–17 ms pe căutare, măsurat |
 | 2026-11-24 | Filtrul de variantă acceptă și mențiunea ca termen întreg | Specificațiile listează toate variantele într-un fragment |
 | 2026-11-24 | Petru verifică și rulează evaluarea RAG; Radu răspunde de codul C1 | Împărțire reală a muncii |
+| 2026-11-24 | Randarea rămâne în Python/FFmpeg, ca proces separat | Refolosim stilul existent; un blocaj sau o eroare nu oprește agentul |
+| 2026-11-24 | Sunetul de tastare e generat din cod | `typewriter.mp3` din prototip nu are sursă și licență cunoscute |
+| 2026-11-24 | `render_short` primește doar `mediaId`, niciodată căi sau URL-uri | Modelul nu poate citi fișiere din afara jobului |

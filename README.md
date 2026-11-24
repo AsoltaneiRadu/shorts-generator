@@ -2,7 +2,7 @@
 
 Agent AI care va produce Shorts educative despre echipamente militare, cu fapte citate și imagini cu licență liberă, și le va încărca privat pe YouTube după aprobarea omului.
 
-Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 2, în lucru. Agent în consolă, cu căutare în corpus; evaluarea RAG nu e încheiată; apelul real e verificat ([rezultate](docs/claude-spike.md)).
+Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 3. Agent în consolă, cu căutare în corpus (evaluarea RAG nu e încheiată); randarea funcționează separat, încă nelegată la agent; apelul real e verificat ([rezultate](docs/claude-spike.md)).
 
 ## Instalare
 
@@ -32,6 +32,17 @@ După instalarea SDK-ului, deschideți un terminal nou.
 | `Arsenal.Tools` | tools-urile agentului | Core, Data, Rag |
 | `Arsenal.Agent` | agent, buget, aprobare | Tools |
 | `Arsenal.Cli` | consolă | Agent |
+
+## Randare
+
+Necesare: Python 3.12, FFmpeg și FFprobe în PATH. O singură dată, pe Windows:
+
+```bash
+python -m venv renderer/.venv
+renderer/.venv/Scripts/python.exe -m pip install -r renderer/requirements.txt
+```
+
+`dotnet run --project src/Arsenal.Cli -- render <folder>` randează un folder cu `job.json` și fișierele media. Rendererul rulează ca proces separat, fără rețea în cod și fără variabilele de mediu cu secrete; citește doar fișiere din folderul jobului. Nu este un sandbox al sistemului de operare. Licențe: [renderer/LICENSES.md](renderer/LICENSES.md).
 
 ## Secrete
 
