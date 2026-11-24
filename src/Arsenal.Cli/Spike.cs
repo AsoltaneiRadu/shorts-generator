@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Anthropic.Exceptions;
 using Arsenal.Agent;
+using Arsenal.Data;
 using Arsenal.Tools;
 using Microsoft.Extensions.AI;
 
@@ -33,7 +34,7 @@ internal static class Spike
             {
                 if (line.StartsWith("[tokens]")) tokens = line;
                 if (line.StartsWith("[tool]")) tools++;
-            }, PublishHistoryTool.Create());
+            }, new UserTurn(), () => "none", History());
             var before = ledger.TotalSpent;
             var watch = Stopwatch.StartNew();
             var outcome = await agent.RunAsync(Prompts[i], await agent.NewSessionAsync(), _ => { });
@@ -56,7 +57,7 @@ internal static class Spike
         var options = new ChatOptions
         {
             Instructions = "Think before answering. Keep answers under 40 words.",
-            Tools = [PublishHistoryTool.Create()]
+            Tools = [History()]
         };
         try
         {
@@ -95,6 +96,9 @@ internal static class Spike
             }
         }
     }
+
+    private static AIFunction History() =>
+        new PublishHistoryTool(new MemoryStore("data/spike.db")).Create();
 
     private static int Thinking(IEnumerable<ChatMessage> messages) =>
         messages.SelectMany(m => m.Contents).Count(c => c is TextReasoningContent);

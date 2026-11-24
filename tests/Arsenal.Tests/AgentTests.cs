@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using Anthropic.Exceptions;
 using Arsenal.Agent;
 using Arsenal.Core;
+using Arsenal.Data;
 using Arsenal.Tools;
 using Microsoft.Extensions.AI;
 
@@ -13,13 +14,24 @@ public sealed class AgentTests : IDisposable
     private readonly List<string> _log = [];
     private static readonly AgentSettings Settings = new() { ApiKey = "test", TimeoutSeconds = 1 };
 
-    public void Dispose() => File.Delete(_path);
+    private readonly string _db = Path.Combine(Path.GetTempPath(), $"arsenal-{Guid.NewGuid():N}.db");
+
+    public void Dispose()
+    {
+        File.Delete(_path);
+        File.Delete(_db);
+    }
 
     private CostLedger Ledger(decimal cap = 0.10m) => new(_path, "test", cap, 1m);
 
     private async Task<TaskOutcome> Run(FakeModel model, CostLedger ledger)
     {
-        var agent = new ExplainerAgent(model, Settings, ledger, _log.Add, PublishHistoryTool.Create());
+        var store = new MemoryStore(_db);
+        store.RecordApproval("h", "a", true, "", TimeSpan.Zero);
+        store.ReserveUpload("h");
+        store.CompleteUpload("h", "v", "M1 Abrams");
+        var agent = new ExplainerAgent(model, Settings, ledger, _log.Add, new UserTurn(), () => "none",
+            new PublishHistoryTool(store).Create());
         return await agent.RunAsync("Propune un subiect", await agent.NewSessionAsync(), _ => { });
     }
 

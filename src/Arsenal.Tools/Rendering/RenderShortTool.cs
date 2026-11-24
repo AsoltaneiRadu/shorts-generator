@@ -43,7 +43,7 @@ public sealed record RenderedShort(string RenderId, double Seconds, string Sha25
 
 /// <summary>Construiește un folder izolat pentru job și pornește rendererul.</summary>
 public sealed class RenderShortTool(
-    IRenderer renderer, IMediaCatalog media, string workFolder, double maxSeconds, string credit)
+    IRenderer renderer, IMediaCatalog media, string workFolder, Func<double> limit, string credit)
 {
     private const double WordsPerSecond = 2.2;
     private const double TailSeconds = 0.9;
@@ -63,6 +63,7 @@ public sealed class RenderShortTool(
     [Description("Renders the vertical video (several minutes). Returns a renderId. Does not publish anything.")]
     internal async Task<ToolResult<RenderedShort>> RenderAsync(Scenario scenario, CancellationToken cancellationToken)
     {
+        var maxSeconds = limit();
         if (scenario?.Scenes is not { Count: >= 3 and <= 8 } || scenario.Scenes.Any(s => s is null))
             return Fail("invalid_scenes", "Scenariul are între 3 și 8 scene.");
         if (scenario.Scenes.Any(s => string.IsNullOrWhiteSpace(s.Text)))

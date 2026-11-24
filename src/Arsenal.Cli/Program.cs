@@ -1,6 +1,7 @@
 using System.Text;
 using Arsenal.Agent;
 using Arsenal.Core;
+using Arsenal.Data;
 using Arsenal.Tools;
 using Microsoft.Extensions.Configuration;
 
@@ -72,10 +73,15 @@ if (args is ["spike"])
 using var model = ExplainerAgent.CreateModel(settings);
 var (embedder, search) = RagCommands.Open();
 using var _ = embedder;
-var agent = new ExplainerAgent(model, settings, ledger, line => Console.WriteLine($"\n{line}"),
-    PublishHistoryTool.Create(), new SearchFactsTool(search).Create());
+var memory = new MemoryStore("data/memory.db");
+var turn = new UserTurn();
+var agent = new ExplainerAgent(model, settings, ledger, line => Console.WriteLine($"\n{line}"), turn,
+    () => Preferences.Describe(memory),
+    new PublishHistoryTool(memory).Create(), new SearchFactsTool(search).Create(),
+    new ManageMemoryTool(memory, turn, Confirm).Create());
 var session = await agent.NewSessionAsync();
 
+Console.WriteLine($"Preferințe: {Preferences.Describe(memory)}");
 Console.WriteLine($"Arsenal Files · {settings.Model} · cheltuit {ledger.TotalSpent:F4} USD · „exit” pentru ieșire");
 while (true)
 {
@@ -93,4 +99,11 @@ while (true)
             Console.WriteLine($"Opțiuni: {string.Join("; ", escalation.Options)}");
     }
     Console.WriteLine($"[cost] etapă {ledger.StageSpent:F4} / {settings.StageCapUsd:F2} USD, total {ledger.TotalSpent:F4}");
+}
+
+// Confirmarea o dă omul direct în consolă; modelul nu o poate da.
+static bool Confirm(string question)
+{
+    Console.Write($"\n{question} Scrie „da” pentru confirmare: ");
+    return Console.ReadLine()?.Trim().ToLowerInvariant() == "da";
 }

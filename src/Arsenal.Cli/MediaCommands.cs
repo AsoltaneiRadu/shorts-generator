@@ -9,9 +9,10 @@ internal static class MediaCommands
     {
         var http = SafeHttp.Create();
         var store = new MediaStore("data/media.db");
+        var memory = new MemoryStore("data/memory.db");
         var articles = WikipediaIngestor.LoadArticles(RagCommands.Articles);
         return (new SearchMediaTool(http, store, facts, articles, "data/media"),
-            new CandidatesTool(http, store, articles, () => [], () => DateOnly.FromDateTime(DateTime.Today)), store);
+            new CandidatesTool(http, store, articles, () => [.. memory.Published().Select(p => p.Equipment)], () => DateOnly.FromDateTime(DateTime.Today)), store);
     }
 
     public static async Task<int> SearchAsync(string equipment)

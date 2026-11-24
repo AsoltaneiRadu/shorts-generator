@@ -2,7 +2,7 @@
 
 Agent AI care va produce Shorts educative despre echipamente militare, cu fapte citate și imagini cu licență liberă, și le va încărca privat pe YouTube după aprobarea omului.
 
-Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 4. Agent în consolă, cu căutare în corpus (evaluarea RAG nu e încheiată); randarea, căutarea de imagini și candidații funcționează separat, încă nelegate la agent; apelul real e verificat ([rezultate](docs/claude-spike.md)).
+Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 5. Agent în consolă, cu căutare în corpus (evaluarea RAG nu e încheiată); randarea, căutarea de imagini și candidații funcționează separat, încă nelegate la agent; apelul real e verificat ([rezultate](docs/claude-spike.md)).
 
 ## Instalare
 
@@ -48,6 +48,10 @@ renderer/.venv/Scripts/python.exe -m pip install -r renderer/requirements.txt
 
 `-- media "M1 Abrams"` caută pe Wikimedia Commons și afișează atribuirile; `-- candidates 2026-12-17 7` caută aniversări. Se acceptă doar domeniu public, CC0 și CC BY; CC BY-SA este respins, fiindcă montajul ar trebui publicat sub aceeași licență. Licența vine din metadatele Commons, care pot conține greșeli. Nu avem încă videoclipuri (DVIDS).
 
+## Memorie
+
+`data/memory.db` (SQLite) păstrează preferințele, istoricul și calendarul. „Uită preferințele” și „Șterge istoricul” șterg datele după o confirmare în consolă; rămân hash-urile video-urilor urcate și registrul aprobărilor. În sesiune, după 6 ture păstrăm ultimele 3 și un rezumat determinist.
+
 ## Secrete
 
 Cheia Claude se salvează în afara repository-ului, sub numele `Anthropic:ApiKey`, cu `dotnet user-secrets` (proiectul `src/Arsenal.Cli`). `appsettings.example.json` arată setările fără secrete; se copiază ca `appsettings.json` doar dacă vrei să schimbi valorile implicite.
@@ -68,5 +72,5 @@ Fiecare apel către model e verificat înainte față de plafonul etapei și cel
 
 - Corpusul e în engleză; căutarea merge doar în engleză.
 - Pragul de relevanță nu separă subiectele militare apropiate care lipsesc din corpus.
-- `get_publish_history` întoarce date fixe.
+- `save_to_calendar` funcționează doar după un upload, care vine în faza 7.
 - Registrul de cost presupune un singur proces pornit.

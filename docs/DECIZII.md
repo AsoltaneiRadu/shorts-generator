@@ -23,3 +23,6 @@
 | 2026-11-24 | Descărcăm în `data/media`, apoi copiem în folderul jobului | Evităm descărcări repetate; rendererul vede doar jobul |
 | 2026-11-24 | DVIDS amânat | Opțional în plan; întâi agentul complet |
 | 2026-11-24 | Fără PNG și fără documente clasificate sau scheme | O schemă marcată „SECRET”, listată ca domeniu public, a trecut de prima variantă; găsită la control vizual |
+| 2026-11-24 | Memoria se scrie doar dacă mesajul curent al utilizatorului o cere, verificat în cod | Textul din surse nu poate schimba memoria |
+| 2026-11-24 | Rezumat determinist al sesiunii, fără apel la model | Cost zero și rezultat reproductibil; rezumatul e mai sărac |
+| 2026-11-24 | Ștergerea istoricului păstrează hash-urile de upload | Același video nu se poate urca de două ori |

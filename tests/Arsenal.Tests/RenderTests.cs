@@ -22,7 +22,7 @@ public sealed class RenderTests : IDisposable
         var image = Path.Combine(_folder, "source.jpg");
         File.WriteAllText(image, "fake");
         var renderer = new FakeRenderer(error);
-        return (new RenderShortTool(renderer, new Catalog(image), Path.Combine(_folder, "work"), maxSeconds, "Credit"), renderer);
+        return (new RenderShortTool(renderer, new Catalog(image), Path.Combine(_folder, "work"), () => maxSeconds, "Credit"), renderer);
     }
 
     [Fact]
