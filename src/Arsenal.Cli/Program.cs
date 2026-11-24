@@ -32,6 +32,10 @@ switch (args)
         return RagCommands.Evaluate(set, checkOnly: false);
     case ["render", var folder]:
         return await RenderCommand.RunAsync(folder);
+    case ["media", var equipment]:
+        return await MediaCommands.SearchAsync(equipment);
+    case ["candidates", var start, var days]:
+        return await MediaCommands.CandidatesAsync(start, int.Parse(days));
     case ["search", var query]:
         RagCommands.Search(query);
         return 0;

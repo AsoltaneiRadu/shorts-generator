@@ -2,4 +2,7 @@
   <ItemGroup>
     <ProjectReference Include="../Arsenal.Core/Arsenal.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
 </Project>

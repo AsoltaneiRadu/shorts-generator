@@ -6,7 +6,7 @@ using Arsenal.Rag;
 internal static class RagCommands
 {
     private const string Sources = "corpus/sources.json";
-    private const string Articles = "corpus/articles";
+    public const string Articles = "corpus/articles";
     private const string Model = "data/models/bge-small-en-v1.5";
     private const string Database = "data/index.db";
 

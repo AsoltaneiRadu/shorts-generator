@@ -19,3 +19,7 @@
 | 2026-11-24 | Randarea rămâne în Python/FFmpeg, ca proces separat | Refolosim stilul existent; un blocaj sau o eroare nu oprește agentul |
 | 2026-11-24 | Sunetul de tastare e generat din cod | `typewriter.mp3` din prototip nu are sursă și licență cunoscute |
 | 2026-11-24 | `render_short` primește doar `mediaId`, niciodată căi sau URL-uri | Modelul nu poate citi fișiere din afara jobului |
+| 2026-11-24 | Media: doar domeniu public, CC0 și CC BY | CC BY-SA ar cere aceeași licență pentru montaj; interpretare prudentă, nu sfat juridic |
+| 2026-11-24 | Descărcăm în `data/media`, apoi copiem în folderul jobului | Evităm descărcări repetate; rendererul vede doar jobul |
+| 2026-11-24 | DVIDS amânat | Opțional în plan; întâi agentul complet |
+| 2026-11-24 | Fără PNG și fără documente clasificate sau scheme | O schemă marcată „SECRET”, listată ca domeniu public, a trecut de prima variantă; găsită la control vizual |

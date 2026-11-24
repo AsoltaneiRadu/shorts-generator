@@ -9,5 +9,6 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Arsenal.Tests" />
+    <InternalsVisibleTo Include="Arsenal.Cli" />
   </ItemGroup>
 </Project>

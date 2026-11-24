@@ -2,7 +2,7 @@
 
 Agent AI care va produce Shorts educative despre echipamente militare, cu fapte citate și imagini cu licență liberă, și le va încărca privat pe YouTube după aprobarea omului.
 
-Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 3. Agent în consolă, cu căutare în corpus (evaluarea RAG nu e încheiată); randarea funcționează separat, încă nelegată la agent; apelul real e verificat ([rezultate](docs/claude-spike.md)).
+Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 4. Agent în consolă, cu căutare în corpus (evaluarea RAG nu e încheiată); randarea, căutarea de imagini și candidații funcționează separat, încă nelegate la agent; apelul real e verificat ([rezultate](docs/claude-spike.md)).
 
 ## Instalare
 
@@ -44,6 +44,10 @@ renderer/.venv/Scripts/python.exe -m pip install -r renderer/requirements.txt
 
 `dotnet run --project src/Arsenal.Cli -- render <folder>` randează un folder cu `job.json` și fișierele media. Rendererul rulează ca proces separat, fără rețea în cod și fără variabilele de mediu cu secrete; citește doar fișiere din folderul jobului. Nu este un sandbox al sistemului de operare. Licențe: [renderer/LICENSES.md](renderer/LICENSES.md).
 
+## Imagini și candidați
+
+`-- media "M1 Abrams"` caută pe Wikimedia Commons și afișează atribuirile; `-- candidates 2026-12-17 7` caută aniversări. Se acceptă doar domeniu public, CC0 și CC BY; CC BY-SA este respins, fiindcă montajul ar trebui publicat sub aceeași licență. Licența vine din metadatele Commons, care pot conține greșeli. Nu avem încă videoclipuri (DVIDS).
+
 ## Secrete
 
 Cheia Claude se salvează în afara repository-ului, sub numele `Anthropic:ApiKey`, cu `dotnet user-secrets` (proiectul `src/Arsenal.Cli`). `appsettings.example.json` arată setările fără secrete; se copiază ca `appsettings.json` doar dacă vrei să schimbi valorile implicite.
@@ -62,7 +66,6 @@ Fiecare apel către model e verificat înainte față de plafonul etapei și cel
 
 ## Limitări cunoscute
 
-- `Arsenal.Data` este gol.
 - Corpusul e în engleză; căutarea merge doar în engleză.
 - Pragul de relevanță nu separă subiectele militare apropiate care lipsesc din corpus.
 - `get_publish_history` întoarce date fixe.
