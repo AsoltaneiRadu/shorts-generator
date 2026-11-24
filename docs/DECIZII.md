@@ -4,5 +4,11 @@
 |---|---|---|
 | 2026-11-24 | Domeniul trece de la NASA la echipamente militare | Prototip mai bun pe acest subiect; acordul titularului nu e încă obținut |
 | 2026-11-24 | Tool nou, `manage_memory` | S5 cere scrierea și ștergerea preferințelor |
-| 2026-11-24 | Pachetele MAF, Azure și SQLite se adaugă în faza care le folosește | Fără dependențe nefolosite |
+| 2026-11-24 | Pachetele MAF, Claude și SQLite se adaugă în faza care le folosește | Fără dependențe nefolosite |
 | 2026-11-24 | `TaskOutcome.Partial` cere mereu o escaladare | C2: la atingerea bugetului, rezultatul e marcat și ajunge la om |
+| 2026-11-24 | Claude API în loc de Azure OpenAI, cu chei personale | Avem deja credit; titularul a acceptat (comunicat de Radu) |
+| 2026-11-24 | Embeddings locale cu ONNX | Claude nu oferă embeddings; corpusul e mic |
+| 2026-11-24 | Formatul devine explainer pe tehnică militară, pornit de la o întrebare | Decizii mai clare ale agentului și evaluare mai ușoară; de comunicat titularului |
+| 2026-11-24 | Haiku 5.5 la dezvoltare, Sonnet 5.5 pentru comparație; plafoane de cost în cod | Credit rămas: 3,52 USD |
+| 2026-11-24 | `FunctionInvokingChatClient` construit explicit, cu `UseProvidedChatClientAsIs` | Fixăm limita de iterații fără buclă proprie; bugetul vede fiecare apel |
+| 2026-11-24 | La reducerea istoricului scoatem blocurile de gândire | Altfel API-ul respinge cererea cu 400, pe Haiku și pe Sonnet |

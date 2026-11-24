@@ -2,4 +2,7 @@
   <ItemGroup>
     <ProjectReference Include="../Arsenal.Tools/Arsenal.Tools.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Agents.AI.Anthropic" />
+  </ItemGroup>
 </Project>

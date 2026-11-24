@@ -9,6 +9,6 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Arsenal.Core/Arsenal.Core.csproj" />
+    <ProjectReference Include="../../src/Arsenal.Agent/Arsenal.Agent.csproj" />
   </ItemGroup>
 </Project>

@@ -1,7 +1,7 @@
 # Arsenal Files Producer: plan de implementare
 
 Echipa 4 · Asoltanei Radu, Sandru Petru · nota țintă 9 (C1, C2, C3, C4; rezervă C9)
-Stack: C# (.NET 10), Microsoft Agent Framework (MAF), Azure OpenAI, SQLite, randare Python/FFmpeg
+Stack: C# (.NET 10), Microsoft Agent Framework (MAF), Claude API, embeddings locale (ONNX), SQLite, randare Python/FFmpeg
 
 ## Cum folosim planul
 
@@ -21,12 +21,12 @@ Stack: C# (.NET 10), Microsoft Agent Framework (MAF), Azure OpenAI, SQLite, rand
 | Spațiu pe C: | 41 GB liberi |
 | Pachete NuGet | `Microsoft.Agents.AI` și `Microsoft.Agents.AI.OpenAI` sunt la 1.28.0 |
 | Corpus | 65 de articole Wikipedia, toate există |
-| Azure OpenAI | acces neverificat |
+| Claude API | acceptat de titular cu chei personale (confirmat de Radu); creditul și cheia se verifică în faza 1 |
 | DVIDS | cheie în `.env`, netestată |
 
 ### Blocaje de rezolvat de voi
 - [ ] Acordul titularului pentru tema nouă. Până atunci lucrăm pe risc propriu.
-- [ ] Endpoint Azure OpenAI cu un model de chat (tool calling) și unul de embeddings.
+- [ ] Credit API Claude și limită de cheltuieli; fiecare membru folosește cheia lui.
 - [ ] Repo accesibil titularului și lui Petru.
 - [ ] Canal YouTube de test.
 
@@ -60,7 +60,7 @@ docs/                 plan, decizii, rapoarte
 | # | Fază | Responsabil | Depinde de | Săptămâna orientativă |
 |---|---|---|---|---|
 | 0 | Mediu și schelet | Radu | blocaje | S8 |
-| 1 | Test Azure + agent minim | Radu | 0 | S8 |
+| 1 | Test Claude + agent minim | Radu | 0 | S8 |
 | 2 | Corpus și RAG (C1) | Petru | 0, 1 | S9 |
 | 3 | Renderer | Petru | 0 | S9 |
 | 4 | Candidați și media | Radu | 0 | S9 |
@@ -84,7 +84,7 @@ după aprobarea omului.
 
 CONTEXT
 - Citește întâi docs/PLAN.md, docs/DECIZII.md (dacă există) și codul relevant.
-- Stack: C# .NET 10, Microsoft Agent Framework, Azure OpenAI, SQLite, xUnit.
+- Stack: C# .NET 10, Microsoft Agent Framework, Claude API, embeddings locale ONNX, SQLite, xUnit.
 - Codul vechi, doar pentru citire: C:\Users\radua\news-shorts\news-shorts
   (dacă nu există pe acest PC, cere-mi fișierele necesare).
 
@@ -145,12 +145,12 @@ ACCEPTARE
 
 ---
 
-## Faza 1: Test Azure și agent minim
+## Faza 1: Test Claude și agent minim
 
 **Responsabil:** Radu · reduce riscul principal înainte de restul muncii
 
 ```text
-FAZA 1: dovedește că MAF + Azure OpenAI funcționează pentru temă.
+FAZA 1: dovedește că MAF + Claude (Microsoft.Agents.AI.Anthropic) funcționează pentru temă.
 
 SARCINI
 1. Configurează clientul din user-secrets; validează configurația la pornire.
@@ -159,7 +159,9 @@ SARCINI
 4. Test de filtre: 10 prompturi educative (tancuri, avioane, nave, eșecuri de proiectare),
    cu tonul din ARMS_PROMPT din armory/script.py. Blocarea devine
    errorCode=content_filtered, nu excepție neprinsă.
-5. Scrie docs/azure-spike.md: model, câte cereri au trecut, tokens, latență, probleme.
+5. Testează reducerea istoricului cu modelul ales: Sonnet 5.5 poate respinge un istoric
+   editat după thinking. Rezultatul decide soluția pentru faza 5.
+6. Scrie docs/claude-spike.md: model, câte cereri au trecut, tokens, cost, latență, probleme.
 
 LIMITE
 - Estimează costul și cere acordul înainte de rularea celor 10 prompturi.
@@ -167,7 +169,7 @@ LIMITE
 ACCEPTARE
 - Agentul apelează tool-ul și folosește rezultatul.
 - Config lipsă, timeout și content_filtered au teste cu client fals.
-- docs/azure-spike.md conține doar cifre măsurate.
+- docs/claude-spike.md conține doar cifre măsurate.
 ```
 
 **Gata când:** filtrele permit subiectul. Dacă multe cereri sunt blocate, discutați cu titularul înainte de faza 2.
@@ -190,7 +192,8 @@ SARCINI
    User-Agent descriptiv; respectă Retry-After. Reluabilă, fără duplicate.
 2. Chunking pe secțiuni; infobox-ul rămâne un chunk întreg. Metadate: articol, echipament,
    variantă, secțiune, revizie. Dacă varianta nu e clară, folosește „unknown”; nu ghici.
-3. Embeddings Azure, cu hash pe conținut, ca să nu plătim de două ori.
+3. Embeddings locale cu ONNX pe CPU (model multilingv mic, licență verificată); hash pe
+   conținut, ca să nu recalculăm. Fixează modelul și versiunea; măsoară timpul.
 4. Vectori în SQLite, căutare cosine exactă în C#. Măsoară latența; schimbă soluția doar
    dacă măsurătoarea o cere.
 5. search_military_facts(query, equipment?, variant?, topK<=5): chunkId, text, articol, URL,
@@ -299,6 +302,8 @@ SARCINI
 5. save_to_calendar: idempotent pe id-ul video.
 6. Memoria sesiunii: adaugă reducerea istoricului din MAF. Preferințele se încarcă la
    începutul fiecărei sesiuni. Nu despărți un tool call de rezultatul lui.
+   La reducere, scoate și blocurile de gândire din turele păstrate, altfel API-ul răspunde 400
+   (docs/claude-spike.md). Rezumatul păstrează rezultatele de tool importante.
 7. Nu refolosi state.db din proiectul vechi.
 
 ACCEPTARE
