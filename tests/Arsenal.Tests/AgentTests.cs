@@ -16,6 +16,8 @@ public sealed class AgentTests : IDisposable
 
     private readonly string _db = Path.Combine(Path.GetTempPath(), $"arsenal-{Guid.NewGuid():N}.db");
 
+    internal static HumanDecision Deny(FunctionCallContent call) => new(false, "test");
+
     public void Dispose()
     {
         File.Delete(_path);
@@ -30,7 +32,7 @@ public sealed class AgentTests : IDisposable
         store.RecordApproval("h", "a", true, "", TimeSpan.Zero);
         store.ReserveUpload("h");
         store.CompleteUpload("h", "v", "M1 Abrams");
-        var agent = new ExplainerAgent(model, Settings, ledger, _log.Add, new UserTurn(), new TaskContext(Settings.MaxToolCalls), () => "none",
+        var agent = new ExplainerAgent(model, Settings, ledger, _log.Add, new UserTurn(), new TaskContext(Settings.MaxToolCalls), () => "none", Deny,
             new AgentTool(new PublishHistoryTool(store).Create(), TimeSpan.FromSeconds(10)));
         return await agent.RunAsync("Propune un subiect", await agent.NewSessionAsync(), _ => { });
     }
@@ -135,7 +137,7 @@ public sealed class AgentTests : IDisposable
         var context = new TaskContext(20);
         var tool = AIFunctionFactory.Create(() => ToolResult<string>.Fail("insufficient_media", "Doar 2 materiale."), "search_military_media");
         var model = new FakeModel([Call("search_military_media", []), Usage(10, 1)], [new TextContent("Nu am destule imagini."), Usage(10, 1)]);
-        var agent = new ExplainerAgent(model, Settings, Ledger(), _log.Add, new UserTurn(), context, () => "none",
+        var agent = new ExplainerAgent(model, Settings, Ledger(), _log.Add, new UserTurn(), context, () => "none", Deny,
             new AgentTool(tool, TimeSpan.FromSeconds(5)));
         var outcome = await agent.RunAsync("Clip despre Maus", await agent.NewSessionAsync(), _ => { });
         Assert.Equal(TaskOutcomeKind.Escalated, outcome.Kind);
@@ -152,7 +154,7 @@ public sealed class AgentTests : IDisposable
             () => calls++ == 0 ? ToolResult<string>.Fail("no_results", "nimic") : ToolResult<string>.Ok("fapt"), "search_military_facts");
         var model = new FakeModel([Call("search_military_facts", []), Usage(1, 1)], [Call("search_military_facts", []), Usage(1, 1)],
             [new TextContent("Răspuns."), Usage(1, 1)]);
-        var agent = new ExplainerAgent(model, Settings, Ledger(), _log.Add, new UserTurn(), new TaskContext(20), () => "none",
+        var agent = new ExplainerAgent(model, Settings, Ledger(), _log.Add, new UserTurn(), new TaskContext(20), () => "none", Deny,
             new AgentTool(tool, TimeSpan.FromSeconds(5)));
         Assert.Equal(TaskOutcomeKind.Completed, (await agent.RunAsync("x", await agent.NewSessionAsync(), _ => { })).Kind);
     }

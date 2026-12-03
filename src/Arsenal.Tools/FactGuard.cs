@@ -25,6 +25,12 @@ public sealed partial class FactGuard(IReadOnlyDictionary<string, Chunk> chunks,
         ["minute", "minutes", "min"], ["hour", "hours"], ["%", "percent"]
     ];
 
+    /// <summary>Echipamentul cel mai citat; acesta intră în istoric după upload.</summary>
+    public string? Equipment(Scenario scenario) =>
+        scenario.Scenes.SelectMany(s => (s.ChunkIds ?? []).Concat((s.Claims ?? []).Select(c => c.ChunkId)))
+            .Where(id => id is not null && chunks.ContainsKey(id)).GroupBy(id => chunks[id].Equipment)
+            .OrderByDescending(g => g.Count()).Select(g => g.Key).FirstOrDefault();
+
     /// <summary>Problemele găsite; lista goală înseamnă că randarea poate începe.</summary>
     public IReadOnlyList<string> Check(Scenario scenario, IReadOnlySet<string> retrieved)
     {

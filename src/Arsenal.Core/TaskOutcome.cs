@@ -10,7 +10,8 @@ public enum EscalationReason
     BudgetReached,
     ContentFiltered,
     PermanentApiError,
-    UploadStateUnknown
+    UploadStateUnknown,
+    ApprovalRejected
 }
 
 /// <summary>Ce primește omul ca să poată decide.</summary>

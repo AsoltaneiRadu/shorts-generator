@@ -30,3 +30,8 @@
 | 2026-11-24 | „ton” simplu e tratat ca unitate diferită de tona metrică și cea scurtă | „tons” poate însemna trei mase diferite |
 | 2026-11-24 | Escaladarea o hotărăște codul, din ultimul rezultat al fiecărui tool | O problemă nerezolvată nu depinde de formularea modelului |
 | 2026-11-24 | Test real S5 și istoric redus: reușit pe Haiku, 0,008 USD | 8 ture; intrarea a scăzut de la 10.696 la 4.754 tokens |
+| 2026-12-03 | Aprobare nativă MAF (`ApprovalRequiredAIFunction` + `UseApprovalResponseBinding`), plus verificare în `upload_youtube` | Un apel aprobat rulează exact cu argumentele văzute; tool-ul refuză oricum fără aprobare salvată |
+| 2026-12-03 | Aprobarea e legată de un hash al titlului, descrierii, tags, orei și SHA-256 al video-ului | Orice schimbare cere altă aprobare |
+| 2026-12-03 | Sursele, atribuirile și declarația AI sunt adăugate de cod în descriere | Nu depind de model; omul le vede înainte de aprobare |
+| 2026-12-03 | Fără `publishAt`; ora rămâne în calendar | Upload-ul rămâne privat; publicarea o face omul |
+| 2026-12-03 | Dry-run cu memorie separată | Un upload simulat nu intră în istoricul real |

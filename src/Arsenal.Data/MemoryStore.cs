@@ -5,6 +5,10 @@ namespace Arsenal.Data;
 
 public sealed record PublishedTopic(string Equipment, string VideoId, string PublishedOn);
 
+public sealed record ApprovalRecord(bool Approved, string ArgsHash, string Reason);
+
+public sealed record ApprovalMetrics(int Approved, int Rejected, double RejectionRate, double MedianWaitSeconds, double MaxWaitSeconds);
+
 public sealed record CalendarEntry(string VideoId, string Equipment, string ScheduledAt, string Sources);
 
 /// <summary>Memoria dintre sesiuni. Istoricul se scrie doar după un upload aprobat și reușit.</summary>
@@ -89,6 +93,34 @@ public sealed class MemoryStore
         using var db = Open();
         Execute(db, null, "INSERT INTO approvals (at, sha256, args_hash, approved, reason, wait_ms) VALUES ($1, $2, $3, $4, $5, $6)",
             Now(), sha256, argsHash, approved ? 1 : 0, reason, (long)wait.TotalMilliseconds);
+    }
+
+    public ApprovalRecord? LatestApproval(string sha256)
+    {
+        using var db = Open();
+        using var reader = Command(db, null, "SELECT approved, args_hash, reason FROM approvals WHERE sha256 = $1 ORDER BY id DESC LIMIT 1",
+            sha256).ExecuteReader();
+        return reader.Read() ? new ApprovalRecord(reader.GetInt64(0) == 1, reader.GetString(1), reader.GetString(2)) : null;
+    }
+
+    /// <summary>Motivul unei respingeri anterioare pentru exact aceleași argumente.</summary>
+    public string? RejectionFor(string argsHash)
+    {
+        using var db = Open();
+        return Command(db, null, "SELECT reason FROM approvals WHERE args_hash = $1 AND approved = 0 ORDER BY id DESC LIMIT 1",
+            argsHash).ExecuteScalar() as string;
+    }
+
+    public ApprovalMetrics Metrics()
+    {
+        using var db = Open();
+        using var reader = Command(db, null, "SELECT approved, wait_ms FROM approvals").ExecuteReader();
+        var rows = new List<(bool Approved, long Wait)>();
+        while (reader.Read()) rows.Add((reader.GetInt64(0) == 1, reader.GetInt64(1)));
+        var waits = rows.Select(r => r.Wait / 1000.0).Order().ToList();
+        var approved = rows.Count(r => r.Approved);
+        return new ApprovalMetrics(approved, rows.Count - approved, rows.Count == 0 ? 0 : (double)(rows.Count - approved) / rows.Count,
+            waits.Count == 0 ? 0 : waits[waits.Count / 2], waits.Count == 0 ? 0 : waits[^1]);
     }
 
     /// <summary>Rezervă video-ul înainte de upload; false dacă a mai fost încercat.</summary>

@@ -16,6 +16,7 @@ public sealed class TaskContext(int maxToolCalls)
     public bool ToolLimitReached { get; private set; }
     public bool IterationLimitReached { get; set; }
     public string? RenderId { get; set; }
+    public string? VideoId { get; set; }
 
     /// <summary>Echipament cerut, dar absent din corpus; o căutare generală reușită nu rezolvă problema.</summary>
     public string? MissingEquipment { get; set; }
@@ -24,7 +25,7 @@ public sealed class TaskContext(int maxToolCalls)
     public void Start()
     {
         _steps.Clear();
-        (FactFailures, ToolLimitReached, IterationLimitReached, RenderId, MissingEquipment) = (0, false, false, null, null);
+        (FactFailures, ToolLimitReached, IterationLimitReached, RenderId, VideoId, MissingEquipment) = (0, false, false, null, null, null);
     }
 
     public bool TryUseTool()
@@ -51,7 +52,8 @@ public sealed class TaskContext(int maxToolCalls)
                 "ambiguous_fact" => EscalationReason.AmbiguousFact,
                 "no_results" when step.Tool == "search_military_facts" => EscalationReason.UnsupportedFact,
                 "timeout" or "source_error" or "source_busy" or "forbidden_host" or "render_failed" or "renderer_missing" or "invalid_video"
-                    or "tool_error" => EscalationReason.PermanentApiError,
+                    or "tool_error" or "wrong_channel" or "channel_not_configured" or "youtube_not_configured" => EscalationReason.PermanentApiError,
+                "upload_state_unknown" or "local_write_failed" => EscalationReason.UploadStateUnknown,
                 _ => null
             };
             if (reason is { } r) return (r, step);

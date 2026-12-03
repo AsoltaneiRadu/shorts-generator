@@ -136,6 +136,10 @@ public sealed class RenderShortTool(
             };
             await File.WriteAllTextAsync(Path.Combine(folder, "job.json"), JsonSerializer.Serialize(job, Json), cancellationToken);
             var video = await renderer.RenderAsync(folder, maxSeconds, cancellationToken);
+            var cited = scenario.Scenes.SelectMany(s => (s.ChunkIds ?? []).Concat((s.Claims ?? []).Select(c => c.ChunkId))).Distinct();
+            new Publishing.RenderRecord(id, guard.Equipment(scenario) ?? "unknown", video.Path, video.Seconds, video.Sha256,
+                [.. scenario.Scenes.Select(s => s.MediaId).OfType<string>().Distinct()], [.. cited],
+                [.. context.Steps.Select(s => s.Tool)]).Save(folder);
             context.RenderId = id;
             return ToolResult<RenderedShort>.Ok(new RenderedShort(id, Math.Round(video.Seconds, 1), video.Sha256));
         }

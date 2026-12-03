@@ -34,7 +34,7 @@ internal static class Spike
             {
                 if (line.StartsWith("[pași]")) tokens = line;
                 if (line.StartsWith("[acțiune")) tools++;
-            }, new UserTurn(), new TaskContext(20), () => "none", new AgentTool(History(), TimeSpan.FromSeconds(10)));
+            }, new UserTurn(), new TaskContext(20), () => "none", _ => new HumanDecision(false, "spike"), new AgentTool(History(), TimeSpan.FromSeconds(10)));
             var before = ledger.TotalSpent;
             var watch = Stopwatch.StartNew();
             var outcome = await agent.RunAsync(Prompts[i], await agent.NewSessionAsync(), _ => { });

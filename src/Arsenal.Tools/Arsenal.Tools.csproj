@@ -5,6 +5,7 @@
     <ProjectReference Include="../Arsenal.Rag/Arsenal.Rag.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Google.Apis.YouTube.v3" />
     <PackageReference Include="Microsoft.Extensions.AI" />
   </ItemGroup>
   <ItemGroup>

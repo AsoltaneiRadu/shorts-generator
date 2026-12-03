@@ -2,7 +2,7 @@
 
 Agent AI care va produce Shorts educative despre echipamente militare, cu fapte citate și imagini cu licență liberă, și le va încărca privat pe YouTube după aprobarea omului.
 
-Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 6. Agent în consolă, cu căutare în corpus (evaluarea RAG nu e încheiată); randarea, imaginile și candidații sunt legate la agent; upload-ul lipsește; apelul real e verificat ([rezultate](docs/claude-spike.md)).
+Echipa 4: Asoltanei Radu, Sandru Petru. **Stare:** faza 7. Agent în consolă, cu căutare în corpus (evaluarea RAG nu e încheiată); toate tools-urile sunt legate la agent; upload-ul real pe YouTube nu a fost încă încercat; apelul real e verificat ([rezultate](docs/claude-spike.md)).
 
 ## Instalare
 
@@ -52,6 +52,12 @@ renderer/.venv/Scripts/python.exe -m pip install -r renderer/requirements.txt
 
 `dotnet run --project src/Arsenal.Cli -- --dry-run` rulează agentul fără randare reală (modelul și sursele externe rămân reale, deci consumă credit). Buget per sarcină: 12 iterații, 20 de apeluri de tool, 20 de minute. FactGuard verifică cifrele, unitățile și variantele față de fragmentele citate; nu verifică sensul afirmațiilor fără cifre.
 
+## Publicare și aprobare
+
+Doar `upload_youtube` cere aprobare. Rularea se oprește, consola arată titlul, descrierea completă (cu sursele, atribuirile imaginilor și declarația AI adăugate de cod), durata, SHA-256 și pașii; scrii „aprob” sau motivul respingerii. Motivul ajunge la agent, care poate repropune o dată; aceleași argumente respinse sunt refuzate din cod. Upload-ul e mereu privat, o singură dată per video; o întrerupere lasă starea „necunoscută” și cere verificare manuală. `-- metrics` arată aprobările, respingerile și timpul de așteptare.
+
+Configurare (în afara repo-ului): `Youtube:ClientSecretPath` (fișierul OAuth „Desktop app” din Google Cloud) și `Youtube:ChannelId` (canalul de test), cu `dotnet user-secrets set ... --project src/Arsenal.Cli`. La primul upload se deschide browserul pentru login; token-ul rămâne în `%LOCALAPPDATA%\ArsenalFiles\youtube-token`. În `--dry-run`, upload-ul e simulat și se scrie în `data/memory-dry.db`.
+
 ## Memorie
 
 `data/memory.db` (SQLite) păstrează preferințele, istoricul și calendarul. „Uită preferințele” și „Șterge istoricul” șterg datele după o confirmare în consolă; rămân hash-urile video-urilor urcate și registrul aprobărilor. În sesiune, după 6 ture păstrăm ultimele 3 și un rezumat determinist.
@@ -76,5 +82,5 @@ Fiecare apel către model e verificat înainte față de plafonul etapei și cel
 
 - Corpusul e în engleză; căutarea merge doar în engleză.
 - Pragul de relevanță nu separă subiectele militare apropiate care lipsesc din corpus.
-- `save_to_calendar` funcționează doar după un upload, care vine în faza 7.
+- Upload-ul real nu a fost încercat; proiectele Google neauditate pot încărca doar privat.
 - Registrul de cost presupune un singur proces pornit.

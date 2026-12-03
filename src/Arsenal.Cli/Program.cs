@@ -3,6 +3,7 @@ using Arsenal.Agent;
 using Arsenal.Core;
 using Arsenal.Data;
 using Arsenal.Tools;
+using Arsenal.Tools.Publishing;
 using Microsoft.Extensions.Configuration;
 
 Console.OutputEncoding = Encoding.UTF8;
@@ -37,6 +38,11 @@ switch (args)
         return await MediaCommands.SearchAsync(equipment);
     case ["candidates", var start, var days]:
         return await MediaCommands.CandidatesAsync(start, int.Parse(days));
+    case ["metrics"]:
+        var metrics = new MemoryStore("data/memory.db").Metrics();
+        Console.WriteLine($"Aprobări: {metrics.Approved}, respingeri: {metrics.Rejected} ({metrics.RejectionRate:P0}), "
+            + $"așteptare mediană {metrics.MedianWaitSeconds:F0} s, maximă {metrics.MaxWaitSeconds:F0} s");
+        return 0;
     case ["search", var query]:
         RagCommands.Search(query);
         return 0;
@@ -74,12 +80,24 @@ if (args is ["spike"])
 using var model = ExplainerAgent.CreateModel(settings);
 var (embedder, search) = RagCommands.Open();
 using var _ = embedder;
-var memory = new MemoryStore("data/memory.db");
+var dryRun = args.Contains("--dry-run");
+// Dry-run are memorie separată: un upload simulat nu intră în istoricul real.
+var memory = new MemoryStore(dryRun ? "data/memory-dry.db" : "data/memory.db");
 var turn = new UserTurn();
 var context = new TaskContext(settings.MaxToolCalls);
-var dryRun = args.Contains("--dry-run");
+var youtube = new YouTubeSettings(
+    config["Youtube:ClientSecretPath"] ?? "",
+    config["Youtube:ChannelId"] ?? "",
+    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ArsenalFiles", "youtube-token"));
+var (tools, gate) = AgentTools.Create(search, memory, turn, context, Confirm, AskHuman, youtube, dryRun);
 var agent = new ExplainerAgent(model, settings, ledger, line => Console.WriteLine($"\n{line}"), turn, context,
-    () => Preferences.Describe(memory), AgentTools.Create(search, memory, turn, context, Confirm, dryRun));
+    () => Preferences.Describe(memory), call =>
+    {
+        var result = gate.Decide(ApprovalGate.Read(call));
+        if (result.Decision is GateDecision.AutoRejected or GateDecision.Invalid)
+            Console.WriteLine($"\n[aprobare] respins automat: {result.Reason}");
+        return new HumanDecision(result.Decision == GateDecision.Approved, result.Reason);
+    }, tools);
 var session = await agent.NewSessionAsync();
 
 Console.WriteLine($"Preferințe: {Preferences.Describe(memory)}{(dryRun ? " · dry-run" : "")}");
@@ -108,4 +126,20 @@ static bool Confirm(string question)
 {
     Console.Write($"\n{question} Scrie „da” pentru confirmare: ");
     return Console.ReadLine()?.Trim().ToLowerInvariant() == "da";
+}
+
+// Omul vede tot ce se publică și decide în consolă; respingerea cere un motiv, care ajunge la agent.
+static (bool, string) AskHuman(string view)
+{
+    Console.WriteLine($"\n{view}");
+    Console.Write("Scrie „aprob” pentru upload privat, altfel motivul respingerii: ");
+    var answer = Console.ReadLine()?.Trim() ?? "";
+    if (answer.Equals("aprob", StringComparison.OrdinalIgnoreCase)) return (true, "aprobat");
+    while (answer.Length == 0)
+    {
+        Console.Write("Motivul este obligatoriu: ");
+        // Fără consolă (intrare închisă), respingerea rămâne cu un motiv explicit.
+        answer = Console.ReadLine()?.Trim() ?? "respins: consolă închisă";
+    }
+    return (false, answer);
 }
