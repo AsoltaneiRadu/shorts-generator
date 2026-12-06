@@ -12,7 +12,9 @@ public sealed class AgentTests : IDisposable
 {
     private readonly string _path = Path.Combine(Path.GetTempPath(), $"arsenal-{Guid.NewGuid():N}.jsonl");
     private readonly List<string> _log = [];
-    private static readonly AgentSettings Settings = new() { ApiKey = "test", TaskTimeoutMinutes = 1 / 60.0 };
+    private static readonly AgentSettings Settings = new() { ApiKey = "test" };
+    // Doar testul de timeout are o limită scurtă; altfel un PC lent poate opri și alte teste.
+    private static readonly AgentSettings ShortTimeout = Settings with { TaskTimeoutMinutes = 1 / 60.0 };
 
     private readonly string _db = Path.Combine(Path.GetTempPath(), $"arsenal-{Guid.NewGuid():N}.db");
 
@@ -26,13 +28,13 @@ public sealed class AgentTests : IDisposable
 
     private CostLedger Ledger(decimal cap = 0.10m) => new(_path, "test", cap, 1m);
 
-    private async Task<TaskOutcome> Run(FakeModel model, CostLedger ledger)
+    private async Task<TaskOutcome> Run(FakeModel model, CostLedger ledger, AgentSettings? settings = null)
     {
         var store = new MemoryStore(_db);
         store.RecordApproval("h", "a", true, "", TimeSpan.Zero);
         store.ReserveUpload("h");
         store.CompleteUpload("h", "v", "M1 Abrams");
-        var agent = new ExplainerAgent(model, Settings, ledger, _log.Add, new UserTurn(), new TaskContext(Settings.MaxToolCalls), () => "none", Deny,
+        var agent = new ExplainerAgent(model, settings ?? Settings, ledger, _log.Add, new UserTurn(), new TaskContext(Settings.MaxToolCalls), () => "none", Deny,
             new AgentTool(new PublishHistoryTool(store).Create(), TimeSpan.FromSeconds(10)));
         return await agent.RunAsync("Propune un subiect", await agent.NewSessionAsync(), _ => { });
     }
@@ -84,7 +86,7 @@ public sealed class AgentTests : IDisposable
     public async Task Timeout_FailsAndRecordsWorstCase()
     {
         var ledger = Ledger();
-        var outcome = await Run(new FakeModel([new TextContent("x")]) { Delay = TimeSpan.FromSeconds(30) }, ledger);
+        var outcome = await Run(new FakeModel([new TextContent("x")]) { Delay = TimeSpan.FromSeconds(30) }, ledger, ShortTimeout);
         Assert.Equal(EscalationReason.BudgetReached, outcome.Escalation?.Reason);
         Assert.True(ledger.StageSpent >= ModelPricing.Cost(Settings.Model, 0, Settings.MaxOutputTokens));
     }
