@@ -35,3 +35,4 @@
 | 2026-12-03 | Sursele, atribuirile și declarația AI sunt adăugate de cod în descriere | Nu depind de model; omul le vede înainte de aprobare |
 | 2026-12-03 | Fără `publishAt`; ora rămâne în calendar | Upload-ul rămâne privat; publicarea o face omul |
 | 2026-12-03 | Dry-run cu memorie separată | Un upload simulat nu intră în istoricul real |
+| 2026-12-06 | Rezultatul unui upload simulat spune explicit „nothing was uploaded” | În rularea reală, agentul a afirmat că a urcat clipul pe YouTube |

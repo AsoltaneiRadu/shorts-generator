@@ -123,6 +123,15 @@ public sealed class PublishTests : IDisposable
     }
 
     [Fact]
+    public async Task DryRun_SaysNothingWasUploaded()
+    {
+        Gate(true).Decide(Request());
+        var result = await new UploadTool(_plan, _memory, new DryRunPublisher(Channel), Channel, _context).UploadAsync(Request(), default);
+        Assert.Equal("simulated", result.Data!.Privacy);
+        Assert.Contains("nothing was uploaded", result.Data.Url);
+    }
+
+    [Fact]
     public async Task WrongChannel_StopsBeforeUpload()
     {
         Gate(true).Decide(Request());

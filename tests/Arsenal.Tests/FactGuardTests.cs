@@ -15,6 +15,7 @@ public sealed class FactGuardTests
         Make("sr71", "Lockheed SR-71 Blackbird", "empty weight lb: 67500\nmax speed mach: 3.3"),
         Make("x15", "North American X-15", "The X-15's highest speed, 4,520 miles per hour (7,274 km/h), was achieved on 3 October 1967, at Mach 6.7."),
         Make("air", "Lockheed SR-71 Blackbird", "It cruised above Mach 3 in level flight, with 54% of thrust from the intake. Armor of 9.8 in (250 mm)."),
+        Make("rcs", "Lockheed F-117 Nighthawk", "The F-117 has an RCS around 0.001 m2 (0.0108 sq ft). Its design came from 1970s computers."),
         Make("a7", "M109 howitzer", "Weighing 78,000 lb (35,000 kg), the M109A7 is heavier.", "M109A7")
     }.ToDictionary(c => c.Id);
 
@@ -81,6 +82,8 @@ public sealed class FactGuardTests
     [InlineData("It reached 4,520 miles per hour in 1967.", "4,520", "mph", "x15")]
     [InlineData("It reached Mach 6.7.", "6.7", "Mach", "x15")]
     [InlineData("It flew at Mach 3 in level flight.", "3", "Mach", "air")]
+    [InlineData("Its radar cross-section is about 0.001 m2.", "0.001", "m2", "rcs")]
+    [InlineData("That is 0.0108 square feet.", "0.0108", "sq ft", "rcs")]
     [InlineData("Armor was 9.8 inches.", "9.8", "in", "air")]
     [InlineData("The intake gave 54% of thrust.", "54", "%", "air")]
     public void Accepts_UnitsInFieldNamesAndSynonyms(string text, string value, string unit, string chunk) =>
@@ -95,6 +98,13 @@ public sealed class FactGuardTests
         Assert.NotEmpty(Check("Compare them.", compare with { Unit = "lb" }, good));
         Assert.NotEmpty(Check("Compare them.", compare with { Items = [new("Abrams", "188"), new("T-34", "26.5")] }, good));
         Assert.NotEmpty(Check("Compare them.", compare, [good[0]]));
+    }
+
+    [Fact]
+    public void Decades_AreYearsNotSeconds()
+    {
+        Assert.Empty(Check("Its shape came from 1970s computers.", Claim("1970", "", "rcs")));
+        Assert.NotEmpty(Check("Its shape came from 1960s computers.", Claim("1960", "", "rcs")));
     }
 
     [Fact]

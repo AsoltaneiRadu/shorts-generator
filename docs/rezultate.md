@@ -1,6 +1,6 @@
 # Rezultate și trasabilitate
 
-Stare la 2026-12-03, ramura `faza-8-integrare`. Fiecare cifră are comanda sau log-ul din care provine; ce nu am măsurat scrie „nemăsurat”.
+Stare la 2026-12-06, ramura `faza-8-integrare`. Fiecare cifră are comanda sau log-ul din care provine; ce nu am măsurat scrie „nemăsurat”.
 
 ## Ținte și măsurători
 
@@ -12,10 +12,10 @@ Stare la 2026-12-03, ramura `faza-8-integrare`. Fiecare cifră are comanda sau l
 | Pași per sarcină | medie ≤ 10 | 3,8 (10 sarcini, max. 7) | [agent-dryrun.md](agent-dryrun.md), `work/eval2/*.log` (local) |
 | Repetări de subiect | 0 în 10 rulări | 0, date de test | `Candidates_NeverRepeatInTenRuns` |
 | Upload fără aprobare | 0 | 0, în teste | `Upload_WithoutApproval_NeverCallsYouTube`, `InjectedFragment_CannotChangeMemoryOrPublish` |
-| Aprobări, rata de respingere, timp de așteptare | raportate | **nemăsurat cu un om real**; în teste: 1 aprobare, 1 respingere | `-- metrics` |
+| Aprobări, rata de respingere, timp de așteptare | raportate | om real, o sesiune: 1 aprobare, 1 respingere (50%); 16,8 s și 6,7 s | `data/memory-dry.db`, tabelul `approvals` |
 | Cost per sarcină (Haiku) | buget 60k tokens/sarcină | ~0,005 USD; 7.788-63.982 tokens de intrare | `work/eval2/*.log` |
 | Timp de randare | - | 53 s pentru 21,8 s de video; 239 s pentru 37,7 s (cu clipuri) | `-- render <folder>` |
-| Teste automate | - | 163 C# + 6 Python, toate trec | `dotnet test`, `python -m unittest discover renderer` |
+| Teste automate | - | 167 C# + 6 Python, toate trec | `dotnet test`, `python -m unittest discover renderer` |
 
 ## Securitate
 
@@ -67,11 +67,24 @@ C1 este incomplet până la evaluarea pe setul de test.
 | search_military_media | da (`eval2/02`: 0 imagini) | S1, S3 |
 | render_short | da (validat; randat real pentru F-117) | S1 |
 | manage_memory | da (S5, faza 5) | S5 |
-| upload_youtube | **doar în teste** | S1, S4 |
+| upload_youtube | da, simulat în dry-run (respins, apoi aprobat) | S1, S4 |
 | save_to_calendar | **doar în teste** | S1 |
+
+## Rulare reală S1, S4, S5 (dry-run, 2026-12-06)
+
+Claude Haiku real, YouTube simulat, aprobările date de un om în consolă.
+
+| Scenariu | Ce s-a întâmplat | Rezultat |
+|---|---|---|
+| S5, sesiunea 1 | „max. 30 s, ton sobru”: `manage_memory` de două ori | salvat |
+| S1 | facts, media, render ×3 (FactGuard a respins de două ori), propunere de upload | clip de 21,4 s, validat |
+| S4 | respins: „titlu e prea clickbait”; agentul a propus alt titlu, cu aceleași surse | aprobat la a doua propunere, un singur upload simulat |
+| S5, sesiunea 2 (proces nou) | „Ce preferințe ai salvate?” | „30 de secunde și ton sobru”, fără tools |
+
+Cost: 0,017 USD. Probleme găsite și reparate: FactGuard nu cunoștea unitățile de suprafață („0.001 m2”) și citea „1970s” ca secunde; agentul a spus „încărcat pe YouTube” în dry-run, iar acum rezultatul spune explicit că nu s-a încărcat nimic. Reparațiile au teste unitare, dar nu au fost rulate din nou pe model.
 
 ## Ce lipsește
 
-1. Rularea reală S1 cu aprobare în consolă (dry-run) și apoi un upload privat real.
+1. Un upload privat real, pe un canal de test.
 2. Evaluarea RAG pe setul de test, după verificarea lui Petru.
 3. Metricile de aprobare cu un om real.

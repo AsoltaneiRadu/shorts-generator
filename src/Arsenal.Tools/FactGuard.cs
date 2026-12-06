@@ -20,6 +20,7 @@ public sealed partial class FactGuard(IReadOnlyDictionary<string, Chunk> chunks,
         ["kg", "kilogram", "kilograms"], ["lb", "lbs", "pound", "pounds"],
         ["m", "metre", "metres", "meter", "meters"], ["km", "kilometre", "kilometres", "kilometer", "kilometers"],
         ["cm", "centimetres", "centimeters"], ["mm", "millimetres", "millimeters"], ["ft", "foot", "feet"], ["in", "inch", "inches"],
+        ["m2", "m²", "sq m", "square metre", "square metres", "square meter", "square meters"], ["sq ft", "ft2", "ft²", "square feet", "square foot"],
         ["mi", "mile", "miles"], ["nmi", "nautical miles"], ["km/h", "kmh", "kph"], ["mph", "miles per hour"], ["kn", "kts", "knots"],
         ["lbf", "pounds-force", "pound-force", "pounds of thrust", "pounds of force"], ["kN"], ["hp", "horsepower"], ["shp", "shaft horsepower"], ["kW"], ["Mach"], ["round", "rounds"], ["second", "seconds", "s"],
         ["minute", "minutes", "min"], ["hour", "hours"], ["%", "percent"]
@@ -158,6 +159,8 @@ public sealed partial class FactGuard(IReadOnlyDictionary<string, Chunk> chunks,
             {
                 var after = text[(match.Index + match.Length)..];
                 var mach = text[..match.Index].TrimEnd().EndsWith("Mach", StringComparison.OrdinalIgnoreCase);
+                // „1970s” este un deceniu, nu secunde; anul rămâne de verificat, fără unitate.
+                if (Decade().IsMatch(match.Value + after[..Math.Min(2, after.Length)])) { yield return (match.Value, value, null); continue; }
                 yield return (match.Value, value, mach ? "Mach" : NextUnit(after));
             }
     }
@@ -196,6 +199,8 @@ public sealed partial class FactGuard(IReadOnlyDictionary<string, Chunk> chunks,
     // Litere urmate de cifre, cu sau fără cratimă (M1A2, SR-71, T-34-85), și cifre urmate de literă mare și cifre (2A7V).
     [GeneratedRegex(@"\b[A-Za-z]+-?\d+[A-Za-z0-9]*(?:-\d+[A-Za-z]*)*\b|\b\d+[A-Z]\d*[A-Z0-9+]*\b")]
     private static partial Regex Designator();
+    [GeneratedRegex(@"^\d{4}s(?![\p{L}\p{N}])")]
+    private static partial Regex Decade();
     [GeneratedRegex(@"^in\s+[\p{L}\p{N}]")]
     private static partial Regex Preposition();
     [GeneratedRegex(@"^[^()\d]{0,12}\(((?=[^)]*\d)(?=[^)]*[A-Z])[A-Za-z0-9-]{2,20})\b")]

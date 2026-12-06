@@ -151,6 +151,9 @@ public sealed class UploadTool(UploadPlan plan, MemoryStore memory, IVideoPublis
             return Fail("local_write_failed", $"Video-ul {videoId} e urcat privat, dar istoricul nu s-a salvat. Nu reîncerca.");
         }
         context.VideoId = videoId;
+        // În dry-run nimic nu ajunge pe YouTube; rezultatul trebuie să spună asta modelului și omului.
+        if (publisher is DryRunPublisher)
+            return ToolResult<UploadedVideo>.Ok(new UploadedVideo(videoId, "none: dry-run, nothing was uploaded", "simulated"));
         return ToolResult<UploadedVideo>.Ok(new UploadedVideo(videoId, $"https://youtube.com/shorts/{videoId}", "private"));
     }
 
