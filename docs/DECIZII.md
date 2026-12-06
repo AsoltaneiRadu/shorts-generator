@@ -36,3 +36,5 @@
 | 2026-12-03 | Fără `publishAt`; ora rămâne în calendar | Upload-ul rămâne privat; publicarea o face omul |
 | 2026-12-03 | Dry-run cu memorie separată | Un upload simulat nu intră în istoricul real |
 | 2026-12-06 | Rezultatul unui upload simulat spune explicit „nothing was uploaded” | În rularea reală, agentul a afirmat că a urcat clipul pe YouTube |
+| 2026-12-06 | Setul de test: T01 corectată, 5 întrebări reformulate; verificarea rămâne umană | Verificarea automată confirmă doar că dovada există |
+| 2026-12-06 | Rata răspunsurilor corecte se notează programatic (cifre sau 60% din cuvintele cheie) | Reproductibil și gratuit de notat; nu judecă formularea |

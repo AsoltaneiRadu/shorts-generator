@@ -152,6 +152,26 @@ public sealed class RagTests : IDisposable
         Assert.Null(context.Blocking());
     }
 
+    [Theory]
+    [InlineData("63 short tons", "The M1A1 weighed 63 short tons [abc].", true)]
+    [InlineData("4,520 mph (Mach 6.7)", "It reached 4520 miles per hour, Mach 6.7.", true)]
+    [InlineData("4,520 mph (Mach 6.7)", "It reached 4,520 miles per hour.", false)]
+    [InlineData("188 t", "It weighed 189 tonnes.", false)]
+    [InlineData("a rotating radar dome (rotodome)", "It carries a rotodome, a rotating radar dome.", true)]
+    [InlineData("AN/SPY-1", "The AN/SPY-1 radar is the core.", true)]
+    [InlineData("AN/SPY-1", "A phased array radar.", false)]
+    public void AnswerCheck_ScoresKeyContent(string expected, string reply, bool ok) =>
+        Assert.Equal(ok, AnswerCheck.IsCorrect(expected, reply));
+
+    [Fact]
+    public void AnswerCheck_CitationMustComeFromExpectedDocument()
+    {
+        var chunks = new Dictionary<string, Chunk> { ["0123456789ab"] = new("0123456789ab", "M1 Abrams", "unknown", "S", "t", "u", 1) };
+        Assert.True(AnswerCheck.CitesDocument("63 ST [0123456789ab]", "M1 Abrams", chunks));
+        Assert.False(AnswerCheck.CitesDocument("63 ST [0123456789ab]", "T-34", chunks));
+        Assert.False(AnswerCheck.CitesDocument("63 ST", "M1 Abrams", chunks));
+    }
+
     [Fact]
     public async Task Ingest_RetriesAndDoesNotDownloadTwice()
     {

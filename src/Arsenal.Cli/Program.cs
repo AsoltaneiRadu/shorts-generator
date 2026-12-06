@@ -76,6 +76,8 @@ if (args is ["spike"])
     await Spike.RunAsync(settings, ledger);
     return 0;
 }
+if (args is ["rag-answers", var answerSet])
+    return await RagAnswers.RunAsync(answerSet, settings, ledger);
 
 using var model = ExplainerAgent.CreateModel(settings);
 var (embedder, search) = RagCommands.Open();

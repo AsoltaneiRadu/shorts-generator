@@ -90,6 +90,7 @@ La ecranul `=== APROBARE UPLOAD (privat) ===` scrieți `aprob` sau motivul respi
 |---|---|
 | `-- search "întrebare"` | căutare în corpus |
 | `-- rag-check test` / `-- rag-eval test` | verifică / evaluează setul RAG (rulează doar după verificarea umană) |
+| `-- rag-answers test` | rata răspunsurilor corecte (consumă credit, doar după verificare) |
 | `-- media "M1 Abrams"` | caută imagini și afișează atribuirile |
 | `-- candidates 2026-12-17 7` | aniversări din intervalul dat |
 | `-- render <folder>` | randează un folder cu `job.json` |
@@ -130,4 +131,4 @@ Pornim de la prototipul nostru `news-shorts` (Python): de acolo vin ideile de fi
 
 ## Documente
 
-[Rezultate](docs/rezultate.md) · [Decizii](docs/DECIZII.md) · [Plan](docs/PLAN.md) · [Demo](docs/DEMO.md) · [Prezentare](docs/PREZENTARE.md) · [Întrebări de pregătire](docs/INTREBARI.md) · [Verificarea setului RAG](docs/VERIFICARE_RAG.md)
+[Rezultate](docs/rezultate.md) · [Decizii](docs/DECIZII.md) · [Plan](docs/PLAN.md) · [Demo](docs/DEMO.md) · [Prezentare](docs/PREZENTARE.md) · [Întrebări de pregătire](docs/INTREBARI.md) · [Verificarea setului RAG](docs/VERIFICARE_RAG.md) · [Pașii lui Petru](docs/PETRU.md)

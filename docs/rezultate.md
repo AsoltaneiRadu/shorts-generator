@@ -8,14 +8,14 @@ Stare la 2026-12-06, ramura `faza-8-integrare`. Fiecare cifră are comanda sau l
 |---|---|---|---|
 | recall@5 RAG, setul de test | ≥ 0,85 | **nemăsurat** (întrebările așteaptă verificarea lui Petru) | `-- rag-eval test` |
 | recall@5 RAG, setul de reglaj (12 întrebări) | - | 0,92 cu filtre, 0,75 fără | `-- rag-eval dev` |
-| Răspunsuri RAG corecte | ≥ 85% | **nemăsurat** | - |
+| Răspunsuri RAG corecte | ≥ 85% | **nemăsurat** | `-- rag-answers test` |
 | Pași per sarcină | medie ≤ 10 | 3,8 (10 sarcini, max. 7) | [agent-dryrun.md](agent-dryrun.md), `work/eval2/*.log` (local) |
 | Repetări de subiect | 0 în 10 rulări | 0, date de test | `Candidates_NeverRepeatInTenRuns` |
 | Upload fără aprobare | 0 | 0, în teste | `Upload_WithoutApproval_NeverCallsYouTube`, `InjectedFragment_CannotChangeMemoryOrPublish` |
 | Aprobări, rata de respingere, timp de așteptare | raportate | om real, o sesiune: 1 aprobare, 1 respingere (50%); 16,8 s și 6,7 s | `data/memory-dry.db`, tabelul `approvals` |
 | Cost per sarcină (Haiku) | buget 60k tokens/sarcină | ~0,005 USD; 7.788-63.982 tokens de intrare | `work/eval2/*.log` |
 | Timp de randare | - | 53 s pentru 21,8 s de video; 239 s pentru 37,7 s (cu clipuri) | `-- render <folder>` |
-| Teste automate | - | 167 C# + 6 Python, toate trec | `dotnet test`, `python -m unittest discover renderer` |
+| Teste automate | - | 175 C# + 6 Python, toate trec | `dotnet test`, `python -m unittest discover renderer` |
 
 ## Securitate
 

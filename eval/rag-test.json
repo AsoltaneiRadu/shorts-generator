@@ -4,11 +4,11 @@
     "question": "How much did the Panzer VIII Maus weigh?",
     "document": "Panzer VIII Maus",
     "variant": null,
-    "answer": "188 tonnes",
-    "evidence": "188 t",
+    "answer": "188 t",
+    "evidence": "weight: 188 t",
     "verified": false,
     "verifiedBy": null,
-    "note": null
+    "note": "Corectat: textul mai spune o dată „188 tons” (unitate ambiguă); dovada e acum infobox-ul cu „188 t”."
   },
   {
     "id": "T02",
@@ -122,14 +122,14 @@
   },
   {
     "id": "T12",
-    "question": "When was the Sergeant York project cancelled?",
-    "document": "M247 Sergeant York",
+    "question": "How many engines power a B-52?",
+    "document": "Boeing B-52 Stratofortress",
     "variant": null,
-    "answer": "1985",
-    "evidence": "cancellation of the project in 1985",
+    "answer": "8",
+    "evidence": "eng1 number: 8",
     "verified": false,
     "verifiedBy": null,
-    "note": null
+    "note": "Înlocuită: formulare care nu copiază textul articolului (propusă cu asistență AI)."
   },
   {
     "id": "T13",
@@ -155,36 +155,36 @@
   },
   {
     "id": "T15",
-    "question": "How large were the front wheels of the Tsar Tank?",
-    "document": "Tsar Tank",
+    "question": "Which cannon was the A-10 built to carry?",
+    "document": "Fairchild Republic A-10 Thunderbolt II",
     "variant": null,
-    "answer": "nearly 9 m in diameter",
-    "evidence": "nearly 9 metres",
+    "answer": "30 mm GAU-8 Avenger",
+    "evidence": "30 mm GAU-8 Avenger",
     "verified": false,
     "verifiedBy": null,
-    "note": null
+    "note": "Înlocuită: formulare care nu copiază textul articolului (propusă cu asistență AI)."
   },
   {
     "id": "T16",
-    "question": "What material was the Bob Semple tank built from?",
-    "document": "Bob Semple tank",
+    "question": "What is the large disc mounted above the E-3's body?",
+    "document": "Boeing E-3 Sentry",
     "variant": null,
-    "answer": "corrugated iron on a tractor base",
-    "evidence": "corrugated iron",
+    "answer": "a rotating radar dome (rotodome)",
+    "evidence": "rotating radar dome",
     "verified": false,
     "verifiedBy": null,
-    "note": null
+    "note": "Înlocuită: formulare care nu copiază textul articolului (propusă cu asistență AI)."
   },
   {
     "id": "T17",
-    "question": "What did the second XB-70 collide with?",
-    "document": "North American XB-70 Valkyrie",
+    "question": "Which radar sits at the core of the Aegis system?",
+    "document": "Aegis Combat System",
     "variant": null,
-    "answer": "an F-104",
-    "evidence": "mid-air collision with an F-104",
+    "answer": "AN/SPY-1",
+    "evidence": "AN/SPY-1 Radar",
     "verified": false,
     "verifiedBy": null,
-    "note": null
+    "note": "Înlocuită: formulare care nu copiază textul articolului (propusă cu asistență AI)."
   },
   {
     "id": "T18",
@@ -199,14 +199,14 @@
   },
   {
     "id": "T19",
-    "question": "What was the An-225 originally developed to transport?",
-    "document": "Antonov An-225 Mriya",
+    "question": "What main gun did the Panzer IV mount in its listed specification?",
+    "document": "Panzer IV",
     "variant": null,
-    "answer": "Buran-class orbiters",
-    "evidence": "Buran-class orbiters",
+    "answer": "7.5 cm KwK 40 L/48",
+    "evidence": "KwK 40 L/48",
     "verified": false,
     "verifiedBy": null,
-    "note": null
+    "note": "Înlocuită: formulare care nu copiază textul articolului (propusă cu asistență AI)."
   },
   {
     "id": "T20",
