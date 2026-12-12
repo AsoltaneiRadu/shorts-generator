@@ -6,7 +6,7 @@ Stare la 2026-12-06, ramura `faza-8-integrare`. Fiecare cifră are comanda sau l
 
 | Ce | Țintă (propunere) | Măsurat | Sursă |
 |---|---|---|---|
-| recall@5 RAG, setul de test | ≥ 0,85 | **nemăsurat** (întrebările așteaptă verificarea lui Petru) | `-- rag-eval test` |
+| recall@5 RAG, setul de test | ≥ 0,85 | 0,72 cu filtre, 0,72 fără (25 de întrebări) | `-- rag-eval test` |
 | recall@5 RAG, setul de reglaj (12 întrebări) | - | 0,92 cu filtre, 0,75 fără | `-- rag-eval dev` |
 | Răspunsuri RAG corecte | ≥ 85% | **nemăsurat** | `-- rag-answers test` |
 | Pași per sarcină | medie ≤ 10 | 3,8 (10 sarcini, max. 7) | [agent-dryrun.md](agent-dryrun.md), `work/eval2/*.log` (local) |
@@ -16,6 +16,12 @@ Stare la 2026-12-06, ramura `faza-8-integrare`. Fiecare cifră are comanda sau l
 | Cost per sarcină (Haiku) | buget 60k tokens/sarcină | ~0,005 USD; 7.788-63.982 tokens de intrare | `work/eval2/*.log` |
 | Timp de randare | - | 53 s pentru 21,8 s de video; 239 s pentru 37,7 s (cu clipuri) | `-- render <folder>` |
 | Teste automate | - | 175 C# + 6 Python, toate trec | `dotnet test`, `python -m unittest discover renderer` |
+
+### Evaluarea RAG pe setul de test (Petru)
+
+- Întrebări: 25 (20 propuse și verificate, 5 scrise de mine).
+- Ce am corectat la verificare: nicio întrebare nu a avut nevoie de corectură. Am verificat în fiecare articol că nu există altă valoare pentru aceeași întrebare: la T01, 100/175/200 t sunt greutăți de proiect; la T02, M1A1 SA (67,6 ST) e altă variantă; la T07, întrebarea cere explicit greutatea fără echipare de luptă. La T17 articolul numește „core” elementul de comandă C&D, iar navele noi folosesc SPY-6/SPY-7; am păstrat întrebarea, pentru că SPY-1 e radarul din AWS, „inima” Aegis.
+- Întrebări ratate și de ce cred că au eșuat: 7 din 25 (T05, T09, T12, T15, T21, T22, T25), deci recall@5 0,72, sub ținta de 0,85. La 5 dintre ele (T05, T12, T21, T22, T25) dovada există doar în infobox, care e indexat ca un singur fragment lung, cu multe date diferite, deci seamănă slab cu o întrebare scurtă. La T12, T21, T22 și T25 răspunsul apare și în text, formulat altfel („eight engines”, „designed by R. J. Mitchell”, „maiden flight”), dar evaluarea numără doar fragmentul care conține exact dovada. La T09 și T15 dovada e în text, dar articolele au multe fragmente asemănătoare (recorduri SR-71, GAU-8 în mai multe secțiuni). 3 din cele 5 întrebări scrise de mine au fost ratate, deci întrebările scrise de om sunt mai grele decât cele propuse cu AI.
 
 ## Securitate
 
