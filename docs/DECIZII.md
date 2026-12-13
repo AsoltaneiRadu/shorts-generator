@@ -40,3 +40,4 @@
 | 2026-12-06 | Rata răspunsurilor corecte se notează programatic (cifre sau 60% din cuvintele cheie) | Reproductibil și gratuit de notat; nu judecă formularea |
 | 2026-12-13 | Numele unei variante duce la articolul de bază doar dacă potrivirea e unică | „T-34-85” găsea „nu există surse”; „M1A2” rămâne nerezolvat, fiindcă „M1” e ambiguu |
 | 2026-12-13 | Notarea răspunsurilor nu se schimbă după ce am văzut rezultatul (T09 rămâne ratat) | Altfel cifra ar fi ajustată pe setul de test |
+| 2026-12-13 | Upload: 10 minute pe cerere, bucăți de 1 MB, eroarea reală în `data/upload.log`, deblocare doar manuală | Primul upload real s-a întrerupt după 6 minute, iar cauza s-a pierdut; clipul a rămas blocat la procesare pe YouTube |

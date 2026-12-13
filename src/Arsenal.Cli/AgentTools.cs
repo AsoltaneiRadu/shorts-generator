@@ -26,7 +26,8 @@ internal static class AgentTools
 
         var plan = new UploadPlan("work", chunks, mediaStore, requireVideo: !dryRun);
         IVideoPublisher publisher = dryRun ? new DryRunPublisher(DryChannel) : new YouTubePublisher(youtube.ClientSecretPath, youtube.TokenFolder);
-        var upload = new UploadTool(plan, memory, publisher, dryRun ? DryChannel : youtube.ChannelId, context);
+        var upload = new UploadTool(plan, memory, publisher, dryRun ? DryChannel : youtube.ChannelId, context,
+            line => { Directory.CreateDirectory("data"); File.AppendAllText("data/upload.log", line + Environment.NewLine); });
         var calendar = new CalendarTool(memory, chunks.ContainsKey, () => DateTimeOffset.Now);
         return (
         [

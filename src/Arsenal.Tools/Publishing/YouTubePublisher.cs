@@ -12,6 +12,9 @@ public sealed class YouTubePublisher(string clientSecretPath, string tokenFolder
 {
     private static readonly string[] Scopes = [YouTubeService.Scope.YoutubeUpload, YouTubeService.Scope.YoutubeReadonly];
     private const string EducationCategory = "27";
+    // Implicit, clientul renunță după 100 s pe cerere; pe o conexiune lentă, o bucată de upload depășește limita.
+    private static readonly TimeSpan RequestTimeout = TimeSpan.FromMinutes(10);
+    private const int ChunkSize = ResumableUpload.MinimumChunkSize * 4;
     private YouTubeService? _service;
 
     public async Task<IReadOnlyList<string>> MyChannelsAsync(CancellationToken cancellationToken)
@@ -32,9 +35,10 @@ public sealed class YouTubePublisher(string clientSecretPath, string tokenFolder
         };
         await using var file = File.OpenRead(path);
         var upload = (await ServiceAsync(cancellationToken)).Videos.Insert(video, "snippet,status", file, "video/mp4");
+        upload.ChunkSize = ChunkSize;
         var progress = await upload.UploadAsync(cancellationToken);
         if (progress.Status != UploadStatus.Completed || upload.ResponseBody?.Id is not { } id)
-            throw new PublishException("upload_failed", $"Încărcarea nu s-a încheiat ({progress.Status}).");
+            throw new PublishException("upload_failed", $"Încărcarea nu s-a încheiat ({progress.Status}): {progress.Exception?.Message}");
         return id;
     }
 
@@ -45,6 +49,8 @@ public sealed class YouTubePublisher(string clientSecretPath, string tokenFolder
         var secrets = (await GoogleClientSecrets.FromFileAsync(clientSecretPath, cancellationToken)).Secrets;
         var credential = await GoogleWebAuthorizationBroker.AuthorizeAsync(secrets, Scopes, "arsenal", cancellationToken,
             new FileDataStore(tokenFolder, fullPath: true));
-        return _service = new YouTubeService(new BaseClientService.Initializer { HttpClientInitializer = credential, ApplicationName = "ArsenalFiles" });
+        _service = new YouTubeService(new BaseClientService.Initializer { HttpClientInitializer = credential, ApplicationName = "ArsenalFiles" });
+        _service.HttpClient.Timeout = RequestTimeout;
+        return _service;
     }
 }

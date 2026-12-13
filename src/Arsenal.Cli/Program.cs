@@ -38,6 +38,8 @@ switch (args)
         return await MediaCommands.SearchAsync(equipment);
     case ["candidates", var start, var days]:
         return await MediaCommands.CandidatesAsync(start, int.Parse(days));
+    case ["upload-reset"]:
+        return UploadReset(new MemoryStore("data/memory.db"));
     case ["metrics"]:
         var metrics = new MemoryStore("data/memory.db").Metrics();
         Console.WriteLine($"Aprobări: {metrics.Approved}, respingeri: {metrics.Rejected} ({metrics.RejectionRate:P0}), "
@@ -144,4 +146,26 @@ static (bool, string) AskHuman(string view)
         answer = Console.ReadLine()?.Trim() ?? "respins: consolă închisă";
     }
     return (false, answer);
+}
+
+// Deblochează un upload întrerupt, doar după ce omul a verificat în YouTube Studio.
+static int UploadReset(MemoryStore memory)
+{
+    var unknown = memory.UnknownUploads();
+    if (unknown.Count == 0)
+    {
+        Console.WriteLine("Nu există upload-uri întrerupte.");
+        return 0;
+    }
+    foreach (var (sha, at) in unknown)
+    {
+        Console.WriteLine($"\nUpload întrerupt la {at}, video SHA-256 {sha[..Math.Min(12, sha.Length)]}…");
+        Console.WriteLine("Verifică în YouTube Studio → Conținut. Dacă există un clip blocat la procesare, șterge-l întâi.");
+        Console.Write("Scrie „da” dacă ai verificat și vrei să permiți o nouă încercare: ");
+        if (Console.ReadLine()?.Trim().ToLowerInvariant() == "da" && memory.ResetUnknownUpload(sha))
+            Console.WriteLine("Deblocat. Următorul upload va cere din nou aprobarea ta.");
+        else
+            Console.WriteLine("Neschimbat.");
+    }
+    return 0;
 }

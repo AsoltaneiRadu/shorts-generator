@@ -15,7 +15,7 @@ Stare la 2026-12-06, ramura `faza-8-integrare`. Fiecare cifră are comanda sau l
 | Aprobări, rata de respingere, timp de așteptare | raportate | om real, o sesiune: 1 aprobare, 1 respingere (50%); 16,8 s și 6,7 s | `data/memory-dry.db`, tabelul `approvals` |
 | Cost per sarcină (Haiku) | buget 60k tokens/sarcină | ~0,005 USD; 7.788-63.982 tokens de intrare | `work/eval2/*.log` |
 | Timp de randare | - | 53 s pentru 21,8 s de video; 239 s pentru 37,7 s (cu clipuri) | `-- render <folder>` |
-| Teste automate | - | 184 C# + 6 Python, toate trec | `dotnet test`, `python -m unittest discover renderer` |
+| Teste automate | - | 186 C# + 6 Python, toate trec | `dotnet test`, `python -m unittest discover renderer` |
 
 ### Evaluarea RAG pe setul de test (Petru)
 

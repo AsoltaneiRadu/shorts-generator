@@ -102,7 +102,8 @@ public sealed record UploadRequest(
 /// Încarcă doar ce a aprobat omul, doar privat și o singură dată per video. Aprobarea vine prin mecanismul MAF;
 /// aici verificăm din nou, în cod, că există o aprobare pentru exact aceleași argumente.
 /// </summary>
-public sealed class UploadTool(UploadPlan plan, MemoryStore memory, IVideoPublisher publisher, string channelId, TaskContext context)
+public sealed class UploadTool(
+    UploadPlan plan, MemoryStore memory, IVideoPublisher publisher, string channelId, TaskContext context, Action<string>? log = null)
 {
     public const string Name = "upload_youtube";
 
@@ -138,8 +139,11 @@ public sealed class UploadTool(UploadPlan plan, MemoryStore memory, IVideoPublis
         catch (Exception e) when (e is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
             // Încărcarea poate să fi reușit pe server: nu reîncercăm automat, decide omul.
+            // Eroarea completă rămâne în log-ul local; modelul primește doar tipul ei.
             memory.MarkUploadUnknown(record.Sha256);
-            return Fail("upload_state_unknown", $"Încărcarea s-a întrerupt ({e.GetType().Name}); verifică în YouTube Studio.");
+            log?.Invoke($"{DateTimeOffset.UtcNow:O} upload {record.Sha256[..Math.Min(12, record.Sha256.Length)]} întrerupt: {e}");
+            return Fail("upload_state_unknown", $"Încărcarea s-a întrerupt ({e.GetType().Name}); verifică în YouTube Studio, "
+                + "șterge clipul dacă e blocat, apoi rulează upload-reset."); 
         }
         try
         {

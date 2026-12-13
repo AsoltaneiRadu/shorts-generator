@@ -95,10 +95,11 @@ La ecranul `=== APROBARE UPLOAD (privat) ===` scrieți `aprob` sau motivul respi
 | `-- candidates 2026-12-17 7` | aniversări din intervalul dat |
 | `-- render <folder>` | randează un folder cu `job.json` |
 | `-- metrics` | aprobări, respingeri, timp de așteptare |
+| `-- upload-reset` | deblochează un upload întrerupt, după verificarea manuală în YouTube Studio |
 
 ### Upload real pe YouTube
 
-În afara repo-ului, cu `dotnet user-secrets set <cheie> <valoare> --project src/Arsenal.Cli`: `Youtube:ClientSecretPath` (fișierul OAuth „Desktop app” din Google Cloud) și `Youtube:ChannelId` (canalul de test). La primul upload se deschide browserul pentru login; token-ul rămâne în `%LOCALAPPDATA%\ArsenalFiles\youtube-token`. Upload-ul e mereu privat, fără `publishAt`.
+În afara repo-ului, cu `dotnet user-secrets set <cheie> <valoare> --project src/Arsenal.Cli`: `Youtube:ClientSecretPath` (fișierul OAuth „Desktop app” din Google Cloud) și `Youtube:ChannelId` (canalul de test). La primul upload se deschide browserul pentru login; token-ul rămâne în `%LOCALAPPDATA%\ArsenalFiles\youtube-token`. Upload-ul e mereu privat, fără `publishAt`. Dacă se întrerupe, eroarea completă rămâne în `data/upload.log`, iar o nouă încercare cere `-- upload-reset`, după ce ai verificat și, la nevoie, ai șters clipul blocat din YouTube Studio.
 
 ## Siguranță și cost
 

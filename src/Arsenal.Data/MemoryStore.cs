@@ -130,6 +130,23 @@ public sealed class MemoryStore
         return Execute(db, null, "INSERT OR IGNORE INTO uploads VALUES ($1, 'pending', NULL, $2)", sha256, Now()) == 1;
     }
 
+    /// <summary>Upload-urile întrerupte, care așteaptă verificarea manuală în YouTube Studio.</summary>
+    public IReadOnlyList<(string Sha256, string UpdatedAt)> UnknownUploads()
+    {
+        using var db = Open();
+        using var reader = Command(db, null, "SELECT sha256, updated_at FROM uploads WHERE status = 'unknown' ORDER BY updated_at").ExecuteReader();
+        var list = new List<(string, string)>();
+        while (reader.Read()) list.Add((reader.GetString(0), reader.GetString(1)));
+        return list;
+    }
+
+    /// <summary>Permite o nouă încercare după ce omul a verificat și a șters clipul blocat. Doar pentru starea „unknown”.</summary>
+    public bool ResetUnknownUpload(string sha256)
+    {
+        using var db = Open();
+        return Execute(db, null, "DELETE FROM uploads WHERE sha256 = $1 AND status = 'unknown'", sha256) == 1;
+    }
+
     public void MarkUploadUnknown(string sha256)
     {
         using var db = Open();

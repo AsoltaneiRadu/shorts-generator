@@ -41,7 +41,9 @@ public sealed class PublishTests : IDisposable
     private static UploadRequest Request(string title = "Why the T-34 mattered #Shorts") =>
         new(RenderId, title, "A short history of a famous tank.", ["T-34", "history"], null);
 
-    private UploadTool Tool(string channel = Channel) => new(_plan, _memory, _publisher, channel, _context);
+    private readonly List<string> _uploadLog = [];
+
+    private UploadTool Tool(string channel = Channel) => new(_plan, _memory, _publisher, channel, _context, _uploadLog.Add);
 
     private ApprovalGate Gate(bool approve, string reason = "ok") => new(_plan, _memory, _ => (approve, reason));
 
@@ -129,6 +131,33 @@ public sealed class PublishTests : IDisposable
         var result = await new UploadTool(_plan, _memory, new DryRunPublisher(Channel), Channel, _context).UploadAsync(Request(), default);
         Assert.Equal("simulated", result.Data!.Privacy);
         Assert.Contains("nothing was uploaded", result.Data.Url);
+    }
+
+    [Fact]
+    public async Task InterruptedUpload_LogsRealErrorButHidesItFromModel()
+    {
+        _publisher.Fail = new HttpRequestException("quotaExceeded: C:\\secret\\path");
+        Gate(true).Decide(Request());
+        var result = await Tool().UploadAsync(Request(), default);
+        Assert.Contains("quotaExceeded", Assert.Single(_uploadLog));
+        Assert.DoesNotContain("quotaExceeded", result.Message);
+        Assert.Contains("upload-reset", result.Message);
+    }
+
+    [Fact]
+    public async Task ResetAfterManualCheck_AllowsOneNewAttempt()
+    {
+        _publisher.Fail = new TimeoutException();
+        Gate(true).Decide(Request());
+        await Tool().UploadAsync(Request(), default);
+        Assert.Single(_memory.UnknownUploads());
+
+        Assert.True(_memory.ResetUnknownUpload("sha"));
+        Assert.Empty(_memory.UnknownUploads());
+        _publisher.Fail = null;
+        Gate(true).Decide(Request("Retry #Shorts"));
+        Assert.Equal(ToolStatus.Ok, (await Tool().UploadAsync(Request("Retry #Shorts"), default)).Status);
+        Assert.False(_memory.ResetUnknownUpload("sha")); // un upload reușit nu se mai poate debloca
     }
 
     [Fact]
