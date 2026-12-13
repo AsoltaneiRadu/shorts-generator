@@ -105,7 +105,10 @@ public sealed class RagTests : IDisposable
             Article("") with { Aliases = ["Abrams"] },
             Article("") with { Title = "Lockheed F-117 Nighthawk" },
             Article("") with { Title = "Tiger I" },
-            Article("") with { Title = "Tiger II" }
+            Article("") with { Title = "Tiger II" },
+            Article("") with { Title = "T-34" },
+            Article("") with { Title = "M109 howitzer" },
+            Article("") with { Title = "Schwerer Gustav" }
         ];
         return new FactSearch(index, articles, minScore);
     }
@@ -117,6 +120,12 @@ public sealed class RagTests : IDisposable
     [InlineData("Tiger I", "Tiger I")]
     [InlineData("Tiger", null)]
     [InlineData("Death Star", null)]
+    [InlineData("T-34-85", "T-34")]
+    [InlineData("M109A6", "M109 howitzer")]
+    [InlineData("Gustav gun", "Schwerer Gustav")]
+    // „M1” e prea scurt: în corpus există și M1 Garand, deci varianta nu se ghicește.
+    [InlineData("M1A2", null)]
+    [InlineData("big gun", null)]
     public void Resolve_FindsUniqueEquipment(string name, string? expected) => Assert.Equal(expected, Search(0).Resolve(name));
 
     [Fact]
@@ -152,6 +161,17 @@ public sealed class RagTests : IDisposable
         Assert.Null(context.Blocking());
     }
 
+    [Fact]
+    public void MissingEquipment_ClearedWhenGeneralSearchFindsTheName()
+    {
+        var context = new TaskContext(20);
+        var tool = new SearchFactsTool(Search(0, new Chunk("c1", "M1 Abrams", "unknown", "Design", "The XM1 engine prototype", "url", 7)), context);
+        tool.Search("engine", "XM1");
+        Assert.NotNull(context.Blocking());
+        tool.Search("engine");
+        Assert.Null(context.Blocking());
+    }
+
     [Theory]
     [InlineData("63 short tons", "The M1A1 weighed 63 short tons [abc].", true)]
     [InlineData("4,520 mph (Mach 6.7)", "It reached 4520 miles per hour, Mach 6.7.", true)]
@@ -160,6 +180,9 @@ public sealed class RagTests : IDisposable
     [InlineData("a rotating radar dome (rotodome)", "It carries a rotodome, a rotating radar dome.", true)]
     [InlineData("AN/SPY-1", "The AN/SPY-1 radar is the core.", true)]
     [InlineData("AN/SPY-1", "A phased array radar.", false)]
+    [InlineData("8", "The B-52 has eight engines.", true)]
+    [InlineData("2", "Two XB-70s were built.", true)]
+    [InlineData("8", "Someone built it.", false)]
     public void AnswerCheck_ScoresKeyContent(string expected, string reply, bool ok) =>
         Assert.Equal(ok, AnswerCheck.IsCorrect(expected, reply));
 

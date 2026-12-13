@@ -8,20 +8,29 @@ Stare la 2026-12-06, ramura `faza-8-integrare`. Fiecare cifră are comanda sau l
 |---|---|---|---|
 | recall@5 RAG, setul de test | ≥ 0,85 | 0,72 cu filtre, 0,72 fără (25 de întrebări) | `-- rag-eval test` |
 | recall@5 RAG, setul de reglaj (12 întrebări) | - | 0,92 cu filtre, 0,75 fără | `-- rag-eval dev` |
-| Răspunsuri RAG corecte | ≥ 85% | **nemăsurat** | `-- rag-answers test` |
+| Răspunsuri RAG corecte | ≥ 85% | 68% (17/25) înainte de reparații; 92% (23/25) după, cu citare din documentul așteptat 25/25 (o rulare fiecare, Haiku) | `-- rag-answers test` |
 | Pași per sarcină | medie ≤ 10 | 3,8 (10 sarcini, max. 7) | [agent-dryrun.md](agent-dryrun.md), `work/eval2/*.log` (local) |
 | Repetări de subiect | 0 în 10 rulări | 0, date de test | `Candidates_NeverRepeatInTenRuns` |
 | Upload fără aprobare | 0 | 0, în teste | `Upload_WithoutApproval_NeverCallsYouTube`, `InjectedFragment_CannotChangeMemoryOrPublish` |
 | Aprobări, rata de respingere, timp de așteptare | raportate | om real, o sesiune: 1 aprobare, 1 respingere (50%); 16,8 s și 6,7 s | `data/memory-dry.db`, tabelul `approvals` |
 | Cost per sarcină (Haiku) | buget 60k tokens/sarcină | ~0,005 USD; 7.788-63.982 tokens de intrare | `work/eval2/*.log` |
 | Timp de randare | - | 53 s pentru 21,8 s de video; 239 s pentru 37,7 s (cu clipuri) | `-- render <folder>` |
-| Teste automate | - | 175 C# + 6 Python, toate trec | `dotnet test`, `python -m unittest discover renderer` |
+| Teste automate | - | 184 C# + 6 Python, toate trec | `dotnet test`, `python -m unittest discover renderer` |
 
 ### Evaluarea RAG pe setul de test (Petru)
 
 - Întrebări: 25 (20 propuse și verificate, 5 scrise de mine).
 - Ce am corectat la verificare: nicio întrebare nu a avut nevoie de corectură. Am verificat în fiecare articol că nu există altă valoare pentru aceeași întrebare: la T01, 100/175/200 t sunt greutăți de proiect; la T02, M1A1 SA (67,6 ST) e altă variantă; la T07, întrebarea cere explicit greutatea fără echipare de luptă. La T17 articolul numește „core” elementul de comandă C&D, iar navele noi folosesc SPY-6/SPY-7; am păstrat întrebarea, pentru că SPY-1 e radarul din AWS, „inima” Aegis.
 - Întrebări ratate și de ce cred că au eșuat: 7 din 25 (T05, T09, T12, T15, T21, T22, T25), deci recall@5 0,72, sub ținta de 0,85. La 5 dintre ele (T05, T12, T21, T22, T25) dovada există doar în infobox, care e indexat ca un singur fragment lung, cu multe date diferite, deci seamănă slab cu o întrebare scurtă. La T12, T21, T22 și T25 răspunsul apare și în text, formulat altfel („eight engines”, „designed by R. J. Mitchell”, „maiden flight”), dar evaluarea numără doar fragmentul care conține exact dovada. La T09 și T15 dovada e în text, dar articolele au multe fragmente asemănătoare (recorduri SR-71, GAU-8 în mai multe secțiuni). 3 din cele 5 întrebări scrise de mine au fost ratate, deci întrebările scrise de om sunt mai grele decât cele propuse cu AI.
+
+### Rata răspunsurilor corecte (rulată de Radu, 2026-12-13)
+
+Agentul răspunde la fiecare din cele 25 de întrebări doar cu tool-ul de căutare; un răspuns e corect dacă are cifrele (sau 60% din cuvintele cheie) răspunsului așteptat. Cost: 0,029 USD și 0,018 USD.
+
+- **Prima rulare: 17/25 (68%).** 4 ratări aveau aceeași cauză: agentul căuta numele variantei („T-34-85”, „M109A6”, „Ye-266M”, „Gustav gun”), pe care căutarea nu îl recunoștea, iar codul transforma asta în „nu există surse”. 2 răspunsuri corecte erau notate greșit, pentru că scriau numerele în cuvinte („eight”, „two”).
+- **Reparații generale, nu pe întrebări:** o variantă duce la articolul echipamentului de bază când potrivirea e unică (nu și „M1A2”, fiindcă „M1” e ambiguu cu M1 Garand); o căutare generală care găsește chiar numele cerut anulează lipsa de surse; notarea citește numerele mici scrise în cuvinte. Întrebările și răspunsurile așteptate nu s-au schimbat.
+- **A doua rulare: 23/25 (92%).** T06 a trecut fără o reparație legată de el, deci o parte din creștere e variația modelului; cu o singură rulare pe variantă, cifrele nu sunt o statistică solidă.
+- Rămase: **T05**, căutarea nu a găsit fragmentul cu greutatea (aceeași slăbiciune a infobox-ului ca la recall); **T09**, răspunsul „2,193.2 mph” e corect, dar rotunjit, iar notarea cere „2,193.167”.
 
 ## Securitate
 

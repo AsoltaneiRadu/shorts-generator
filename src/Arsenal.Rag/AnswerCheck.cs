@@ -22,8 +22,17 @@ public static partial class AnswerCheck
     public static bool CitesDocument(string reply, string document, IReadOnlyDictionary<string, Chunk> chunks) =>
         ChunkId().Matches(reply).Any(m => chunks.TryGetValue(m.Value, out var c) && c.Equipment == document);
 
-    private static HashSet<string> Numbers(string text) =>
-        [.. Number().Matches(text).Select(m => m.Value.Replace(",", "").TrimEnd('.'))];
+    // Răspunsurile scriu uneori numerele mici în litere („eight engines”).
+    private static readonly string[] Spelled =
+        ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+
+    private static HashSet<string> Numbers(string text)
+    {
+        var found = Number().Matches(text).Select(m => m.Value.Replace(",", "").TrimEnd('.')).ToHashSet();
+        foreach (Match word in Word().Matches(text.ToLowerInvariant()))
+            if (Array.IndexOf(Spelled, word.Value) is var n and >= 0) found.Add(n.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        return found;
+    }
 
     private static HashSet<string> Words(string text) =>
         [.. Word().Matches(text.ToLowerInvariant()).Select(m => m.Value).Where(w => w.Length >= 3 && !Stop.Contains(w))];

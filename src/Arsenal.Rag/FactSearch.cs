@@ -18,9 +18,26 @@ public sealed class FactSearch(VectorIndex index, IReadOnlyList<Article> article
         return (articles.FirstOrDefault(a => Key(a.Title) == name)
             ?? articles.FirstOrDefault(a => a.Aliases.Any(x => Key(x) == name))
             // „F-117” trebuie să găsească „Lockheed F-117 Nighthawk”, dar doar dacă potrivirea e unică.
-            ?? Unique(articles.Where(a => a.Aliases.Append(a.Title).Any(x => Words(x).Contains(" " + Spaced(equipment) + " ")))))
+            ?? Unique(articles.Where(a => a.Aliases.Append(a.Title).Any(x => Words(x).Contains(" " + Spaced(equipment) + " "))))
+            // O variantă („T-34-85”, „M109A6”) duce la articolul echipamentului de bază, dacă e unic.
+            ?? Unique(articles.Where(a => Designators(a).Any(d => name.StartsWith(d, StringComparison.Ordinal) && name != d)))
+            // Un nume distinctiv („Gustav gun”) duce la articolul care îl are în titlu, dacă e unic.
+            ?? Unique(articles.Where(a => Distinctive(equipment).Any(w => Words(a.Title).Contains($" {w} ")))))
             ?.Title;
     }
+
+    /// <summary>Indicativele cu litere și cifre din titlu și aliasuri, de exemplu „t34” sau „m109”.</summary>
+    private static IEnumerable<string> Designators(Article article) =>
+        article.Aliases.Append(article.Title).SelectMany(n => n.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            .Select(Key).Where(k => k.Length >= 3 && k.Any(char.IsDigit) && k.Any(char.IsLetter));
+
+    // Cuvinte prea generale ca să identifice un echipament.
+    private static readonly HashSet<string> Generic =
+        ["tank", "gun", "rifle", "aircraft", "plane", "jet", "fighter", "bomber", "helicopter", "ship", "submarine",
+         "class", "battleship", "carbine", "howitzer", "system", "helmet", "the", "of"];
+
+    private static IEnumerable<string> Distinctive(string equipment) =>
+        Spaced(equipment).Split(' ').Where(w => w.Length >= 4 && !Generic.Contains(w) && !w.Any(char.IsDigit));
 
     /// <param name="equipment">Titlu deja rezolvat cu <see cref="Resolve"/>.</param>
     public FactSearchResult Search(string query, int topK, string? equipment = null, string? variant = null)

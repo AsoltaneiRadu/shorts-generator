@@ -39,12 +39,22 @@ public sealed class SearchFactsTool(FactSearch search, TaskContext context)
         var result = search.Search(query, topK, title, string.IsNullOrWhiteSpace(variant) ? null : variant.Trim());
         if (result.Hits.Count == 0 || result.Hits[0].Score < FactSearch.IrrelevantBelow)
             return ToolResult<FactHits>.Fail("no_results", "Niciun fragment suficient de relevant.");
-        // Un nume corectat rezolvă problema; o căutare fără echipament, nu.
-        if (title is not null) context.MissingEquipment = null;
+        // Un nume corectat rezolvă problema. O căutare generală o rezolvă doar dacă găsește chiar numele cerut
+        // (de exemplu „Ye-266M” apare în articolul MiG-25); altfel ar răspunde despre alt echipament.
+        if (title is not null || (context.MissingEquipment is { } missing && result.Hits.Any(h => Mentions(h.Chunk.Text, missing))))
+            context.MissingEquipment = null;
         context.Retrieved(result.Hits.Select(h => h.Chunk.Id));
         return ToolResult<FactHits>.Ok(new FactHits(
             [.. result.Hits.Select(h => new FactHit(h.Chunk.Id, h.Chunk.Equipment, h.Chunk.Variant, h.Chunk.Section,
                 h.Chunk.Text, h.Chunk.Url, h.Chunk.RevisionId, Math.Round(h.Score, 3)))],
             result.Reformulated));
+    }
+
+    private static bool Mentions(string text, string name)
+    {
+        static string Plain(string s) => string.Concat(s.Where(char.IsLetterOrDigit)).ToLowerInvariant();
+        var key = Plain(name);
+        return key.Length >= 3 && text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
+            .Select(Plain).Any(w => w.StartsWith(key, StringComparison.Ordinal));
     }
 }

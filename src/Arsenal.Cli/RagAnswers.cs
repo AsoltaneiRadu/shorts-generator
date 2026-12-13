@@ -32,7 +32,7 @@ internal static class RagAnswers
             var (ok, cite) = (AnswerCheck.IsCorrect(q.Answer, reply), AnswerCheck.CitesDocument(reply, q.Document, chunks));
             if (ok) correct++;
             if (cite) cited++;
-            Console.WriteLine($"{q.Id} corect {(ok ? "da" : "NU")} | citare {(cite ? "da" : "NU")} | {reply.ReplaceLineEndings(" ")[..Math.Min(160, reply.Length)]}");
+            Console.WriteLine($"{q.Id} corect {(ok ? "da" : "NU")} | citare {(cite ? "da" : "NU")} | {reply.ReplaceLineEndings(" ")}");
         }
         Console.WriteLine($"Răspunsuri corecte: {correct}/{questions.Count} ({(double)correct / questions.Count:P0}); "
             + $"cu citare din documentul așteptat: {cited}/{questions.Count}; cost total până acum {ledger.TotalSpent:F4} USD");

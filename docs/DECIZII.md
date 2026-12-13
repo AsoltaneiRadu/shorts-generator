@@ -38,3 +38,5 @@
 | 2026-12-06 | Rezultatul unui upload simulat spune explicit „nothing was uploaded” | În rularea reală, agentul a afirmat că a urcat clipul pe YouTube |
 | 2026-12-06 | Setul de test: T01 corectată, 5 întrebări reformulate; verificarea rămâne umană | Verificarea automată confirmă doar că dovada există |
 | 2026-12-06 | Rata răspunsurilor corecte se notează programatic (cifre sau 60% din cuvintele cheie) | Reproductibil și gratuit de notat; nu judecă formularea |
+| 2026-12-13 | Numele unei variante duce la articolul de bază doar dacă potrivirea e unică | „T-34-85” găsea „nu există surse”; „M1A2” rămâne nerezolvat, fiindcă „M1” e ambiguu |
+| 2026-12-13 | Notarea răspunsurilor nu se schimbă după ce am văzut rezultatul (T09 rămâne ratat) | Altfel cifra ar fi ajustată pe setul de test |
