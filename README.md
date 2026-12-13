@@ -123,11 +123,11 @@ Pornim de la prototipul nostru `news-shorts` (Python): de acolo vin ideile de fi
 
 ## Limitări cunoscute
 
-- Evaluarea C1 pe setul de test lipsește până la verificarea umană a celor 20 de întrebări.
+- RAG: recall@5 pe setul de test e 0,72, sub ținta de 0,85, mai ales la datele din infobox; vezi `docs/rezultate.md`.
 - FactGuard verifică cifrele, nu sensul propozițiilor fără cifre.
 - Corpusul e în engleză; căutarea merge doar în engleză.
 - Pozele late sunt decupate la centru; filtrele de imagini citesc textul, nu imaginea.
-- Upload-ul real nu a fost încercat; proiectele Google neauditate pot încărca doar privat.
+- Upload-ul real a fost testat o dată cu succes; proiectele Google neauditate pot încărca doar privat, iar în modul Testing login-ul expiră la aproximativ 7 zile.
 - Registrul de cost presupune un singur proces pornit și nu vede alte programe care folosesc aceeași cheie.
 
 ## Documente

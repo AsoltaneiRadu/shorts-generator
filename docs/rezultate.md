@@ -82,7 +82,7 @@ C1 este incomplet până la evaluarea pe setul de test.
 | search_military_media | da (`eval2/02`: 0 imagini) | S1, S3 |
 | render_short | da (validat; randat real pentru F-117) | S1 |
 | manage_memory | da (S5, faza 5) | S5 |
-| upload_youtube | da, simulat în dry-run (respins, apoi aprobat) | S1, S4 |
+| upload_youtube | da: simulat în dry-run (respins, apoi aprobat) și real, privat, pe canalul Arsenal Files | S1, S4 |
 | save_to_calendar | **doar în teste** | S1 |
 
 ## Rulare reală S1, S4, S5 (dry-run, 2026-12-06)
@@ -98,8 +98,16 @@ Claude Haiku real, YouTube simulat, aprobările date de un om în consolă.
 
 Cost: 0,017 USD. Probleme găsite și reparate: FactGuard nu cunoștea unitățile de suprafață („0.001 m2”) și citea „1970s” ca secunde; agentul a spus „încărcat pe YouTube” în dry-run, iar acum rezultatul spune explicit că nu s-a încărcat nimic. Reparațiile au teste unitare, dar nu au fost rulate din nou pe model.
 
+## Upload real pe YouTube (2026-12-11 și 2026-12-13)
+
+| Încercare | Ce s-a întâmplat |
+|---|---|
+| 1 (11 decembrie) | aprobat; după login, trimiterea s-a întrerupt după aproximativ 6 minute. YouTube a creat intrarea video, dar fișierul nu a ajuns complet, iar clipul a rămas „în procesare”. Codul a marcat starea „necunoscută” și a refuzat orice reîncercare automată. Eroarea reală s-a pierdut, deci cauza exactă nu e cunoscută (probabil limita de 100 s pe cerere). |
+| Reparație | eroarea completă se salvează în `data/upload.log`; 10 minute pe cerere și bucăți de 1 MB; comanda `upload-reset`, cu confirmare, după ștergerea manuală a clipului blocat |
+| 2 (13 decembrie) | același video (14,6 MB, 25,9 s), aprobat din nou: încărcat **privat** (`G_2mBeJZ1mo`), istoricul actualizat, log-ul de erori gol |
+
+Aprobări pe memoria reală: 2 din 2.
+
 ## Ce lipsește
 
-1. Un upload privat real, pe un canal de test.
-2. Evaluarea RAG pe setul de test, după verificarea lui Petru.
-3. Metricile de aprobare cu un om real.
+1. C9, evaluarea sistematică a agentului (sarcina lui Petru).
